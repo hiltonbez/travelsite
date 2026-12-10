@@ -5,7 +5,7 @@ import { useState } from "react";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { AifundiHeader, BROWSE } from "@/landing/header";
 import { DESIGNS, type Design } from "@/lib/designs";
-import { PACKAGES, instalment, rand, type Package } from "@/pricing/data";
+import { PACKAGES, rand, type Package } from "@/pricing/data";
 
 const head = "font-['Manrope','Segoe_UI',Arial,sans-serif]";
 const body = "font-['DM_Sans','Segoe_UI',Arial,sans-serif]";
@@ -44,7 +44,7 @@ function Card({ d }: { d: Design }) {
         <h2 className={`${head} text-[22px] font-extrabold tracking-[-0.02em] text-[#0A3D52]`}>{d.name}</h2>
         <p className="text-[15px] leading-relaxed text-[#102E3B]">{about(d)}</p>
         <p className="mt-auto text-[13px] text-[#59717C]">
-          <b className="text-[#0A3D52]">{p.name}</b> · {p.from ? "from " : ""}{rand(p.tribe)} or {rand(instalment(p.tribe))}/month over 12 months
+          <b className="text-[#0A3D52]">{p.name}</b> · {p.from ? "from " : ""}{rand(p.tribe)}
         </p>
         <div className="flex flex-wrap items-center gap-x-5 gap-y-1 border-t border-[#D9E7E9] pt-3">
           <a href={d.path} className={`${head} inline-flex min-h-11 items-center gap-1.5 text-[14px] font-bold text-[#0F6F8B] hover:text-[#0A3D52]`}>

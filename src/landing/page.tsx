@@ -3,7 +3,7 @@
 // Sans). Each package has a small picture of its sample design, its price and what is included. Prices and words come
 // from the price book (src/pricing/data.ts), so this page and /packages always agree.
 import { ArrowRight, ArrowUpRight, Check, MessageCircle, Sparkles } from "lucide-react";
-import { AI_TOKENS, CARE_PLANS, PACKAGES, PLAN_MONTHS, instalment, rand, type Package } from "@/pricing/data";
+import { AI_TOKENS, CARE_PLANS, PACKAGES, rand, type Package } from "@/pricing/data";
 
 export { LANDING_FONTS } from "@/landing/header";
 import { AifundiHeader, BROWSE } from "@/landing/header";
@@ -98,9 +98,6 @@ function PackageCard({ p }: { p: Package }) {
           <span className={`${head} text-[32px] font-extrabold leading-none tracking-[-0.03em] text-[#102E3B]`}>{rand(p.tribe)}</span>
           <span className="text-[13px] font-semibold text-[#59717C]">once-off</span>
         </div>
-        <p className="-mt-2 rounded-xl bg-[#EFF7F8] px-3 py-2 text-[13px] font-semibold text-[#0A3D52]">
-          or {p.from ? "from " : ""}{rand(instalment(p.tribe))}/month over {PLAN_MONTHS} months
-        </p>
         <p className="-mt-2 text-[13px] text-[#59717C]">
           + {rand(AI_TOKENS.monthly)}/month AI tokens{p.monthly ? ` · ${rand(p.monthly)}/month features` : ""} · care plan from {rand(CARE_PLANS[0]!.monthly)}/month
         </p>
@@ -134,7 +131,7 @@ function Packages() {
               you a fresh six-page site. <b className="text-[#102E3B]">Pro</b>, <b className="text-[#102E3B]">Business Platform</b> and
               {" "}<b className="text-[#102E3B]">Enterprise</b> add bookings, automation and, at the top, online payments and a client login.
             </p>
-            <p className="text-[13px]">Prices are for agencies on a paid TribeTravel subscription and are once-off: pay 50% to start and 50% at go-live, or spread it over 12 monthly payments.</p>
+            <p className="text-[13px]">Prices are for agencies on a paid TribeTravel subscription and are once-off: pay 50% to start and 50% at go-live.</p>
           </div>
         </div>
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
