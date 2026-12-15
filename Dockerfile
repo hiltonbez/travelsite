@@ -12,7 +12,7 @@ ENV VITE_TRIBETRAVEL_URL=$VITE_TRIBETRAVEL_URL VITE_AGENCY_SLUG=$VITE_AGENCY_SLU
 RUN npm run build:static
 
 # Serve: plain nginx, no Node at runtime.
-FROM nginx:1.27-alpine
+FROM nginx:1.31-alpine
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /app/.output/public /usr/share/nginx/html
 EXPOSE 80
