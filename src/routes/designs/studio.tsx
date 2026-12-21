@@ -12,7 +12,7 @@ export const Route = createFileRoute("/designs/studio")({
         content: "Thirteen working sample websites by AiFundi Web Studio, for corporates, luxury brands, families, younger audiences and travel platforms. Open any of them and try it.",
       },
     ],
-    links: [{ rel: "icon", href: "/images/landing/aifundi-icon-32.png", type: "image/png", sizes: "32x32" }, { rel: "icon", href: "/images/landing/aifundi-icon-192.png", type: "image/png", sizes: "192x192" }, { rel: "apple-touch-icon", href: "/images/landing/apple-touch-icon-3d.png" }],
+    links: [{ rel: "icon", href: "/images/landing/aifundi-icon-32-2.png", type: "image/png", sizes: "32x32" }, { rel: "icon", href: "/images/landing/aifundi-icon-192-2.png", type: "image/png", sizes: "192x192" }, { rel: "apple-touch-icon", href: "/images/landing/apple-touch-icon-3d-2.png" }],
   }),
   component: () => <BrowseDesigns />,
 });

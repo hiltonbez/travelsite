@@ -152,7 +152,7 @@ function Services() {
       <ul className="wd-svc-list">
         {SERVICES.map((s, i) => (
           <B as="li" i={i + 2} key={s.name}>
-            <a className="wd-svc-row" href={s.href}>
+            <a className="wd-svc-row" href={s.href} {...(s.href.startsWith("/designs") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
               <span className="wd-svc-n">0{i + 1}</span>
               <span className="wd-svc-name">{s.name}</span>
               <span className="wd-svc-what">{s.what}</span>
@@ -206,7 +206,7 @@ function Work() {
       <B i={2} className="wd-work-stage">
         <div className="wd-frame">
           <div className="wd-frame-bar" aria-hidden="true"><i /><i /><i /><span>webdev.aifundi.io{d.path}</span></div>
-          <a className="wd-frame-view" href={d.path} aria-label={`Open the ${d.name} sample site`}>
+          <a className="wd-frame-view" href={d.path} target="_blank" rel="noopener noreferrer" aria-label={`Open the ${d.name} sample site`}>
             {DESIGNS.map((x, i) => (
               <img key={x.path} src={shot(x.path)} alt="" width={1280} height={800} loading="lazy" className={i === at ? "is-on" : ""} />
             ))}
@@ -218,7 +218,7 @@ function Work() {
             <p>{tag(d)} · {d.blurb.replace(/^[^:]+\):\s*/, "")}</p>
           </div>
           <div className="wd-actions">
-            <a className="wd-btn" href={d.path}>Open the sample <ArrowUpRight aria-hidden="true" /></a>
+            <a className="wd-btn" href={d.path} target="_blank" rel="noopener noreferrer">Open the sample <ArrowUpRight aria-hidden="true" /></a>
             <a className="wd-btn line" href={BROWSE}>Every design</a>
           </div>
         </div>
@@ -484,8 +484,8 @@ function Contact() {
         <nav aria-label="Footer">
           <a href={BROWSE}>Work</a>
           <a href="/packages">Packages</a>
-          <a href="https://aifundi.io">AiFundi.io <ArrowUpRight size={14} aria-hidden="true" /></a>
-          <a href="https://tribetravel.io">TribeTravel.io <ArrowUpRight size={14} aria-hidden="true" /></a>
+          <a href="https://aifundi.io" target="_blank" rel="noopener noreferrer">AiFundi.io <ArrowUpRight size={14} aria-hidden="true" /></a>
+          <a href="https://tribetravel.io" target="_blank" rel="noopener noreferrer">TribeTravel.io <ArrowUpRight size={14} aria-hidden="true" /></a>
         </nav>
       </B>
     </div>

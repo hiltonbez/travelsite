@@ -37,7 +37,7 @@ export const Route = createFileRoute("/")({
       ],
       links: [...h.links, { rel: "stylesheet", href: windowSeatCss },
         ...(SHOW_DESIGNS ? [{ rel: "stylesheet", href: `https://fonts.googleapis.com/css2?${LANDING_FONTS}&display=swap` },
-          { rel: "icon", href: "/images/landing/aifundi-icon-32.png", type: "image/png", sizes: "32x32" }, { rel: "icon", href: "/images/landing/aifundi-icon-192.png", type: "image/png", sizes: "192x192" }, { rel: "apple-touch-icon", href: "/images/landing/apple-touch-icon-3d.png" }] : []), ...(url ? [{ rel: "canonical", href: `${url}/` }] : [])],
+          { rel: "icon", href: "/images/landing/aifundi-icon-32-2.png", type: "image/png", sizes: "32x32" }, { rel: "icon", href: "/images/landing/aifundi-icon-192-2.png", type: "image/png", sizes: "192x192" }, { rel: "apple-touch-icon", href: "/images/landing/apple-touch-icon-3d-2.png" }] : []), ...(url ? [{ rel: "canonical", href: `${url}/` }] : [])],
     };
   },
   component: Index,

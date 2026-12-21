@@ -39,7 +39,7 @@ function Card({ d, i }: { d: Design; i: number }) {
   const slug = d.path.split("/").pop();
   return (
     <B i={i + 2} className="wd-card">
-      <a className="wd-card-view" href={d.path} aria-label={`Open the ${d.name} sample site`}>
+      <a className="wd-card-view" href={d.path} target="_blank" rel="noopener noreferrer" aria-label={`Open the ${d.name} sample site`}>
         <img src={`/images/landing/designs/${slug}.jpg`} alt="" width={1280} height={800} loading="lazy" />
       </a>
       <div className="wd-card-meta">
@@ -51,7 +51,7 @@ function Card({ d, i }: { d: Design; i: number }) {
         <p>{about(d)}</p>
       </div>
       <div className="wd-card-links">
-        <a className="wd-link" href={d.path}>Open the sample <ArrowUpRight aria-hidden="true" /></a>
+        <a className="wd-link" href={d.path} target="_blank" rel="noopener noreferrer">Open the sample <ArrowUpRight aria-hidden="true" /></a>
         <a className="wd-link" href="/packages">Price it <ArrowRight aria-hidden="true" /></a>
       </div>
     </B>
