@@ -369,20 +369,21 @@ describe("Site pages", () => {
   it("lists the six places with a quote link each, and the live Beachcomber packages", async () => {
     (fetch as Mock).mockResolvedValue(ok({ packages: [PKG], min_days_ahead: 10 }));
     render(<SiteSubpage id="vector" page="destinations" />);
+    // The pages are slide decks: slides off screen are hidden from assistive tech until they arrive.
     for (const place of PLACES) {
-      expect(screen.getByRole("heading", { name: place.name })).toBeTruthy();
+      expect(screen.getByRole("heading", { name: place.name, hidden: true })).toBeTruthy();
     }
     expect(PLACES).toHaveLength(6);
     expect(
-      screen.getByRole("link", { name: "Get a quote for Zanzibar" }).getAttribute("href"),
+      screen.getByRole("link", { name: "Get a quote for Zanzibar", hidden: true }).getAttribute("href"),
     ).toBe("/designs/vector/quote?to=Zanzibar");
-    expect(await screen.findByRole("button", { name: /Test Hotel/ })).toBeTruthy();
+    expect(await screen.findByRole("button", { name: /Test Hotel/, hidden: true })).toBeTruthy();
   });
 
   it("puts live Beachcomber quotes and booking above the enquiry form on the quote page", async () => {
     (fetch as Mock).mockResolvedValue(ok({ packages: [PKG], min_days_ahead: 10 }));
     render(<SiteSubpage id="vector" page="quote" />);
-    const live = await screen.findByRole("button", { name: /Test Hotel/ });
+    const live = await screen.findByRole("button", { name: /Test Hotel/, hidden: true });
     const form = screen.getByLabelText(/Where would you like to go/);
     expect(live.compareDocumentPosition(form) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
@@ -400,10 +401,21 @@ describe("Site pages", () => {
     expect(screen.getAllByText(contact.email).length).toBeGreaterThan(0);
   });
 
+  it("is a slide deck in the design's own look, without AiFundi's header", () => {
+    for (const c of CONCEPTS) {
+      const { container } = render(<SiteSubpage id={c.id} page="about" />);
+      expect(container.querySelector(".deck-root"), c.id).toBeTruthy();
+      expect(container.querySelectorAll(".deck-slide").length, c.id).toBeGreaterThan(1);
+      expect(container.querySelector(`.sp-${c.id}`), c.id).toBeTruthy();
+      expect(screen.queryByRole("link", { name: /Start a project/ })).toBeNull();
+      cleanup();
+    }
+  });
+
   it("shows all seven privacy sections", () => {
     render(<SiteSubpage id="vector" page="privacy" />);
     for (const [title] of PRIVACY)
-      expect(screen.getByRole("heading", { name: title })).toBeTruthy();
+      expect(screen.getByRole("heading", { name: title, hidden: true })).toBeTruthy();
   });
 
   it("gives each page its own title and a description of 160 characters or less", () => {

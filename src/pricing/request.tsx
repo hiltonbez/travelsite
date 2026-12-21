@@ -45,35 +45,35 @@ export function RequestForm({ choice, setChoice }: { choice: Choice; setChoice: 
   }
 
   return (
-    <section id="request" className={`${wrap} scroll-mt-20`}>
+    <section id="request" className={`${wrap} scroll-mt-28`}>
       <div className={`${card} grid overflow-hidden lg:grid-cols-[.8fr_1.2fr]`}>
-        <div className="flex flex-col gap-5 bg-[radial-gradient(120%_80%_at_0%_0%,#00B5C8_0%,transparent_60%),linear-gradient(160deg,#0B1D3A,#13306a)] p-8 text-white sm:p-10">
-          <span className="text-[12px] font-bold uppercase tracking-[0.14em] text-[#8FE3C3]">Get your official quote</span>
-          <h2 className="text-[clamp(28px,3.4vw,40px)] font-extrabold leading-[1.08] tracking-[-0.02em]">Send us your quote and we'll make it official.</h2>
-          <p className="text-[15px] leading-relaxed text-[#C9D6EA]">Tell us about your agency and what you need. Hilton reads every request and comes back to you with an official quote, usually within one working day.</p>
-          <div className="mt-auto rounded-2xl bg-white/10 p-5">
-            <div className="text-[12px] text-[#C9D6EA]">Your quote so far</div>
-            <div className="mt-1 text-[15px] font-bold">{PACKAGES.find((p) => p.id === choice.pkg)!.name}{choice.tribe ? "" : " · not on TribeTravel"}</div>
+        <div className="flex flex-col gap-5 bg-[#053B50] p-8 text-white sm:p-10">
+          <span className="text-[12px] font-medium uppercase tracking-[0.14em] text-[#B9C7CC]">Get your official quote</span>
+          <h2 className="text-[clamp(28px,3.4vw,40px)] font-semibold leading-[1.08] tracking-[-0.02em]">Send us your quote and we'll make it official.</h2>
+          <p className="text-[15px] leading-relaxed text-[#B9C7CC]">Tell us about your business and what you need. Hilton reads every request and comes back to you with an official quote, usually within one working day.</p>
+          <div className="mt-auto rounded-none bg-white/10 p-5">
+            <div className="text-[12px] text-[#B9C7CC]">Your quote so far</div>
+            <div className="mt-1 text-[15px] font-medium">{PACKAGES.find((p) => p.id === choice.pkg)!.name}{choice.tribe ? "" : " · not on TribeTravel"}</div>
             <div className="mt-2 flex gap-6">
-              <div><div className="text-[24px] font-extrabold tabular-nums">{rand(t.once)}</div><div className="text-[12px] text-[#C9D6EA]">once-off</div></div>
-              <div><div className="text-[24px] font-extrabold tabular-nums">{rand(t.monthly)}</div><div className="text-[12px] text-[#C9D6EA]">a month</div></div>
+              <div><div className="text-[24px] font-semibold tabular-nums">{rand(t.once)}</div><div className="text-[12px] text-[#B9C7CC]">once-off</div></div>
+              <div><div className="text-[24px] font-semibold tabular-nums">{rand(t.monthly)}</div><div className="text-[12px] text-[#B9C7CC]">a month</div></div>
             </div>
-            <a href="#builder" className="mt-3 inline-block text-[13px] font-bold text-[#8FE3C3] underline-offset-4 hover:underline">Change it in the builder</a>
+            <a href="#builder" className="mt-3 inline-block text-[13px] font-medium text-[#B9C7CC] underline-offset-4 hover:underline">Change it in the builder</a>
           </div>
         </div>
 
         {status.kind === "sent" ? (
           <div className="flex flex-col items-start justify-center gap-4 p-8 sm:p-10" role="status">
-            <CheckCircle2 className="h-12 w-12 text-[#0a7a52]" />
-            <h3 className="text-[26px] font-extrabold text-[#0B1D3A]">Thank you, it's on its way.</h3>
+            <CheckCircle2 className="h-12 w-12 text-[#00728F]" />
+            <h3 className="text-[26px] font-semibold text-[#04222F]">Thank you, it's on its way.</h3>
             <p className={`text-[15px] ${soft}`}>Hilton has your details and your quote, and will come back to you with an official quote soon.</p>
-            <button type="button" className="text-[14px] font-bold text-[#1E6FE6]" onClick={() => setStatus({ kind: "idle" })}>Send another request</button>
+            <button type="button" className="text-[14px] font-medium text-[#00728F]" onClick={() => setStatus({ kind: "idle" })}>Send another request</button>
           </div>
         ) : (
           <form onSubmit={onSubmit} className="grid gap-4 p-6 sm:grid-cols-2 sm:p-10">
             <span className={`${eyebrow} sm:col-span-2`}>Your details</span>
             <label className={label}>Your name<input name="name" required autoComplete="name" className={input} /></label>
-            <label className={label}>Agency name<input name="agency" required autoComplete="organization" className={input} /></label>
+            <label className={label}>Company or agency<input name="agency" required autoComplete="organization" className={input} /></label>
             <label className={label}>Email<input name="email" type="email" required autoComplete="email" className={input} /></label>
             <label className={label}>Phone <span className={`font-normal ${muted}`}>(optional)</span><input name="phone" type="tel" autoComplete="tel" className={input} /></label>
             <label className={label}>Your website today <span className={`font-normal ${muted}`}>(if you have one)</span>
@@ -101,8 +101,8 @@ export function RequestForm({ choice, setChoice }: { choice: Choice; setChoice: 
             <p className={`text-[12px] sm:col-span-2 ${muted}`}>The add-ons and care plan you chose in the builder are sent with this form.</p>
 
             <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
-            <label className="flex items-start gap-3 text-[13px] text-[#45536b] sm:col-span-2">
-              <input type="checkbox" name="consent" required className="mt-0.5 h-5 w-5 shrink-0 accent-[#1E6FE6]" />
+            <label className="flex items-start gap-3 text-[13px] text-[#3B5059] sm:col-span-2">
+              <input type="checkbox" name="consent" required className="mt-0.5 h-5 w-5 shrink-0 accent-[#00728F]" />
               I agree that AiFundi and TribeTravel may use these details to prepare my quote and contact me about it (POPIA). They're never shared with anyone else.
             </label>
             <div className="flex flex-col gap-3 sm:col-span-2 sm:flex-row sm:items-center">
@@ -110,7 +110,7 @@ export function RequestForm({ choice, setChoice }: { choice: Choice; setChoice: 
                 {status.kind === "sending" ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
                 {status.kind === "sending" ? "Sending…" : "Send my quote request"}
               </button>
-              {status.kind === "error" && <p role="alert" className="text-[13px] font-semibold text-[#E8493F]">{status.message}</p>}
+              {status.kind === "error" && <p role="alert" className="text-[13px] font-semibold text-[#04222F]">{status.message}</p>}
             </div>
           </form>
         )}

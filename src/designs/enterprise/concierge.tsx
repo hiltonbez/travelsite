@@ -1,12 +1,12 @@
-// Stop 2: the AI concierge, talking to TribeTravel's chat API, in its section and as a floating panel.
+// The AI concierge, talking to TribeTravel's chat API: inline on its slide, and as a panel that opens from the
+// header (or anywhere that fires OPEN_EVENT).
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { ArrowRight, Bot, CalendarCheck, Check, Loader2, MessageCircle, Send, Sparkles, X } from "lucide-react";
+import { ArrowRight, ArrowUp, CalendarCheck, Check, Loader2, MessageCircle, X } from "lucide-react";
 import { sendChat, startChat, type ChatCall, type ChatCard, type ChatHandover } from "@/lib/chat";
 import { rand } from "@/lib/packages";
 import { BRAND } from "@/designs/shared";
-import { LiveDot, StopLabel } from "@/designs/enterprise/parts";
-import { OPEN_EVENT, PACKAGE_EVENT } from "@/designs/enterprise/theme";
-import { btn, display, ghost, gutter, h2, input, label, mono, orange, panel, soft } from "@/designs/enterprise/theme";
+import { LiveDot } from "@/designs/enterprise/parts";
+import { OPEN_EVENT, PACKAGE_EVENT, brass, inputBox, serif, soft } from "@/designs/enterprise/theme";
 
 /** A message, with what the AI Concierge may attach: package cards, a booked call, the WhatsApp handover. */
 type Msg = { from: "ai" | "me"; text: string; cards?: ChatCard[]; call?: ChatCall; handover?: ChatHandover };
@@ -56,7 +56,7 @@ function useConcierge() {
   return { msgs, busy, done, handedOver, error, ready: !!token, begin, say };
 }
 
-function ChatWindow({ compact = false, onClose }: { compact?: boolean; onClose?: () => void }) {
+export function ChatWindow({ onClose, className = "" }: { onClose?: () => void; className?: string }) {
   const chat = useConcierge();
   const [text, setText] = useState("");
   const scroller = useRef<HTMLDivElement>(null);
@@ -71,88 +71,88 @@ function ChatWindow({ compact = false, onClose }: { compact?: boolean; onClose?:
   }
 
   return (
-    <div className={`flex flex-col overflow-hidden shadow-[0_40px_80px_-30px_rgba(0,0,0,.85)] ${panel} ${compact ? "h-[min(560px,75vh)]" : "h-[560px]"}`}>
-      <div className="flex items-center gap-3 border-b border-[#EDE6D8]/10 px-5 py-4">
-        <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#FF6A2E] text-[#0B1424]"><Bot className="h-5 w-5" /></span>
-        <div className="flex flex-col">
-          <b className="text-[15px]">{BRAND.name} concierge</b>
-          <span className={`flex items-center gap-1.5 ${label} ${soft}`}><LiveDot /> AI · a consultant confirms every price</span>
+    <div data-deck-ignore className={`flex flex-col overflow-hidden border border-[#ECE6DA]/14 bg-[#0E131B]/95 shadow-[0_60px_120px_-40px_rgba(0,0,0,.9)] backdrop-blur-xl ${className}`}>
+      <div className="flex items-center gap-4 border-b border-[#ECE6DA]/10 px-6 py-4">
+        <span aria-hidden="true" className={`flex h-10 w-10 items-center justify-center border border-[#B8996A]/50 ${serif} text-xl ${brass}`}>S</span>
+        <div className="flex flex-col gap-1">
+          <b className="text-[14px] font-semibold">{BRAND.name} concierge</b>
+          <span className={`flex items-center gap-2 text-[11px] tracking-[0.06em] ${soft}`}><LiveDot /> AI assistant · a consultant confirms every price</span>
         </div>
         {onClose && (
-          <button type="button" onClick={onClose} aria-label="Close the chat" className="ml-auto flex h-10 w-10 items-center justify-center rounded-full hover:bg-[#EDE6D8]/10"><X className="h-5 w-5" /></button>
+          <button type="button" onClick={onClose} aria-label="Close the chat" className="ml-auto flex h-10 w-10 items-center justify-center hover:text-[#D6C09A]"><X className="h-5 w-5" strokeWidth={1.5} /></button>
         )}
       </div>
-      <div ref={scroller} className="flex flex-1 flex-col gap-3 overflow-y-auto px-5 py-5" aria-live="polite">
+      <div ref={scroller} className="ent-scroll flex flex-1 flex-col gap-4 overflow-y-auto px-6 py-6" aria-live="polite">
         {chat.msgs.map((m, i) => (
           <div key={i} className={`flex flex-col gap-2 ${m.from === "ai" ? "items-start" : "items-end"}`}>
-            <p className={`d-slide max-w-[85%] rounded-2xl px-4 py-3 text-[15px] leading-relaxed whitespace-pre-line ${m.from === "ai" ? "rounded-tl-sm bg-[#EDE6D8]/8" : "rounded-tr-sm bg-[#EDE6D8] text-[#0B1424]"}`}>
+            <p className={`d-slide max-w-[88%] px-4 py-3 text-[14.5px] leading-relaxed whitespace-pre-line ${m.from === "ai" ? "border-l border-[#B8996A]/60 bg-[#ECE6DA]/[.04]" : "bg-[#ECE6DA] text-[#0C1016]"}`}>
               {m.text}
             </p>
             {m.cards && <PackageCards cards={m.cards} />}
             {m.call && (
-              <div className="d-slide flex max-w-[85%] items-start gap-3 rounded-2xl border border-[#4ADE80]/40 bg-[#4ADE80]/10 px-4 py-3 text-sm">
-                <CalendarCheck className="mt-0.5 h-4 w-4 flex-none text-[#4ADE80]" />
+              <div className="d-slide flex max-w-[88%] items-start gap-3 border border-[#B8996A]/40 px-4 py-3 text-sm">
+                <CalendarCheck className={`mt-0.5 h-4 w-4 flex-none ${brass}`} />
                 <span>Call booked for <b>{m.call.label}</b> ({m.call.minutes} minutes). It's in TribeTravel's calendar and a confirmation is on its way.</span>
               </div>
             )}
             {m.handover && (m.handover.whatsapp_url ? (
               <a href={m.handover.whatsapp_url} target="_blank" rel="noopener noreferrer"
-                className="d-slide flex min-h-12 items-center gap-2 rounded-full bg-[#25D366] px-5 font-bold text-[#0B1424]">
-                <MessageCircle className="h-5 w-5" /> Continue on WhatsApp <span className={`${mono} text-xs font-normal`}>ref {m.handover.ref}</span>
+                className="d-slide flex min-h-11 items-center gap-2 border border-[#ECE6DA]/30 px-5 text-[13px] font-semibold hover:border-[#D6C09A]">
+                <MessageCircle className="h-4 w-4" /> Continue on WhatsApp <span className={`text-xs font-normal ${soft}`}>ref {m.handover.ref}</span>
               </a>
             ) : (
-              <span className={`${mono} text-xs ${soft}`}>Reference {m.handover.ref}</span>
+              <span className={`text-xs ${soft}`}>Reference {m.handover.ref}</span>
             ))}
           </div>
         ))}
         {chat.busy && (
-          <span className={`flex items-center gap-2 self-start rounded-2xl bg-[#EDE6D8]/8 px-4 py-3 text-sm ${soft}`}><Loader2 className="h-4 w-4 animate-spin" /> Typing…</span>
+          <span className={`flex items-center gap-2 self-start px-1 text-[13px] ${soft}`}><Loader2 className="h-4 w-4 animate-spin" /> Writing…</span>
         )}
         {chat.done && (
-          <div className="d-slide flex items-start gap-3 rounded-2xl border border-[#4ADE80]/40 bg-[#4ADE80]/10 px-4 py-3 text-sm">
-            <Check className="mt-0.5 h-4 w-4 flex-none text-[#4ADE80]" />
+          <div className="d-slide flex items-start gap-3 border border-[#B8996A]/40 px-4 py-3 text-sm">
+            <Check className={`mt-0.5 h-4 w-4 flex-none ${brass}`} />
             <span>{chat.handedOver
               ? "You're with a consultant now: the chat so far is in TribeTravel with a new client and enquiry, and they'll carry on with you on WhatsApp."
               : "Your request is in TribeTravel: a new client, an enquiry and a draft quote for your consultant to price and send."}</span>
           </div>
         )}
-        {chat.error && <p role="alert" className="rounded-2xl bg-[#B42318]/25 px-4 py-3 text-sm">{chat.error}</p>}
+        {chat.error && <p role="alert" className="border border-[#ECE6DA]/20 px-4 py-3 text-sm">{chat.error}</p>}
         {chat.ready && chat.msgs.length === 1 && !chat.busy && (
-          <div className="flex flex-wrap gap-2 pt-1">
+          <div className="flex flex-col items-start gap-1 pt-1">
             {STARTERS.map((s) => (
-              <button key={s} type="button" onClick={() => chat.say(s)} className={`min-h-10 rounded-full border border-[#FF6A2E]/50 px-4 text-sm ${orange} transition hover:bg-[#FF6A2E]/10`}>{s}</button>
+              <button key={s} type="button" onClick={() => chat.say(s)} className={`group flex min-h-9 items-center gap-2 text-[13.5px] ${brass} hover:text-[#ECE6DA]`}>
+                <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />{s}
+              </button>
             ))}
           </div>
         )}
       </div>
-      <form onSubmit={submit} className="flex gap-2 border-t border-[#EDE6D8]/10 p-3">
-        <label className="sr-only" htmlFor={compact ? "chat-text-pop" : "chat-text"}>Your message</label>
-        <input id={compact ? "chat-text-pop" : "chat-text"} value={text} onChange={(e) => setText(e.target.value)} disabled={!chat.ready || chat.done} maxLength={1000}
-          placeholder={chat.done ? "Your request has been sent" : "Ask anything, or tell me your dream trip…"}
-          className={`${input} flex-1 rounded-full px-5`} />
-        <button type="submit" aria-label="Send" disabled={!chat.ready || chat.busy || chat.done || !text.trim()} className="flex h-12 w-12 flex-none items-center justify-center rounded-full bg-[#FF6A2E] text-[#0B1424] disabled:opacity-40">
-          <Send className="h-5 w-5" />
+      <form onSubmit={submit} className="flex gap-2 border-t border-[#ECE6DA]/10 p-3">
+        <label className="sr-only" htmlFor={onClose ? "chat-text-pop" : "chat-text"}>Your message</label>
+        <input id={onClose ? "chat-text-pop" : "chat-text"} value={text} onChange={(e) => setText(e.target.value)} disabled={!chat.ready || chat.done} maxLength={1000}
+          placeholder={chat.done ? "Your request has been sent" : "Ask anything, or describe the trip you have in mind"}
+          className={`${inputBox} flex-1 border-transparent bg-transparent`} />
+        <button type="submit" aria-label="Send" disabled={!chat.ready || chat.busy || chat.done || !text.trim()} className="flex h-12 w-12 flex-none items-center justify-center bg-[#ECE6DA] text-[#0C1016] transition-colors hover:bg-[#D6C09A] disabled:opacity-30">
+          <ArrowUp className="h-5 w-5" strokeWidth={1.6} />
         </button>
       </form>
     </div>
   );
 }
 
-/** Live packages the concierge found, as small cards; a tap opens the package's dialog in Stop 1. */
+/** Live packages the concierge found, as small cards; a tap opens the package's dialog on the live slide. */
 function PackageCards({ cards }: { cards: ChatCard[] }) {
   return (
     <div className="d-slide flex w-full gap-3 overflow-x-auto pb-1">
       {cards.map((c) => (
         <button key={`${c.kind}-${c.id}`} type="button" onClick={() => window.dispatchEvent(new CustomEvent(PACKAGE_EVENT, { detail: { kind: c.kind, id: c.id } }))}
-          className="flex w-[190px] flex-none flex-col overflow-hidden rounded-2xl border border-[#EDE6D8]/12 bg-[#0B1424] text-left transition hover:border-[#FF6A2E]">
+          className="flex w-[190px] flex-none flex-col overflow-hidden border border-[#ECE6DA]/12 bg-[#080B10] text-left transition-colors hover:border-[#D6C09A]">
           {c.image ? <img src={c.image} alt="" loading="lazy" className="h-24 w-full object-cover" />
-            : <span className="flex h-24 w-full items-center justify-center bg-[#FF6A2E]/15"><Sparkles className={`h-6 w-6 ${orange}`} /></span>}
+            : <span className="h-24 w-full bg-[#121822]" />}
           <span className="flex flex-col gap-1 p-3">
-            <span className={`${mono} text-[11px] ${soft}`}>{c.place}{c.nights ? ` · ${c.nights} nights` : ""}</span>
-            <b className="text-sm leading-snug">{c.title}</b>
-            <span className={`flex items-center justify-between text-sm ${orange}`}>
-              {c.from_pp ? `From ${rand(c.from_pp, c.currency)} pp` : "Ask for a price"} <ArrowRight className="h-4 w-4" />
-            </span>
+            <span className={`text-[11px] ${soft}`}>{c.place}{c.nights ? ` · ${c.nights} nights` : ""}</span>
+            <b className="text-[13px] leading-snug font-semibold">{c.title}</b>
+            <span className={`text-[12.5px] ${brass}`}>{c.from_pp ? `From ${rand(c.from_pp, c.currency)} pp` : "Ask for a price"}</span>
           </span>
         </button>
       ))}
@@ -160,61 +160,26 @@ function PackageCards({ cards }: { cards: ChatCard[] }) {
   );
 }
 
-export function Concierge() {
-  const [on, setOn] = useState(false);
-  return (
-    <section id="concierge" data-stop className={`relative z-10 grid scroll-mt-20 items-center gap-12 ${gutter} py-24 md:py-28 lg:grid-cols-[1.1fr_.9fr]`}>
-      <div className="lg:order-2 flex flex-col gap-6">
-        <StopLabel><Sparkles className="h-4 w-4" /> Stop 2 · AI concierge, 24/7</StopLabel>
-        <h2 className={h2}>Plan it <span className={orange}>mid-air.</span></h2>
-        <p className={`text-lg leading-relaxed ${soft}`}>
-          Our AI concierge knows our trips and specials, shows you live packages with today's prices, books a call with a consultant, or hands you to a real person on WhatsApp. Or it builds your brief so a consultant can send your quote. Day or night.
-        </p>
-        <ul className="flex flex-col gap-3 text-[15px]">
-          {["Answers questions about us, any time", "Live packages and prices, right in the chat", "Books your call, or hands you to a consultant on WhatsApp", "Says it's an AI, and asks before saving your details (POPIA)"].map((x) => (
-            <li key={x} className="flex items-center gap-3"><Check className={`h-4 w-4 flex-none ${orange}`} />{x}</li>
-          ))}
-        </ul>
-      </div>
-      <div className="lg:order-1">
-        {on ? <ChatWindow /> : (
-          <button type="button" onClick={() => setOn(true)} className={`group flex h-[560px] w-full flex-col items-center justify-center gap-5 border-dashed text-center transition hover:border-[#FF6A2E] ${panel}`}>
-            <span className="d-float flex h-20 w-20 items-center justify-center rounded-full bg-[#FF6A2E] text-[#0B1424]"><Bot className="h-9 w-9" /></span>
-            <span className={`${display} text-3xl`}>Start a conversation</span>
-            <span className={soft}>Chat with our AI concierge</span>
-          </button>
-        )}
-      </div>
-    </section>
-  );
-}
-
-/** The floating "Ask our concierge" button, above the WhatsApp button. Hidden while the concierge section
- *  itself is on screen, where it would cover the chat. */
+/** The concierge as a panel over any slide. Opens on OPEN_EVENT; while open, the deck's autoplay waits. */
 export function ConciergeLauncher() {
   const [open, setOpen] = useState(false);
-  const [sectionShowing, setSectionShowing] = useState(false);
   useEffect(() => {
     const show = () => setOpen(true);
     window.addEventListener(OPEN_EVENT, show);
-    const section = document.getElementById("concierge");
-    const io = new IntersectionObserver(([e]) => setSectionShowing(!!e?.isIntersecting), { threshold: 0.2 });
-    if (section) io.observe(section);
-    return () => { window.removeEventListener(OPEN_EVENT, show); io.disconnect(); };
+    return () => window.removeEventListener(OPEN_EVENT, show);
   }, []);
-  if (sectionShowing && !open) return null;
+  useEffect(() => {
+    document.documentElement.classList.toggle("chat-open", open);
+    if (!open) return;
+    const esc = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    addEventListener("keydown", esc);
+    return () => removeEventListener("keydown", esc);
+  }, [open]);
+  if (!open) return null;
   return (
-    <>
-      {open && (
-        <div className="fixed right-4 bottom-24 z-30 w-[min(400px,calc(100vw-2rem))] md:right-6 md:bottom-28">
-          <ChatWindow compact onClose={() => setOpen(false)} />
-        </div>
-      )}
-      {!open && (
-        <button type="button" onClick={() => setOpen(true)} className="d-rise fixed right-4 bottom-24 z-30 flex min-h-12 items-center gap-2 rounded-full bg-[#FF6A2E] px-5 font-bold text-[#0B1424] shadow-[0_12px_30px_rgba(0,0,0,.5)] md:right-6 md:bottom-28">
-          <Bot className="h-5 w-5" /> Ask our concierge
-        </button>
-      )}
-    </>
+    <div role="dialog" aria-label="Concierge" className="d-slide fixed top-[clamp(72px,10vh,104px)] right-[clamp(12px,3vw,56px)] bottom-[84px] z-[75] flex w-[min(420px,calc(100vw-24px))]">
+      <ChatWindow onClose={() => setOpen(false)} className="w-full" />
+    </div>
   );
 }
+

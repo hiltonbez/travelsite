@@ -1,21 +1,26 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ConceptPage } from "@/designs/studio";
-import studioCss from "@/designs/studio/studio.css?url";
-import { CONCEPTS } from "@/designs/studio/concepts";
+import { LittleBigSite } from "@/designs/little-big";
+import littleBigCss from "@/designs/little-big/little-big.css?url";
+
+const description =
+  "Little / Big: family holidays planned by parents. An age-aware planner, real example days, live supplier prices and a site that reads differently for grown-ups and kids.";
 
 export const Route = createFileRoute("/designs/little-big")({
   head: () => ({
     meta: [
-      { title: "Little / Big — TribeTravel Design Collection" },
-      { name: "description", content: CONCEPTS.find((c) => c.id === "little-big")!.rationale },
+      { title: "Little / Big — family holidays, planned by parents · AiFundi web design" },
+      { name: "description", content: description },
+      { property: "og:title", content: "Little / Big — a family travel website by AiFundi" },
+      { property: "og:description", content: description },
     ],
     links: [
-      { rel: "stylesheet", href: studioCss },
+      { rel: "stylesheet", href: littleBigCss },
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700&family=Bodoni+Moda:ital,wght@0,400;0,500;1,400;1,500&family=Outfit:wght@400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..600,0..100,0..1;1,9..144,300..600,0..100,0..1&display=swap",
       },
     ],
   }),
-  component: () => <ConceptPage id="little-big" />,
+  component: LittleBigSite,
 });

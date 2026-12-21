@@ -37,7 +37,7 @@ export const PACKAGES: Package[] = [
   { id: "new", name: "New Website", design: "Design Studio", href: "/designs/studio", tagline: "A new 6-page site from scratch, built on Tribe.",
     summary: "A new 6-page website in one of our ten designs, with the AI Concierge, quote and contact forms into Tribe, live packages and online booking.",
     image: "/images/landing/new.jpg", tribe: 8500, other: 14000, monthly: 0, market: "R35k – R60k", pages: 6 },
-  { id: "pro", name: "Tribe Site Pro", design: "Living Map", href: "/designs/living-map", tagline: "More looks, bookings and automated follow-ups.",
+  { id: "pro", name: "Tribe Site Pro", design: "Tamboti", href: "/designs/living-map", tagline: "More looks, bookings and automated follow-ups.",
     summary: "Up to 10 pages and three design looks, plus group bookings with seat limits, lead reminders and WhatsApp and email updates to clients.",
     image: "/images/landing/pro.jpg", tribe: 16500, other: 24500, monthly: 250, market: "R60k – R120k", popular: true, pages: 10 },
   { id: "platform", name: "Business Platform", design: "Atlas", href: "/designs/atlas", tagline: "Your own dashboard and reports, and workflows that run themselves.",

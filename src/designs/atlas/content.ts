@@ -91,8 +91,8 @@ export const WEEKLY = [22, 26, 24, 31, 29, 34, 33, 38, 36, 41, 44, 47];
 export const MONTHLY: [string, number][] = [["Jun", 1.42], ["Jul", 1.71], ["Aug", 1.55], ["Sep", 1.88], ["Oct", 1.95], ["Nov", 2.36]];
 export const FUNNEL: [string, number][] = [["Website visits", 8420], ["Enquiries", 186], ["Quotes sent", 121], ["Quotes opened", 104], ["Booked", 42]];
 export const BY_DESTINATION: [string, number, string][] = [
-  ["Mauritius", 742000, "#0E9FAE"], ["Zanzibar", 468000, "#1D6FD8"], ["Cape Town", 336000, "#F08C2E"],
-  ["Greek islands", 418000, "#7B61FF"], ["Kruger", 214000, "#5AB06B"], ["Other", 182000, "#94A3B8"],
+  ["Mauritius", 742000, "#0C1B2A"], ["Zanzibar", 468000, "#1F4E79"], ["Cape Town", 336000, "#3C9A96"],
+  ["Greek islands", 418000, "#7F9BBE"], ["Kruger", 214000, "#C29A55"], ["Other", 182000, "#C9CFD4"],
 ];
 export const BY_SOURCE: [string, number][] = [["AI web chat", 61], ["Quote form", 54], ["WhatsApp", 38], ["Group departures", 19], ["Online booking", 14]];
 
@@ -108,10 +108,10 @@ export const CLIENTS: Client[] = [
 
 export type Supplier = { name: string; kind: string; status: "Live" | "Example" | "Manual"; last: string; bookings: number; colour: string };
 export const SUPPLIERS: Supplier[] = [
-  { name: "Beachcomber", kind: "Live rates · online booking", status: "Live", last: "Synced 2 min ago", bookings: 18, colour: "#0E9FAE" },
-  { name: "Thompsons Holidays", kind: "Live packages · enquire", status: "Live", last: "Synced 6 min ago", bookings: 15, colour: "#F08C2E" },
-  { name: "Coastline Cruises", kind: "Example feed · enquire", status: "Example", last: "Synced 11 min ago", bookings: 6, colour: "#7B61FF" },
-  { name: "Airlink", kind: "Contracted fares · manual", status: "Manual", last: "Rates loaded 1 Nov", bookings: 9, colour: "#94A3B8" },
+  { name: "Beachcomber", kind: "Live rates · online booking", status: "Live", last: "Synced 2 min ago", bookings: 18, colour: "#3C9A96" },
+  { name: "Thompsons Holidays", kind: "Live packages · enquire", status: "Live", last: "Synced 6 min ago", bookings: 15, colour: "#C29A55" },
+  { name: "Coastline Cruises", kind: "Example feed · enquire", status: "Example", last: "Synced 11 min ago", bookings: 6, colour: "#7F9BBE" },
+  { name: "Airlink", kind: "Contracted fares · manual", status: "Manual", last: "Rates loaded 1 Nov", bookings: 9, colour: "#A9B4BE" },
 ];
 
 export const RESORT = resort5;

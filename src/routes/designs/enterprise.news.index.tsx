@@ -3,6 +3,6 @@ import { NewsPage } from "@/designs/enterprise";
 import { BRAND } from "@/designs/shared";
 
 export const Route = createFileRoute("/designs/enterprise/news/")({
-  head: () => ({ meta: [{ title: `Travel news — ${BRAND.name}` }] }),
+  head: () => ({ meta: [{ title: `Journal — ${BRAND.name}` }] }),
   component: NewsPage,
 });

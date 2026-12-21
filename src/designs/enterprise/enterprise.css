@@ -1,0 +1,88 @@
+/* The Enterprise design's motion and the few things Tailwind can't say: the header that follows the slide's tone,
+   the slow push-in on films and photos, masked headline lines, drawn routes, the brass rule. All motion is slow and
+   eased like aifundi.io (cubic-bezier(.6,0,.2,1)) and switches off for prefers-reduced-motion. */
+.ent-root { --slow: cubic-bezier(.6, 0, .2, 1); font-family: 'Instrument Sans', system-ui, sans-serif; color: #ECE6DA; }
+.ent-root ::selection { background: #D6C09A; color: #0C1016; }
+
+/* The bar under the slides follows the slide: ink on dark slides, ivory on light ones. */
+.ent-root .deck-bar[data-tone="light"] { --deck-bg: #F1ECE3; --deck-fg: #161B22; --deck-accent: #7E6440; }
+.ent-root .deck-bar { letter-spacing: .04em; }
+.ent-root .deck-next:hover { color: #0C1016 !important; }
+
+/* The header: ivory over dark slides, ink over light ones. */
+.ent-head { color: #ECE6DA; transition: color .8s var(--slow); }
+.ent-root[data-tone="light"] .ent-head { color: #161B22; }
+.ent-head .ent-cta { background: #ECE6DA; color: #0C1016; transition: background-color .5s, color .5s; }
+.ent-root[data-tone="light"] .ent-head .ent-cta { background: #0C1016; color: #F1ECE3; }
+.ent-head .ent-cta:hover { background: #D6C09A; color: #0C1016; }
+.ent-head a.is-here { color: #D6C09A; }
+.ent-root[data-tone="light"] .ent-head a.is-here { color: #7E6440; }
+.ent-navlink { position: relative; }
+.ent-navlink::after { content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform .6s var(--slow); }
+.ent-navlink:hover::after, .ent-navlink.is-here::after { transform: scaleX(1); transform-origin: left; }
+
+/* Slow push-in on a slide's film or photo while it is on screen. */
+.ent-kb { transform: scale(1.04); transform-origin: 50% 55%; will-change: transform; }
+.deck-slide.is-on .ent-kb, .is-flow .ent-kb { animation: ent-kb 26s linear both; }
+@keyframes ent-kb { from { transform: scale(1.04); } to { transform: scale(1.16); } }
+
+/* Masked headline: each line rises out of its own mask when the slide builds. */
+.ent-mask { display: block; overflow: hidden; padding-bottom: .08em; margin-bottom: -.08em; }
+.ent-mask > span { display: block; transform: translateY(108%); transition: transform 1.25s var(--slow); transition-delay: calc(var(--i, 0) * 120ms + 300ms); }
+.is-built .ent-mask > span, .is-flow .ent-mask > span { transform: none; }
+
+/* A brass hairline that draws in from the left. */
+.ent-rule { display: block; height: 1px; background: #B8996A; transform: scaleX(0); transform-origin: left; transition: transform 1.6s var(--slow) .5s; }
+.is-built .ent-rule, .is-flow .ent-rule { transform: scaleX(1); }
+
+/* Routes on the map: drawn when the slide arrives, one after another. */
+.ent-arc { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 2.2s var(--slow); transition-delay: calc(var(--i, 0) * 180ms + 600ms); }
+.is-built .ent-arc, .is-flow .ent-arc { stroke-dashoffset: 0; }
+.ent-pin { opacity: 0; transition: opacity .8s var(--slow); transition-delay: calc(var(--i, 0) * 180ms + 1600ms); }
+.is-built .ent-pin, .is-flow .ent-pin { opacity: 1; }
+.ent-pulse { transform-box: fill-box; transform-origin: center; animation: ent-pulse 3.2s var(--slow) infinite; }
+@keyframes ent-pulse { 0% { transform: scale(.6); opacity: .7; } 100% { transform: scale(2.6); opacity: 0; } }
+
+/* A dot of light that travels along a line (the automation pipeline). */
+.ent-travel { position: absolute; top: 50%; left: 0; width: 64px; height: 1px; margin-top: -0.5px; background: linear-gradient(90deg, transparent, #D6C09A); animation: ent-travel 2.6s var(--slow) infinite; }
+@keyframes ent-travel { from { left: -64px; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } to { left: 100%; opacity: 0; } }
+
+/* Phone screens cross-fade and drift. */
+.ent-screen { position: absolute; inset: 0; opacity: 0; transform: translateY(14px); transition: opacity .9s var(--slow), transform 1.1s var(--slow); }
+.ent-screen.is-on { opacity: 1; transform: none; }
+
+/* A caret for text that types in. */
+.ent-caret::after { content: ""; display: inline-block; width: 1px; height: 1em; margin-left: 2px; vertical-align: -0.12em; background: currentColor; animation: ent-blink 1s steps(1) infinite; }
+@keyframes ent-blink { 50% { opacity: 0; } }
+
+/* Photos that settle on hover. */
+.ent-zoom img { transition: transform 1.6s var(--slow), filter 1.2s var(--slow); }
+.ent-zoom:hover img { transform: scale(1.05); }
+
+/* Grain over films, for a filmic finish. */
+.ent-grain::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .07; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+.ent-scroll { scrollbar-width: thin; scrollbar-color: rgb(236 230 218 / .2) transparent; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ent-kb, .deck-slide.is-on .ent-kb { animation: none; transform: none; }
+  .ent-mask > span, .ent-rule, .ent-arc, .ent-pin, .ent-screen { transition: none; }
+  .ent-mask > span { transform: none; }
+  .ent-rule { transform: none; }
+  .ent-arc { stroke-dashoffset: 0; }
+  .ent-pin { opacity: 1; }
+  .ent-pulse, .ent-travel, .ent-caret::after { animation: none; }
+}
+
+/* The booking and holiday dialogs (portalled to <body>, so themed by class): ink, ivory and brass, square corners. */
+.ent-dialog {
+  --background: #0E131B; --foreground: #ECE6DA; --primary: #ECE6DA; --primary-foreground: #0C1016;
+  --muted-foreground: #A39F95; --accent: rgb(236 230 218 / .06); --border: rgb(236 230 218 / .14);
+  --input: rgb(236 230 218 / .18); --ring: #D6C09A; --destructive: #E8D9B8; --radius: 0px;
+  font-family: "Instrument Sans", system-ui, sans-serif; color-scheme: dark;
+  background: var(--background); color: var(--foreground); border-color: var(--border); border-radius: 0 !important;
+}
+.ent-dialog option { background: #0E131B; }
+.ent-dialog .font-display { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 500; text-transform: none; letter-spacing: -0.01em; }
+.ent-dialog button, .ent-dialog input, .ent-dialog select { border-radius: 0 !important; }

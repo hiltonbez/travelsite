@@ -80,15 +80,15 @@ const PAGES = [
   { path: "/designs/window-seat/quote", file: "designs/window-seat/quote/index.html", status: 200 },
   { path: "/designs/window-seat/contact", file: "designs/window-seat/contact/index.html", status: 200 },
   { path: "/designs/window-seat/privacy", file: "designs/window-seat/privacy/index.html", status: 200 },
-  // Tribe Site Pro: Living Map
+  // Tribe Site Pro: Tamboti (was Living Map)
   { path: "/designs/living-map", file: "designs/living-map/index.html", status: 200 },
   { path: "/designs/living-map/destinations", file: "designs/living-map/destinations/index.html", status: 200 },
-  { path: "/designs/living-map/destinations/mauritius", file: "designs/living-map/destinations/mauritius/index.html", status: 200 },
+  { path: "/designs/living-map/destinations/okavango", file: "designs/living-map/destinations/okavango/index.html", status: 200 },
+  { path: "/designs/living-map/destinations/sabi-sand", file: "designs/living-map/destinations/sabi-sand/index.html", status: 200 },
+  { path: "/designs/living-map/destinations/serengeti", file: "designs/living-map/destinations/serengeti/index.html", status: 200 },
+  { path: "/designs/living-map/destinations/amboseli", file: "designs/living-map/destinations/amboseli/index.html", status: 200 },
+  { path: "/designs/living-map/destinations/namib", file: "designs/living-map/destinations/namib/index.html", status: 200 },
   { path: "/designs/living-map/destinations/zanzibar", file: "designs/living-map/destinations/zanzibar/index.html", status: 200 },
-  { path: "/designs/living-map/destinations/victoria-falls", file: "designs/living-map/destinations/victoria-falls/index.html", status: 200 },
-  { path: "/designs/living-map/destinations/kruger", file: "designs/living-map/destinations/kruger/index.html", status: 200 },
-  { path: "/designs/living-map/destinations/cape-town", file: "designs/living-map/destinations/cape-town/index.html", status: 200 },
-  { path: "/designs/living-map/destinations/santorini", file: "designs/living-map/destinations/santorini/index.html", status: 200 },
   { path: "/designs/living-map/departures", file: "designs/living-map/departures/index.html", status: 200 },
   { path: "/designs/living-map/book", file: "designs/living-map/book/index.html", status: 200 },
   { path: "/designs/living-map/specials", file: "designs/living-map/specials/index.html", status: 200 },
@@ -138,10 +138,10 @@ const PAGES = [
 
 // sitemap.xml and robots.txt (2 Nov 2026, TribeTravel's SEO Agent): Google reads the sitemap to find every page.
 // The site's address is VITE_SITE_URL if it's set, else what TribeTravel's feed says (seo.site_url, 3 Nov 2026, so nobody
-// has to set it per site); the demo agency's site defaults to travelsite.aifundi.io. Only the demo agency's site lists the design gallery; an agency's own site is its home page.
+// has to set it per site); the demo agency's site defaults to webdev.aifundi.io. Only the demo agency's site lists the design gallery; an agency's own site is its home page.
 const SLUG = process.env.VITE_AGENCY_SLUG || "sunset-travel";
 let SITE_URL = (process.env.VITE_SITE_URL || "").trim().replace(/\/$/, "");
-const DEMO_SITE_URL = SLUG === "sunset-travel" ? "https://travelsite.aifundi.io" : "";
+const DEMO_SITE_URL = SLUG === "sunset-travel" ? "https://webdev.aifundi.io" : "";
 
 function sitemapXml(siteUrl, slug, pages = PAGES, today = new Date().toISOString().slice(0, 10)) {
   const listed = pages.filter((p) => p.status === 200 && !p.path.endsWith("/news/post")

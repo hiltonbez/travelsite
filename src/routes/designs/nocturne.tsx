@@ -1,21 +1,24 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ConceptPage } from "@/designs/studio";
-import studioCss from "@/designs/studio/studio.css?url";
-import { CONCEPTS } from "@/designs/studio/concepts";
+import { NocturneSite } from "@/designs/nocturne";
+import nocturneCss from "@/designs/nocturne/nocturne.css?url";
 
 export const Route = createFileRoute("/designs/nocturne")({
   head: () => ({
     meta: [
-      { title: "Nocturne — TribeTravel Design Collection" },
-      { name: "description", content: CONCEPTS.find((c) => c.id === "nocturne")!.rationale },
+      { title: "Nocturne — A cinematic private collection · AiFundi web design sample" },
+      {
+        name: "description",
+        content:
+          "Nocturne, a luxury travel website design by AiFundi: a low-lit, cinematic slide deck with a private collection reel, a safari told night by night, a private compass planner and a discreet AI concierge.",
+      },
     ],
     links: [
-      { rel: "stylesheet", href: studioCss },
+      { rel: "stylesheet", href: nocturneCss },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700&family=Bodoni+Moda:ital,wght@0,400;0,500;1,400;1,500&family=Outfit:wght@400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Manrope:wght@300;400;500;600&display=swap",
       },
     ],
   }),
-  component: () => <ConceptPage id="nocturne" />,
+  component: NocturneSite,
 });

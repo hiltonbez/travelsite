@@ -1,42 +1,45 @@
-// Stop 6: the client's own account. Sign in and register are TribeTravel's pages on the agency's address
+// The client's own account. Sign in and register are TribeTravel's pages on the agency's address
 // (<slug>.tribetravel.io/my-trips), so passwords and passports never pass through this site.
-import { ArrowRight, CreditCard, FileText, MessageCircle, ReceiptText, ShieldCheck, UserRound } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { ACCOUNT_URL, SIGN_IN_URL } from "@/lib/site-content";
-import { StopLabel } from "@/designs/enterprise/parts";
-import { btn, ghost, gutter, h2, label, mono, orange, panel, soft } from "@/designs/enterprise/theme";
+import { Eyebrow, Mask } from "@/designs/enterprise/parts";
+import { brass, btn, ghost, h2, serif, soft } from "@/designs/enterprise/theme";
 
-const WHAT: [typeof ReceiptText, string, string][] = [
-  [ReceiptText, "Your quotes", "Every quote, its status and the full details."],
-  [CreditCard, "Payments due", "What's still to pay, when it's due, and a Pay button."],
-  [MessageCircle, "Messages", "Your conversations with your consultant, in one place."],
-  [FileText, "Travel documents", "Vouchers, tickets and your itinerary, ready to download."],
-  [ShieldCheck, "Passports, sent securely", "Upload passports and IDs. Stored encrypted; only your consultant can open them."],
+const WHAT: [string, string][] = [
+  ["Quotes", "Every quote, its status and the full day-by-day detail."],
+  ["Payments", "What is still due, and when, with a button to pay it."],
+  ["Messages", "The whole conversation with your consultant, in one thread."],
+  ["Documents", "Vouchers, e-tickets and the final itinerary, ready to download."],
+  ["Passports", "Uploaded once, stored encrypted, opened only by your consultant."],
 ];
 
-export function YourAccount() {
+export function YourAccount({ n = "07" }: { n?: string }) {
   return (
-    <section id="account" data-stop className={`relative z-10 grid scroll-mt-20 items-center gap-12 ${gutter} py-24 md:py-28 lg:grid-cols-[1fr_1fr]`}>
-      <div className="flex flex-col gap-5">
-        <StopLabel><UserRound className="h-4 w-4" /> Stop 6 · Your account</StopLabel>
-        <h2 className={h2}>Your trips, <span className={orange}>all in one place.</span></h2>
-        <p className={`text-lg leading-relaxed ${soft}`}>
-          Create your account with your name, email and mobile. We email you a link to set your password, and from then on everything for your trip is here.
+    <div className="grid grid-cols-1 min-h-full items-center gap-[clamp(28px,6vw,110px)] lg:grid-cols-[1fr_1fr]">
+      <div className="flex flex-col gap-6">
+        <Eyebrow n={n}>Client accounts</Eyebrow>
+        <Mask className={h2} lines={["Every trip,", <em key="e" className="text-[#D6C09A]">in one place.</em>]} />
+        <p data-b="" style={{ ["--i" as string]: 2 }} className={`max-w-[46ch] text-[15.5px] leading-relaxed ${soft}`}>
+          Clients open an account with a name, email and mobile number. A link sets the password, and from then on quotes, payments and papers live here.
         </p>
-        <div className="flex flex-wrap gap-3">
-          <a href={SIGN_IN_URL} className={`${btn} min-h-14 px-8`}>Sign in <ArrowRight className="h-4 w-4" /></a>
-          <a href={`${ACCOUNT_URL}/register`} className={`${ghost} min-h-14 px-8`}>Create my account</a>
+        <div data-b="" style={{ ["--i" as string]: 3 }} className="flex flex-wrap gap-3">
+          <a href={SIGN_IN_URL} className={btn}>Sign in <ArrowRight className="h-4 w-4" strokeWidth={1.5} /></a>
+          <a href={`${ACCOUNT_URL}/register`} className={ghost}>Create an account</a>
         </div>
-        <p className={`text-sm ${soft}`}>Already travelled with us? Use the email we have for you and your trips show straight away.</p>
+        <p data-b="" style={{ ["--i" as string]: 4 }} className={`text-[13px] ${soft}`}>Travelled with us before? Use the email we have on file and past trips appear straight away.</p>
       </div>
-      <ul className={`flex flex-col divide-y divide-[#EDE6D8]/10 p-2 ${panel}`}>
-        {WHAT.map(([Icon, title, text]) => (
-          <li key={title} className="flex items-start gap-4 p-4">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#FF6A2E]/15"><Icon className={`h-5 w-5 ${orange}`} /></span>
-            <span className="flex flex-col gap-0.5"><b>{title}</b><span className={`text-sm ${soft}`}>{text}</span></span>
+      <ol className="flex flex-col">
+        {WHAT.map(([title, text], i) => (
+          <li key={title} data-b="" style={{ ["--i" as string]: 2 + i }} className="group grid grid-cols-[48px_1fr] items-baseline gap-4 border-t border-[#ECE6DA]/12 py-[clamp(12px,2.2vh,20px)] last:border-b">
+            <span className={`text-[12px] font-semibold tabular-nums tracking-[0.16em] ${brass}`}>{String(i + 1).padStart(2, "0")}</span>
+            <span className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:gap-6">
+              <b className={`${serif} w-[160px] flex-none text-[28px] leading-none font-medium transition-colors duration-500 group-hover:text-[#D6C09A]`}>{title}</b>
+              <span className={`text-[14px] leading-relaxed ${soft}`}>{text}</span>
+            </span>
           </li>
         ))}
-        <li className={`p-4 ${label} ${mono} ${soft}`}>Secure sign-in by TribeTravel</li>
-      </ul>
-    </section>
+        <li data-b="" style={{ ["--i" as string]: 8 }} className={`pt-4 text-[11px] uppercase tracking-[0.2em] ${soft}`}>Secure sign-in by TribeTravel</li>
+      </ol>
+    </div>
   );
 }

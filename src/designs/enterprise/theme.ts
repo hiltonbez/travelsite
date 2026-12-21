@@ -1,32 +1,66 @@
-// The Enterprise design's "Night flight" look, shared by every page: a night-time navigation chart with a navy page,
-// ivory ink and runway orange as the one accent (text on orange is navy).
-export const ENTERPRISE_FONTS = "family=Archivo:wdth,wght@125,500;125,800&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600";
+// The Enterprise design's look, shared by every page: a private travel office at night. Deep ink, warm ivory and one
+// restrained metal (champagne brass). A high-contrast serif for the voice, a precise sans for the facts. No red, no
+// orange, no gradients on words. Every page is a full-screen deck (src/site-kit/deck.tsx).
+export const ENTERPRISE_FONTS =
+  "family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Instrument+Sans:wght@400;500;600";
 
-export const display = "font-['Archivo','Arial_Black',sans-serif] [font-stretch:125%] font-extrabold uppercase [text-wrap:balance]";
-export const mono = "font-['JetBrains_Mono',ui-monospace,monospace]";
-export const label = `${mono} text-[11px] uppercase tracking-[0.14em]`;
-export const orange = "text-[#FF6A2E]";
-export const soft = "text-[#B9B3A6]";
-export const h2 = `${display} text-[clamp(32px,4.4vw,64px)] leading-[0.94]`;
-export const panel = "rounded-[22px] border border-[#EDE6D8]/12 bg-[#111D33]";
-export const btn = "inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#FF6A2E] px-6 text-[15px] font-semibold text-[#0B1424] transition hover:-translate-y-0.5 disabled:cursor-wait disabled:opacity-60 disabled:hover:translate-y-0";
-export const ghost = "inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[#EDE6D8]/60 px-6 text-[15px] font-semibold transition hover:border-[#FF6A2E] hover:text-[#FF6A2E]";
-export const input = "min-h-12 w-full rounded-xl border border-[#EDE6D8]/15 bg-[#0B1424] px-4 text-[15px] text-[#EDE6D8] outline-none placeholder:text-[#B9B3A6]/70 focus:border-[#FF6A2E]";
-export const gutter = "px-[max(16px,5vw)]";
+/** Colours, for the few places that need them as values (SVG, the deck theme). */
+export const C = {
+  ink: "#0C1016",
+  deep: "#080B10",
+  panel: "#121822",
+  ivory: "#F1ECE3",
+  stone: "#E4DDD0",
+  paper: "#ECE6DA",
+  mute: "#A39F95",
+  brass: "#B8996A",
+  brassLight: "#D6C09A",
+  brassDark: "#7E6440",
+  inkText: "#161B22",
+};
+
+export const serif = "font-['Cormorant_Garamond',Georgia,serif] font-medium tracking-[-0.012em]";
+export const sans = "font-['Instrument_Sans',system-ui,sans-serif]";
+/** The small spaced capitals every section opens with. */
+export const label = "text-[11px] font-semibold uppercase tracking-[0.24em]";
+export const brass = "text-[#D6C09A]";
+export const brassOnLight = "text-[#7E6440]";
+export const soft = "text-[#A39F95]";
+export const softOnLight = "text-[#5D6068]";
+export const h1 = `${serif} text-[clamp(44px,6.4vw,108px)] leading-[0.95]`;
+export const h2 = `${serif} text-[clamp(36px,4.2vw,68px)] leading-[0.98]`;
+export const h3 = `${serif} text-[clamp(26px,2.3vw,36px)] leading-[1.05]`;
+export const panel = "border border-[#ECE6DA]/12 bg-[#121822]/80";
+export const btn =
+  "inline-flex min-h-12 items-center justify-center gap-3 bg-[#ECE6DA] px-7 text-[12px] font-semibold uppercase tracking-[0.18em] text-[#0C1016] transition-colors duration-500 hover:bg-[#D6C09A] disabled:cursor-wait disabled:opacity-60";
+export const ghost =
+  "inline-flex min-h-12 items-center justify-center gap-3 border border-[#ECE6DA]/35 px-7 text-[12px] font-semibold uppercase tracking-[0.18em] transition-colors duration-500 hover:border-[#D6C09A] hover:text-[#D6C09A]";
+export const btnOnLight =
+  "inline-flex min-h-12 items-center justify-center gap-3 bg-[#0C1016] px-7 text-[12px] font-semibold uppercase tracking-[0.18em] text-[#F1ECE3] transition-colors duration-500 hover:bg-[#7E6440] disabled:cursor-wait disabled:opacity-60";
+export const ghostOnLight =
+  "inline-flex min-h-12 items-center justify-center gap-3 border border-[#161B22]/30 px-7 text-[12px] font-semibold uppercase tracking-[0.18em] transition-colors duration-500 hover:border-[#7E6440] hover:text-[#7E6440]";
+/** An underlined field, for forms on a dark slide. */
+export const input =
+  "min-h-11 w-full rounded-none border-0 border-b border-[#ECE6DA]/25 bg-transparent px-0 text-[16px] text-[#ECE6DA] outline-none transition-colors placeholder:text-[#A39F95]/70 focus:border-[#D6C09A] [color-scheme:dark]";
+/** A boxed field, for dialogs and chat. */
+export const inputBox =
+  "min-h-12 w-full rounded-none border border-[#ECE6DA]/18 bg-[#080B10]/60 px-4 text-[15px] text-[#ECE6DA] outline-none transition-colors placeholder:text-[#A39F95]/70 focus:border-[#D6C09A] [color-scheme:dark]";
+/** Room for the fixed header above a slide's content, and the gutter either side. */
+export const pad = "px-[clamp(20px,5vw,88px)] pt-[clamp(84px,12vh,124px)] pb-[clamp(20px,4.5vh,52px)]";
 
 /** Every page of the Enterprise site lives under this path. */
 export const BASE = "/designs/enterprise";
 
 export const MENU: [string, string][] = [
   [`${BASE}/destinations`, "Destinations"],
-  [`${BASE}#live`, "Book online"],
+  [`${BASE}#live`, "Book"],
   [`${BASE}/gallery`, "Gallery"],
-  [`${BASE}/news`, "Travel news"],
-  [`${BASE}/about`, "About"],
+  [`${BASE}/news`, "Journal"],
+  [`${BASE}/about`, "The office"],
   [`${BASE}/contact`, "Contact"],
 ];
 
-/** The concierge panel opens from its section and from the floating button; this keeps them in step. */
+/** The concierge panel opens from its slide, the header and the app slide; this keeps them in step. */
 export const OPEN_EVENT = "tt-concierge-open";
-/** A package card in the concierge chat opens that package's dialog in Stop 1 (detail: { kind, id }). */
+/** A package card in the concierge chat opens that package's dialog in the live slide (detail: { kind, id }). */
 export const PACKAGE_EVENT = "tt-open-package";

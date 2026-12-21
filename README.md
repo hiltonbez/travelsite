@@ -1,7 +1,7 @@
 # Sun-Set Travel (demo agency website)
 
 The demo website for TribeTravel's website service, linked to the Demo Agency
-(`sunset-travel`) and live at https://travelsite.aifundi.io. Agents change its
+(`sunset-travel`) and live at https://webdev.aifundi.io. Agents change its
 words, pictures and sections in TribeTravel's visual editor (Website), then Publish.
 The design started in Lovable and is now maintained here: edit this repo, not the
 Lovable project. The agency's name on the page is `BRAND` in `src/lib/site-content.ts`.
@@ -87,7 +87,7 @@ In Coolify: Dockerfile build pack, port 80, auto-deploy on push to `main`.
   address comes from `seo.site_url` in the content (the first address under the agency's allowed website origins in
   TribeTravel), so nothing needs setting per site; `VITE_SITE_URL` overrides it if ever needed. It is the canonical
   address and `scripts/snapshot.mjs` writes `sitemap.xml` and `robots.txt` from it (the demo agency defaults to
-  travelsite.aifundi.io). `seo.google_verification` is Google's ownership tag on the home page: the SEO Agent uses it
+  webdev.aifundi.io). `seo.google_verification` is Google's ownership tag on the home page: the SEO Agent uses it
   to set up Search Console by itself.
 - A page for every special (`/trips/<slug>`) and every destination of the specials (`/destinations/<slug>`)
   (SEO Agent phase 2, `src/designs/window-seat/trips.tsx`): `scripts/snapshot.mjs` reads the same content feed and

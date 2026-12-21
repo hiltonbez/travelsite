@@ -9,7 +9,7 @@ import { loadSiteContent } from "@/lib/site-content";
 import { usePreview } from "@/lib/preview";
 import { agencySchema, homeTitle, siteUrl } from "@/lib/seo";
 
-// The home page. On the demo agency's site (SHOW_DESIGNS) it is AiFundi's website packages landing page (src/landing/);
+// The home page. On the demo agency's site (SHOW_DESIGNS) it is AiFundi Web Studio's landing page (src/landing/);
 // on any other agency's site, and inside TribeTravel's visual editor, it is Window Seat, whose words and pictures are the
 // agency's own, edited in that editor (which shows this page in a frame, see lib/preview.ts).
 export const Route = createFileRoute("/")({
@@ -18,8 +18,8 @@ export const Route = createFileRoute("/")({
   head: ({ loaderData }) => {
     const h = designHead("Window Seat", "Tailor-made holidays to Mauritius, Zanzibar, the Kruger and beyond, planned personally for you.", WINDOW_SEAT_FONTS);
     const { title, description } = SHOW_DESIGNS
-      ? { title: "Websites for travel agencies — AiFundi packages and pricing",
-          description: "AiFundi builds and hosts travel agency websites on TribeTravel: move your site to Tribe from R7,000 or get a new one from R8,500, each with an AI Concierge." }
+      ? { title: "Web design and development in South Africa — AiFundi Web Studio",
+          description: "AiFundi Web Studio designs, builds and hosts websites for South African corporates, SMEs and travel agencies: fast, findable, POPIA-ready, with an AI concierge on every page." }
       : homeTitle(loaderData);
     const url = siteUrl(loaderData);
     const tag = loaderData?.seo.googleVerification;

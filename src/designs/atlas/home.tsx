@@ -1,66 +1,85 @@
-// The home page's own sections: the globe of trips in progress, the three feeds arriving, where we go, group
-// departures, the automation and dashboard teasers, and the assistant beside the quote form.
+// The home page's slides (each one screen): the globe of trips in progress, the three feeds arriving, where we go,
+// group departures, how we work, behind the counter, the assistant beside the quote request, and the trip letter.
+// pages.tsx puts them in the deck.
 import { useEffect, useState } from "react";
-import { ArrowRight, Plane, Sparkles } from "lucide-react";
-import { rand } from "@/lib/packages";
-import { CITIES, DEPARTURES, DESTINATIONS, PLACE, TRIPS, type Destination } from "@/designs/atlas/content";
-import { openChat } from "@/designs/atlas/hooks";
-import { DashboardFrame, Kpis } from "@/designs/atlas/dashboard";
+import { ArrowRight, MessageSquare, Plane } from "lucide-react";
+import { CITIES, DESTINATIONS, PLACE, TRIPS, type Destination } from "@/designs/atlas/content";
+import { openChat, reducedMotion, useOnStage } from "@/designs/atlas/hooks";
+import { Departures } from "@/designs/atlas/book";
+import { DashboardFrame, Kpis, Trends } from "@/designs/atlas/dashboard";
 import { FeedStream } from "@/designs/atlas/feeds";
-import { FlowTeaser } from "@/designs/atlas/flow";
+import { FlowDiagram, useSteps } from "@/designs/atlas/flow";
 import { Globe } from "@/designs/atlas/globe";
-import { Eyebrow, LiveDot } from "@/designs/atlas/parts";
+import { FooterRow, Newsletter } from "@/designs/atlas/layout";
+import { CountUp, ExampleTag, Eyebrow, Lines, LiveDot } from "@/designs/atlas/parts";
 import { QuoteForm } from "@/designs/atlas/quote";
-import { BASE, FEEDS, btn, card, display, ghost, glass, glow, gutter, h2, label, mono, muted } from "@/designs/atlas/theme";
+import { BASE, FEEDS, btnLight, display, em, ghost, h1, h2, label, mono, muted } from "@/designs/atlas/theme";
 
-const coords = (lat: number, lon: number) =>
+export const coords = (lat: number, lon: number) =>
   `${Math.abs(lat).toFixed(1)}°${lat < 0 ? "S" : "N"} ${Math.abs(lon).toFixed(1)}°${lon < 0 ? "W" : "E"}`;
 
-export function Hero() {
+/** A slide's heading block: eyebrow, masked headline, a line of intro, and an optional link on the right. */
+export function Heading({ eyebrow, lines, intro, link, dark = false, className = "" }: { eyebrow: React.ReactNode; lines: React.ReactNode[]; intro?: React.ReactNode; link?: [string, string]; dark?: boolean; className?: string }) {
   return (
-    <section className={`relative grid items-center gap-4 ${gutter} pt-8 pb-16 lg:grid-cols-[1fr_1.05fr] lg:pt-12 lg:pb-24`}>
-      <div className="relative z-10 flex flex-col gap-6">
-        <Eyebrow className="d-rise"><LiveDot /> {TRIPS.length} trips in progress · sample</Eyebrow>
-        <h1 className={`d-rise ${display} max-w-[12ch] text-[clamp(46px,7.4vw,108px)] leading-[0.92] [animation-delay:.08s]`}>
-          The world is turning. <span className={glow}>Where to next?</span>
-        </h1>
-        <p className={`d-rise max-w-[50ch] text-lg leading-relaxed ${muted} [animation-delay:.18s] md:text-xl`}>
-          Right now our travellers are on beaches, in the bush and out at sea. Tell us where you'd like to be: we plan the route with live prices from three suppliers, and a real person replies the same day.
-        </p>
-        <div className="d-rise flex flex-wrap gap-3 [animation-delay:.28s]">
-          <a href={`${BASE}/contact#quote`} className={`${btn} min-h-14 px-8`}>Plan my trip <ArrowRight className="h-4 w-4" /></a>
-          <a href={`${BASE}/suppliers`} className={`${ghost} min-h-14 px-7`}>See live packages</a>
-        </div>
-        <ul className="d-rise flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold [animation-delay:.38s]">
-          {["3 live supplier feeds", "Quotes within 24 hours", "Group departures with seats you can see"].map((x) => (
-            <li key={x} className="flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-[#FFB547]" aria-hidden="true" />{x}</li>
-          ))}
-        </ul>
+    <div className={`flex flex-wrap items-end justify-between gap-x-10 gap-y-4 ${className}`}>
+      <div className="flex max-w-[760px] flex-col gap-4">
+        <Eyebrow>{eyebrow}</Eyebrow>
+        <Lines className={h2} lines={lines} />
+        {intro && <p data-b="" style={{ ["--i" as string]: 2 }} className={`max-w-[56ch] text-[16px] leading-relaxed md:text-[17px] ${dark ? "text-white/70" : muted}`}>{intro}</p>}
       </div>
-      <div className="relative mx-auto w-full max-w-[680px]">
-        <Globe rings label={`A globe turning slowly, with an arc for each of the ${TRIPS.length} trips our travellers are on right now, and three coloured rings for our live supplier feeds.`} />
-        <TripTicker />
-        <RingLegend />
-      </div>
-    </section>
+      {link && <a data-b="" style={{ ["--i" as string]: 3 }} href={link[0]} className={ghost}>{link[1]} <ArrowRight className="h-4 w-4" /></a>}
+    </div>
   );
 }
 
-/** One trip in progress at a time, in a glass card below the globe. Example travellers. */
+// ------------------------------------------------------------------ 1. the globe
+export function HeroContent() {
+  return (
+    <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-[1fr_1.05fr]">
+      <div className="relative z-10 flex flex-col gap-7">
+        <Eyebrow><LiveDot colour="#D6B97F" /> {TRIPS.length} trips in progress · example</Eyebrow>
+        <Lines as="h1" className={h1} lines={["The world,", <span key="e" className={em}>planned properly.</span>]} />
+        <p data-b="" style={{ ["--i" as string]: 3 }} className="max-w-[46ch] text-[17px] leading-relaxed text-white/72 md:text-[19px]">
+          Tailor-made holidays from South Africa, priced with live rates from three suppliers. A consultant who has been there replies the same day.
+        </p>
+        <div data-b="" style={{ ["--i" as string]: 4 }} className="flex flex-wrap gap-3">
+          <a href={`${BASE}/contact#quote`} className={`${btnLight} min-h-14 px-8`}>Plan my trip <ArrowRight className="h-4 w-4" /></a>
+          <a href={`${BASE}/suppliers`} className={`${ghost} min-h-14 px-7`}>See live packages</a>
+        </div>
+        <dl data-b="" style={{ ["--i" as string]: 5 }} className="mt-2 grid max-w-[520px] grid-cols-3 gap-6 border-t border-white/12 pt-5">
+          {([[3, "", "live supplier feeds"], [24, "h", "to your quote"], [TRIPS.length, "", "trips in progress"]] as [number, string, string][]).map(([n, s, t]) => (
+            <div key={t} className="flex flex-col gap-1">
+              <dt className="order-2 text-[12px] leading-snug text-white/55">{t}</dt>
+              <dd className={`${display} order-1 text-[34px] leading-none`}><CountUp value={n} suffix={s} /></dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+      <div data-b="" style={{ ["--i" as string]: 2 }} className="relative mx-auto w-full max-w-[min(660px,calc(100svh-190px))] max-lg:hidden">
+        <Globe rings label={`A globe turning slowly, with an arc for each of the ${TRIPS.length} trips our travellers are on right now, and three fine rings for our live supplier feeds.`} />
+        <TripTicker />
+        <RingLegend />
+      </div>
+    </div>
+  );
+}
+
+/** One trip in progress at a time, below the globe, while its slide is showing. Example travellers. */
 function TripTicker() {
   const [at, setAt] = useState(0);
+  const on = useOnStage();
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!on || reducedMotion()) return;
     const id = window.setInterval(() => { if (!document.hidden) setAt((a) => (a + 1) % TRIPS.length); }, 3000);
     return () => clearInterval(id);
-  }, []);
+  }, [on]);
   const t = TRIPS[at]!;
   return (
-    <div className={`absolute bottom-[3%] left-0 flex max-w-[78%] items-center gap-3 px-4 py-3 ${glass}`}>
-      <Plane className="h-5 w-5 flex-none rotate-45 text-[#F08C2E]" aria-hidden="true" />
+    <div className="absolute bottom-[4%] left-0 flex max-w-[78%] items-center gap-3 border border-white/12 bg-[#0B1A28]/70 px-4 py-3 backdrop-blur-md">
+      <Plane className="h-4 w-4 flex-none rotate-45 text-[#D6B97F]" aria-hidden="true" strokeWidth={1.6} />
       <span key={at} className="atlas-pop flex min-w-0 flex-col">
-        <b className={`${mono} text-sm`}>{t.from} → {t.to} <span className={`font-normal ${muted}`}>· {CITIES[t.to].name}</span></b>
-        <span className={`truncate text-xs ${muted}`}>{t.who} · {t.day} · example</span>
+        <b className={`${mono} text-[13px] font-normal`}>{t.from} → {t.to} <span className="text-white/55">· {CITIES[t.to].name}</span></b>
+        <span className="truncate text-xs text-white/55">{t.who} · {t.day} · example</span>
       </span>
     </div>
   );
@@ -69,152 +88,151 @@ function TripTicker() {
 /** What the three orbit rings are. */
 function RingLegend() {
   return (
-    <ul aria-label="Supplier feeds" className={`absolute top-[2%] right-0 hidden flex-col gap-1.5 px-4 py-3 sm:flex ${glass}`}>
+    <ul aria-label="Supplier feeds" className="absolute top-[3%] right-0 flex flex-col gap-2 border-l border-white/15 py-1 pl-4">
       {FEEDS.map((f) => (
-        <li key={f.key} className="flex items-center gap-2 text-xs font-semibold">
-          <span className="h-2.5 w-2.5 rounded-full border-2" style={{ borderColor: f.colour }} aria-hidden="true" />{f.name}{f.example ? <span className={muted}> (example)</span> : ""}
+        <li key={f.key} className="flex items-center gap-2.5 text-[12px] text-white/75">
+          <span className="h-px w-5" style={{ background: f.colour }} aria-hidden="true" />{f.name}{f.example ? <span className="text-white/45">(example)</span> : ""}
         </li>
       ))}
     </ul>
   );
 }
 
-export function FeedsSection() {
+// ------------------------------------------------------------------ 2. the feeds
+export function FeedsContent() {
   return (
-    <section className={`relative grid items-start gap-12 ${gutter} py-20 lg:grid-cols-[.9fr_1.1fr] lg:py-28`}>
-      <div className="flex flex-col gap-6 lg:sticky lg:top-28">
+    <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[.9fr_1.1fr]">
+      <div className="flex flex-col gap-6">
         <Eyebrow>Three supplier feeds · live</Eyebrow>
-        <h2 className={h2}>Three suppliers. <span className={glow}>One page.</span></h2>
-        <p className={`text-lg leading-relaxed ${muted}`}>
-          Each ring around the globe is one of our suppliers, sending its latest packages straight to this page through TribeTravel. Real rooms, real prices, updated while you look.
+        <Lines className={h2} lines={["Three suppliers.", <span key="e" className={em}>One page.</span>]} />
+        <p data-b="" style={{ ["--i" as string]: 2 }} className={`max-w-[48ch] text-[17px] leading-relaxed ${muted}`}>
+          Our suppliers send their latest packages straight to this site through TribeTravel. Real rooms at today's prices, updated while you look.
         </p>
-        <ul className="flex flex-col gap-2">
+        <ul data-b="" style={{ ["--i" as string]: 3 }} className="flex flex-col border-t border-[#0C1B2A]/10">
           {FEEDS.map((f) => (
-            <li key={f.key} className={`flex items-center gap-3 p-3.5 ${card}`}>
-              <span aria-hidden="true" className="relative flex h-8 w-8 flex-none items-center justify-center">
-                <span className="atlas-orbit absolute inset-0 rounded-full border-2 border-t-transparent" style={{ borderColor: f.colour, borderTopColor: "transparent" }} />
-                <span className="h-2.5 w-2.5 rounded-full" style={{ background: f.colour }} />
-              </span>
-              <span className="flex flex-col"><b className="text-[15px]">{f.name}</b><span className={`text-sm ${muted}`}>{f.line}</span></span>
+            <li key={f.key} className="flex items-center gap-4 border-b border-[#0C1B2A]/10 py-3">
+              <span aria-hidden="true" className="h-7 w-7 flex-none rounded-full border p-[5px]" style={{ borderColor: f.colour }}><span className="block h-full w-full rounded-full" style={{ background: f.colour }} /></span>
+              <b className="font-semibold">{f.name}</b>
+              <span className={`ml-auto text-[13px] ${muted}`}>{f.line}</span>
             </li>
           ))}
         </ul>
-        <a href={`${BASE}/suppliers`} className={`${ghost} self-start`}>All three feeds, side by side <ArrowRight className="h-4 w-4" /></a>
+        <a data-b="" style={{ ["--i" as string]: 4 }} href={`${BASE}/suppliers`} className={`${ghost} self-start`}>All three feeds <ArrowRight className="h-4 w-4" /></a>
       </div>
-      <FeedStream />
-    </section>
+      <div data-b="" style={{ ["--i" as string]: 3 }}><FeedStream /></div>
+    </div>
   );
 }
 
-export function DestinationCard({ d }: { d: Destination }) {
+// ------------------------------------------------------------------ 3. destinations
+export function DestinationCard({ d, i = 0, tall = true }: { d: Destination; i?: number; tall?: boolean }) {
   const c = CITIES[PLACE[d.slug] ?? "JNB"];
   return (
-    <a href={`${BASE}/destinations/${d.slug}`} className={`d-zoom group flex flex-col overflow-hidden transition hover:-translate-y-1 ${card}`}>
-      <span className="relative block aspect-[4/3] overflow-hidden">
-        <img src={d.photos[0]} alt={d.name} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
-        <span className={`absolute top-3 left-3 rounded-full bg-white/90 px-3 py-1.5 ${label} text-[#0B2340] backdrop-blur`}>{coords(c.lat, c.lon)}</span>
-      </span>
-      <span className="flex flex-1 flex-col gap-1.5 p-5">
-        <span className={`${label} ${muted}`}>{d.region} · {d.flight}</span>
-        <span className={`${display} text-2xl leading-tight`}>{d.name}</span>
-        <span className={`text-sm ${muted}`}>{d.tagline}</span>
-        <span className="mt-auto flex items-center gap-1 pt-3 text-sm font-bold text-[#1D6FD8]">Explore <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" /></span>
+    <a href={`${BASE}/destinations/${d.slug}`} data-b="" style={{ ["--i" as string]: 3 + i }}
+      className={`atlas-zoom group relative flex flex-col justify-end overflow-hidden bg-[#0B1A28] text-white ${tall ? "h-[clamp(200px,44svh,420px)]" : "h-[clamp(200px,34svh,320px)]"}`}>
+      <img src={d.photos[0]} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-90" />
+      <span aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,rgba(11,26,40,0)_35%,rgba(11,26,40,.85))]" />
+      <span className={`absolute top-3 left-3 ${mono} text-[10.5px] tracking-[0.06em] text-white/80`}>{coords(c.lat, c.lon)}</span>
+      <span className="relative flex flex-col gap-1 p-4">
+        <span className={`${label} text-white/65`}>{d.region}</span>
+        <span className={`${display} text-[24px] leading-tight`}>{d.name}</span>
+        <span className="flex items-center gap-1.5 text-[12px] font-semibold text-[#D6B97F] opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100">Explore <ArrowRight className="h-3.5 w-3.5" /></span>
       </span>
     </a>
   );
 }
 
-export function WhereWeGo() {
+export function DestinationsContent() {
   return (
-    <section className={`relative flex flex-col gap-10 ${gutter} py-20`}>
-      <div className="flex flex-wrap items-end justify-between gap-6">
-        <div className="flex max-w-[640px] flex-col gap-4">
-          <Eyebrow>Destinations</Eyebrow>
-          <h2 className={h2}>Six places we know <span className={glow}>by heart.</span></h2>
-        </div>
-        <a href={`${BASE}/destinations`} className={ghost}>All destinations <ArrowRight className="h-4 w-4" /></a>
+    <div className="flex flex-col gap-8">
+      <Heading eyebrow="Destinations" lines={["Six places we know", <span key="e" className={em}>by heart.</span>]} link={[`${BASE}/destinations`, "All destinations"]} />
+      <div className="grid grid-cols-2 gap-2 md:grid-cols-3 xl:grid-cols-6">
+        {DESTINATIONS.map((d, i) => <DestinationCard key={d.slug} d={d} i={i} />)}
       </div>
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{DESTINATIONS.map((d) => <DestinationCard key={d.slug} d={d} />)}</div>
-    </section>
+    </div>
   );
 }
 
-export function DeparturesTeaser() {
+// ------------------------------------------------------------------ 4. departures
+export function DeparturesContent() {
   return (
-    <section className={`relative flex flex-col gap-10 ${gutter} py-20`}>
-      <div className="flex flex-wrap items-end justify-between gap-6">
-        <div className="flex max-w-[640px] flex-col gap-4">
-          <Eyebrow>Group departures · seats are limited</Eyebrow>
-          <h2 className={h2}>Pick a date. <span className={glow}>Grab a seat.</span></h2>
-          <p className={`text-lg leading-relaxed ${muted}`}>Small-group trips with a set number of seats. You see exactly how many are left before you ask.</p>
-        </div>
-        <a href={`${BASE}/book`} className={ghost}>All departures <ArrowRight className="h-4 w-4" /></a>
-      </div>
-      <div className="grid gap-4 md:grid-cols-3">
-        {DEPARTURES.slice(0, 3).map((d) => (
-          <a key={d.id} href={`${BASE}/book`} className={`group flex items-center gap-4 p-3 pr-5 transition hover:-translate-y-0.5 ${card}`}>
-            <img src={d.image} alt="" loading="lazy" className="h-20 w-20 flex-none rounded-2xl object-cover" />
-            <span className="flex min-w-0 flex-col gap-1">
-              <b className="truncate">{d.title}</b>
-              <span className={`${mono} text-xs ${muted}`}>{d.when} · from {rand(d.from_pp)}</span>
-              <span className={`flex items-center gap-1.5 text-sm font-bold ${d.left <= 3 ? "text-[#8A3F00]" : "text-[#1452A3]"}`}>
-                <span className="h-2 w-2 rounded-full" style={{ background: d.left <= 3 ? "#F08C2E" : "#1D6FD8" }} aria-hidden="true" />{d.left} of {d.seats} seats left
-              </span>
-            </span>
-          </a>
-        ))}
-      </div>
-      <p className={`text-xs ${muted}`}>Example departures for this sample site.</p>
-    </section>
+    <div className="flex flex-col gap-8">
+      <Heading eyebrow={<>Group departures · <span className="normal-case tracking-normal">example trips</span></>} lines={["Pick a date.", <span key="e" className={em}>Take a seat.</span>]}
+        intro="Small-group trips with a set number of seats. You see exactly how many are left before you ask." link={[`${BASE}/book`, "All departures"]} />
+      <Departures count={3} />
+    </div>
   );
 }
 
-export function AutomationTeaser() {
+// ------------------------------------------------------------------ 5. how we work
+export function FlowContent() {
+  const step = useSteps();
   return (
-    <section className={`relative flex flex-col gap-10 ${gutter} py-20`}>
+    <div className="flex flex-col gap-12">
       <div className="flex flex-wrap items-end justify-between gap-6">
-        <div className="flex max-w-[680px] flex-col gap-4">
+        <div className="flex max-w-[760px] flex-col gap-4">
           <Eyebrow>How we work · automated</Eyebrow>
-          <h2 className={h2}>Nothing falls <span className={glow}>through the cracks.</span></h2>
-          <p className={`text-lg leading-relaxed ${muted}`}>Every enquiry runs the same route through our travel system: qualified, quoted, followed up and confirmed with the supplier, with WhatsApp and email updates for you along the way.</p>
+          <Lines className={h2} lines={["Nothing falls", <span key="e" className={em}>through the cracks.</span>]} />
+          <p data-b="" style={{ ["--i" as string]: 2 }} className="max-w-[56ch] text-[17px] leading-relaxed text-white/70">Every enquiry runs the same route through our travel system: qualified, quoted, followed up and confirmed with the supplier.</p>
         </div>
-        <a href={`${BASE}/automation`} className={ghost}>See the whole flow <ArrowRight className="h-4 w-4" /></a>
+        <div data-b="" style={{ ["--i" as string]: 3 }} className="flex items-center gap-4 text-[#D6B97F]">
+          <ExampleTag>Example run</ExampleTag>
+          <a href={`${BASE}/automation`} className={`${ghost} text-white`}>See the whole flow <ArrowRight className="h-4 w-4" /></a>
+        </div>
       </div>
-      <FlowTeaser />
-    </section>
+      <div data-b="" style={{ ["--i" as string]: 4 }}><FlowDiagram step={step} dark /></div>
+    </div>
   );
 }
 
-export function DashboardTeaser() {
+// ------------------------------------------------------------------ 6. behind the counter
+export function DashboardContent() {
   return (
-    <section className={`relative flex flex-col gap-10 ${gutter} py-20`}>
-      <div className="flex flex-wrap items-end justify-between gap-6">
-        <div className="flex max-w-[680px] flex-col gap-4">
-          <Eyebrow>Behind the counter</Eyebrow>
-          <h2 className={h2}>You see the trip. <span className={glow}>We see everything.</span></h2>
-          <p className={`text-lg leading-relaxed ${muted}`}>Our own dashboard tracks every enquiry, quote and booking, so we know what's working and who needs a call back.</p>
-        </div>
-        <a href={`${BASE}/dashboard`} className={ghost}>Open the dashboard <ArrowRight className="h-4 w-4" /></a>
+    <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[.75fr_1.25fr]">
+      <div className="flex flex-col gap-6">
+        <Eyebrow>Behind the counter</Eyebrow>
+        <Lines className={h2} lines={["You see the trip.", <span key="e" className={em}>We see everything.</span>]} />
+        <p data-b="" style={{ ["--i" as string]: 2 }} className={`max-w-[44ch] text-[17px] leading-relaxed ${muted}`}>Our own dashboard tracks every enquiry, quote and booking, so we know what's working and who needs a call back.</p>
+        <a data-b="" style={{ ["--i" as string]: 3 }} href={`${BASE}/dashboard`} className={`${ghost} self-start`}>Open the dashboard <ArrowRight className="h-4 w-4" /></a>
       </div>
-      <DashboardFrame><Kpis /></DashboardFrame>
-    </section>
+      <div data-b="" style={{ ["--i" as string]: 3 }}><DashboardFrame><Kpis /><div className="max-md:hidden"><Trends /></div></DashboardFrame></div>
+    </div>
   );
 }
 
-export function AskOrPlan() {
+// ------------------------------------------------------------------ 7. plan
+export function PlanContent({ place }: { place?: string }) {
   return (
-    <section className={`relative grid items-start gap-10 ${gutter} py-20 lg:grid-cols-[.8fr_1.2fr]`}>
+    <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[.8fr_1.2fr]">
       <div className="flex flex-col gap-6">
         <Eyebrow>Plan my trip</Eyebrow>
-        <h2 className={h2}>Ask anything. <span className={glow}>Any time.</span></h2>
-        <p className={`text-lg leading-relaxed ${muted}`}>Our AI assistant answers at midnight and puts your brief together. Or fill in the form and a consultant sends your quote within a day.</p>
-        <button type="button" onClick={openChat} className={`group flex items-center gap-4 p-4 text-left transition hover:-translate-y-0.5 ${glass}`}>
-          <span className="flex h-14 w-14 flex-none items-center justify-center rounded-2xl bg-[linear-gradient(135deg,#1D6FD8,#6A52E8)] text-white"><Sparkles className="h-6 w-6" /></span>
-          <span className="flex flex-col"><b className={`${display} text-xl`}>Ask our assistant</b><span className={`text-sm ${muted}`}>AI · it says so, and a consultant prices every quote</span></span>
-          <ArrowRight className="ml-auto h-5 w-5 text-[#1D6FD8] transition group-hover:translate-x-1" />
+        <Lines className={h2} lines={place ? [`Your ${place},`, <span key="e" className={em}>your way.</span>] : ["Three questions.", <span key="e" className={em}>One quote.</span>]} />
+        <p data-b="" style={{ ["--i" as string]: 2 }} className={`max-w-[44ch] text-[17px] leading-relaxed ${muted}`}>Tell us where, when and who's going. A consultant who knows the place sends your quote within a day.</p>
+        <button data-b="" style={{ ["--i" as string]: 3 }} type="button" onClick={openChat} className="group flex items-center gap-4 self-start border border-[#0C1B2A]/12 bg-white p-4 pr-6 text-left transition-colors hover:border-[#0C1B2A]/40">
+          <span className="flex h-12 w-12 flex-none items-center justify-center bg-[#0C1B2A] text-white"><MessageSquare className="h-5 w-5" strokeWidth={1.6} /></span>
+          <span className="flex flex-col"><b className="font-semibold">Rather ask first?</b><span className={`text-[13px] ${muted}`}>Our AI assistant answers at midnight. It says it's AI.</span></span>
+          <ArrowRight className="ml-3 h-4 w-4 transition-transform group-hover:translate-x-1" />
         </button>
       </div>
-      <QuoteForm />
-    </section>
+      <div data-b="" style={{ ["--i" as string]: 3 }}><QuoteForm place={place} /></div>
+    </div>
   );
 }
+
+// ------------------------------------------------------------------ 8. the trip letter
+export function LetterContent({ title }: { title?: React.ReactNode[] }) {
+  return (
+    <div className="flex flex-col">
+      <div className="grid grid-cols-1 items-end gap-12 lg:grid-cols-[1fr_1fr]">
+        <div className="flex flex-col gap-5">
+          <Eyebrow>The trip letter</Eyebrow>
+          <Lines className={h1} lines={title ?? ["New trips,", <span key="e" className={em}>once a month.</span>]} />
+          <p data-b="" style={{ ["--i" as string]: 3 }} className="max-w-[46ch] text-[17px] leading-relaxed text-white/70">Group departures before they're announced, and the specials our suppliers send us first. No more than one a month.</p>
+        </div>
+        <div data-b="" style={{ ["--i" as string]: 4 }}><Newsletter /></div>
+      </div>
+      <FooterRow />
+    </div>
+  );
+}
+

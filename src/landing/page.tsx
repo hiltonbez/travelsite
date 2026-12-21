@@ -1,243 +1,510 @@
-// The landing page of travelsite.aifundi.io (the demo agency's home page, routes/index.tsx): AiFundi's website packages
-// for travel agencies, in AiFundi's own colours, logo and fonts (aifundi.io: navy, teal, cyan and coral; Manrope and DM
-// Sans). Each package has a small picture of its sample design, its price and what is included. Prices and words come
-// from the price book (src/pricing/data.ts), so this page and /packages always agree.
-import { ArrowRight, ArrowUpRight, Check, MessageCircle, Sparkles } from "lucide-react";
-import { AI_TOKENS, CARE_PLANS, PACKAGES, rand, type Package } from "@/pricing/data";
+// The landing page of webdev.aifundi.io (the demo site's home page, routes/index.tsx): AiFundi's web design and
+// development studio, for corporates, SMEs and travel agencies. A slide deck like aifundi.io (src/site-kit/deck.tsx),
+// in AiFundi's own palette and font (landing.css). Prices come from the price book (src/pricing/data.ts), so this page
+// and /packages always agree; the sample sites' pictures are public/images/landing/designs/<path>.jpg.
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { Deck, Slide, B, useSlide } from "@/site-kit/deck";
+import { DESIGNS } from "@/lib/designs";
+import { AI_TOKENS, CARE_PLANS, PACKAGES, rand } from "@/pricing/data";
 
 export { LANDING_FONTS } from "@/landing/header";
-import { AifundiHeader, BROWSE } from "@/landing/header";
+import { AifundiHeader, AifundiLogo, BROWSE, START } from "@/landing/header";
 
-// aifundi.io's colours, written in the classes below: navy #0A3D52, deep navy #062C3C, teal #0F6F8B, cyan #32BFD0,
-// coral #FF6B5C, ink #102E3B, muted #59717C, mist #EFF7F8, line #D9E7E9.
+const shot = (path: string) => `/images/landing/designs/${path.split("/").pop()}.jpg`;
+const care = CARE_PLANS[0]!.monthly;
 
-const body = "font-['DM_Sans','Segoe_UI',Arial,sans-serif]";
-const head = "font-['Manrope','Segoe_UI',Arial,sans-serif]";
-const wrap = "mx-auto w-full max-w-[1240px] px-4 sm:px-6 lg:px-10";
-const kicker = `${head} text-[12px] font-extrabold uppercase tracking-[0.16em] text-[#0F6F8B]`;
-const h2 = `${head} text-[clamp(30px,4vw,48px)] font-extrabold leading-[1.06] tracking-[-0.03em] text-[#0A3D52] [text-wrap:balance]`;
-const btn = `${head} inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 text-[15px] font-bold transition`;
+/** A heading whose lines rise out of their own slots when the slide arrives. */
+export function Mask({ lines, as: Tag = "h2", className = "", id }: { lines: string[]; as?: "h1" | "h2"; className?: string; id?: string }) {
+  return (
+    <Tag className={`wd-mask ${className}`} id={id}>
+      {lines.map((l, i) => (
+        <span key={i} style={{ ["--l" as string]: i } as CSSProperties}>
+          <span>{l}</span>
+        </span>
+      ))}
+    </Tag>
+  );
+}
 
-/** What every package comes with, whichever one an agency chooses. */
-const ALWAYS = [
-  "AI Concierge on every page",
-  "Every enquiry into your Tribe inbox",
-  "Live supplier pricing, bookable online",
-  "Change your own content in Tribe",
+/** A number that counts to its value when its slide arrives, and glides when the value changes. */
+export function Num({ value, format = rand }: { value: number; format?: (n: number) => string }) {
+  const { active } = useSlide();
+  const [shown, setShown] = useState(value);
+  const from = useRef(value);
+  useEffect(() => {
+    if (!active) {
+      from.current = Math.round(value * 0.6);
+      return;
+    }
+    if (typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches) return setShown(value);
+    const a = from.current;
+    const t0 = performance.now();
+    let f = 0;
+    const tick = (t: number) => {
+      const k = Math.min(1, (t - t0) / 1100);
+      const e = 1 - Math.pow(1 - k, 3);
+      setShown(a + (value - a) * e);
+      if (k < 1) f = requestAnimationFrame(tick);
+      else from.current = value;
+    };
+    f = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(f);
+  }, [value, active]);
+  return <>{format(Math.round(shown / 10) * 10)}</>;
+}
+
+/* ------------------------------------------------------------------ 1. Hero */
+
+const PICKS = [
+  { label: "A corporate site with presence", path: "/designs/vector" },
+  { label: "A travel agency that books online", path: "/designs/atlas" },
+  { label: "A premium brand, told quietly", path: "/designs/nocturne" },
+  { label: "A platform with client logins", path: "/designs/enterprise" },
+  { label: "A bolder brand for a younger crowd", path: "/designs/offscript" },
 ];
 
 function Hero() {
+  const { active } = useSlide();
+  const [pick, setPick] = useState(0);
+  const [held, setHeld] = useState(false);
+  const stage = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!active || held) return;
+    const t = setInterval(() => setPick((p) => (p + 1) % PICKS.length), 4200);
+    return () => clearInterval(t);
+  }, [active, held]);
+
+  const move = (e: React.PointerEvent) => {
+    const el = stage.current;
+    if (!el || e.pointerType !== "mouse") return;
+    const r = (e.currentTarget as HTMLElement).getBoundingClientRect();
+    el.style.setProperty("--px", ((e.clientX - r.left) / r.width - 0.5).toFixed(3));
+    el.style.setProperty("--py", ((e.clientY - r.top) / r.height - 0.5).toFixed(3));
+  };
+
   return (
-    <section className="relative overflow-hidden bg-white">
-      <div aria-hidden="true" className="pointer-events-none absolute -right-40 -top-40 h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle,rgba(50,191,208,.18),transparent_65%)]" />
-      <div className={`${wrap} relative grid items-center gap-12 py-14 sm:py-20 lg:grid-cols-[1.05fr_1fr] lg:py-24`}>
-        <div className="flex flex-col gap-6">
-          <p className={`${kicker} flex items-center gap-2`}><span className="h-2 w-2 rounded-full bg-[#FF6B5C]" aria-hidden="true" />Websites for travel agencies</p>
-          <h1 className={`${head} text-[clamp(40px,6vw,72px)] font-extrabold leading-[1.02] tracking-[-0.04em] text-[#0A3D52] [text-wrap:balance]`}>
-            A website that answers, quotes and <em className="not-italic text-[#0F6F8B]">sends every lead to Tribe.</em>
-          </h1>
-          <p className="max-w-[54ch] text-[18px] leading-relaxed text-[#59717C]">
-            We build and host websites for travel agencies on TribeTravel. Keep the site you have and connect it to Tribe,
-            or start fresh with one of our designs. Every package comes with an AI Concierge that talks to your visitors,
-            shows live prices and passes the enquiry straight to your team.
-          </p>
-          <div className="flex flex-col gap-3 sm:flex-row">
-            <a href="#packages" className={`${btn} bg-[#FF6B5C] text-white shadow-[0_12px_28px_-12px_rgba(255,107,92,.8)] hover:bg-[#f2564a]`}>
-              See the packages <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </a>
-            <a href={BROWSE} className={`${btn} border border-[#D9E7E9] bg-white text-[#0A3D52] hover:border-[#0F6F8B] hover:text-[#0F6F8B]`}>
-              Browse all 13 designs
-            </a>
-          </div>
-          <ul className="grid gap-x-6 gap-y-2 pt-2 text-[14px] font-medium text-[#102E3B] sm:grid-cols-2">
-            {ALWAYS.map((a) => (
-              <li key={a} className="flex items-center gap-2">
-                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#EFF7F8] text-[#0F6F8B]"><Check className="h-3.5 w-3.5" strokeWidth={3} aria-hidden="true" /></span>
-                {a}
-              </li>
+    <div className="wd-s wd-mist wd-hero" onPointerMove={move}>
+      <div className="wd-hero-copy">
+        <B as="p" i={0} className="wd-kick">AiFundi Web Studio <span aria-hidden="true">·</span> South Africa</B>
+        <Mask as="h1" className="wd-h1" lines={["Websites built", "to win the work."]} />
+        <B as="p" i={3} className="wd-lead">
+          Web design and development for ambitious South African businesses: corporates, SMEs and travel agencies. We
+          design it, build it, host it and keep it sharp, with an AI concierge on every page that answers enquiries at
+          any hour.
+        </B>
+        <B i={4} className="wd-actions">
+          <a className="wd-btn" href="#work">See the work <ArrowRight aria-hidden="true" /></a>
+          <a className="wd-btn line" href={START}>Start a project</a>
+        </B>
+      </div>
+
+      <div className="wd-hero-stage" aria-hidden="true">
+        <div className="wd-shadow" />
+        <div className="wd-stack" ref={stage}>
+          <div className="wd-stack-sway">
+            <div className="wd-plinth" />
+            {PICKS.map((p, i) => (
+              <div key={p.path} className={`wd-slab ${i === pick ? "is-top" : ""}`} style={{ ["--z" as string]: i * 56, ["--n" as string]: i } as CSSProperties}>
+                <div className="wd-slab-face">
+                  <img src={shot(p.path)} alt="" width={1280} height={800} loading={i < 2 ? "eager" : "lazy"} />
+                </div>
+              </div>
             ))}
-          </ul>
-        </div>
-
-        {/* A sample site in a browser frame, with what Tribe adds to it */}
-        <div className="relative mx-auto w-full max-w-[560px] lg:mr-0">
-          <div className="overflow-hidden rounded-2xl border border-[#D9E7E9] bg-white shadow-[0_28px_80px_rgba(6,44,60,.18)]">
-            <div className="flex items-center gap-1.5 border-b border-[#D9E7E9] bg-[#EFF7F8] px-4 py-3" aria-hidden="true">
-              <span className="h-2.5 w-2.5 rounded-full bg-[#FF6B5C]" /><span className="h-2.5 w-2.5 rounded-full bg-[#32BFD0]" /><span className="h-2.5 w-2.5 rounded-full bg-[#0F6F8B]" />
-              <span className="ml-3 truncate rounded-full bg-white px-3 py-1 text-[11px] text-[#59717C]">youragency.co.za</span>
-            </div>
-            <img src="/images/landing/new.jpg" alt="The Meridian design: a travel agency home page with a lakeside villa" width={1280} height={800} className="block aspect-[16/10] w-full object-cover object-top" />
-          </div>
-          <div className="absolute -left-3 top-[38%] flex items-center gap-2 rounded-2xl bg-white px-4 py-3 text-[13px] font-bold text-[#0A3D52] shadow-[0_18px_40px_-16px_rgba(6,44,60,.45)] sm:-left-8">
-            <Sparkles className="h-4 w-4 text-[#FF6B5C]" aria-hidden="true" /> AI Concierge: "Zanzibar in March for 4?"
-          </div>
-          <div className="absolute -bottom-5 right-3 flex items-center gap-2 rounded-2xl bg-[#0A3D52] px-4 py-3 text-[13px] font-bold text-white shadow-[0_18px_40px_-16px_rgba(6,44,60,.6)] sm:-right-6">
-            <MessageCircle className="h-4 w-4 text-[#32BFD0]" aria-hidden="true" /> New enquiry in Tribe
           </div>
         </div>
       </div>
-    </section>
+
+      <B i={5} className="wd-hero-foot">
+        <span id="wd-picks-label">What are you building?</span>
+        <div className={`wd-picks ${held ? "is-held" : ""}`} role="group" aria-labelledby="wd-picks-label">
+          {PICKS.map((p, i) => (
+            <button key={p.path} type="button" aria-pressed={i === pick} onClick={() => (setPick(i), setHeld(true))}>
+              {p.label}
+            </button>
+          ))}
+        </div>
+      </B>
+    </div>
   );
 }
 
-function PackageCard({ p }: { p: Package }) {
+/* ------------------------------------------------------------------ 2. What we build */
+
+const SERVICES = [
+  { name: "Corporate websites", what: "Group sites, services, investor pages and careers, built to hold their own in a boardroom.", img: "/designs/vector", href: "/designs/vector" },
+  { name: "Travel agency platforms", what: "Live supplier rates, quotes and bookings, wired straight into TribeTravel.", img: "/designs/atlas", href: "/designs/atlas" },
+  { name: "E-commerce", what: "A catalogue and checkout with card, EFT and QR payments through Paystack, and orders that land with your team.", img: "/designs/maison", href: "/packages" },
+  { name: "Web apps and portals", what: "Client logins, dashboards and booking tools that retire the spreadsheet.", img: "/designs/enterprise", href: "/designs/enterprise" },
+];
+
+function Services() {
   return (
-    <article className={`group flex flex-col overflow-hidden rounded-3xl border bg-white transition hover:-translate-y-1 hover:shadow-[0_28px_60px_-30px_rgba(6,44,60,.45)] ${p.popular ? "border-[#0F6F8B] ring-1 ring-[#0F6F8B]" : "border-[#D9E7E9]"}`}>
-      <a href={p.href} className="relative block overflow-hidden bg-[#EFF7F8]" tabIndex={-1} aria-hidden="true">
-        <img src={p.image} alt="" width={1280} height={800} loading="lazy" className="block aspect-[16/9] w-full object-cover object-top transition duration-500 group-hover:scale-[1.03]" />
-        {p.popular && <span className={`${head} absolute left-4 top-4 rounded-full bg-[#FF6B5C] px-3 py-1 text-[11px] font-extrabold tracking-[0.1em] text-white`}>MOST POPULAR</span>}
-        {p.id === "move" && <span className={`${head} absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1 text-[11px] font-extrabold tracking-[0.08em] text-[#0A3D52]`}>KEEPS YOUR CURRENT SITE</span>}
-      </a>
-      <div className="flex flex-1 flex-col gap-4 p-6">
+    <div className="wd-s wd-white wd-svc">
+      <div className="wd-svc-head">
         <div>
-          <h3 className={`${head} text-[21px] font-extrabold tracking-[-0.02em] text-[#0A3D52]`}>{p.name}</h3>
-          <p className="mt-1 text-[14px] font-medium text-[#0F6F8B]">{p.tagline}</p>
+          <B as="p" i={0} className="wd-kick"><b>(01)</b> Services</B>
+          <Mask className="wd-h2" lines={["What we build."]} />
         </div>
-        <div className="flex flex-wrap items-baseline gap-x-2">
-          {p.from && <span className="text-[13px] font-semibold text-[#59717C]">from</span>}
-          <span className={`${head} text-[32px] font-extrabold leading-none tracking-[-0.03em] text-[#102E3B]`}>{rand(p.tribe)}</span>
-          <span className="text-[13px] font-semibold text-[#59717C]">once-off</span>
-        </div>
-        <p className="-mt-2 text-[13px] text-[#59717C]">
-          + {rand(AI_TOKENS.monthly)}/month AI tokens{p.monthly ? ` · ${rand(p.monthly)}/month features` : ""} · care plan from {rand(CARE_PLANS[0]!.monthly)}/month
-        </p>
-        <p className="text-[15px] leading-relaxed text-[#102E3B]">{p.summary}</p>
-        <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-[#D9E7E9] pt-4">
-          <a href={`/packages`} className={`${head} inline-flex min-h-11 items-center gap-1.5 text-[14px] font-bold text-[#0A3D52] hover:text-[#0F6F8B]`}>
-            Price it <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </a>
-          <a href={p.href} className={`${head} inline-flex min-h-11 items-center gap-1.5 text-[14px] font-bold text-[#0F6F8B] hover:text-[#0A3D52]`}>
-            {p.id === "move" ? "See the Concierge working" : p.id === "new" ? "Choose a design" : `See the ${p.design} design`} <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-          </a>
-        </div>
+        <B i={2}><a className="wd-link" href="/packages">Compare the packages <ArrowRight aria-hidden="true" /></a></B>
       </div>
-    </article>
+      <ul className="wd-svc-list">
+        {SERVICES.map((s, i) => (
+          <B as="li" i={i + 2} key={s.name}>
+            <a className="wd-svc-row" href={s.href}>
+              <span className="wd-svc-n">0{i + 1}</span>
+              <span className="wd-svc-name">{s.name}</span>
+              <span className="wd-svc-what">{s.what}</span>
+              <ArrowRight aria-hidden="true" />
+            </a>
+            <span className="wd-svc-peek" aria-hidden="true"><img src={shot(s.img)} alt="" loading="lazy" /></span>
+          </B>
+        ))}
+      </ul>
+      <B i={7} className="wd-svc-foot">
+        <span>AI concierge on every page</span>
+        <span>Leads into your CRM or TribeTravel inbox</span>
+        <span>Hosted, backed up and looked after</span>
+      </B>
+    </div>
   );
 }
+
+/* ------------------------------------------------------------------ 3. Selected work */
+
+function Work() {
+  const { active } = useSlide();
+  const [at, setAt] = useState(0);
+  const [held, setHeld] = useState(false);
+  useEffect(() => {
+    if (!active || held) return;
+    const t = setInterval(() => setAt((a) => (a + 1) % DESIGNS.length), 3600);
+    return () => clearInterval(t);
+  }, [active, held]);
+  const d = DESIGNS[at]!;
+  const tag = (x: (typeof DESIGNS)[number]) => (x.collection ? x.pkg : "Platform");
+  return (
+    <div className="wd-s wd-dark wd-work">
+      <div className="wd-work-side">
+        <B as="p" i={0} className="wd-kick"><b>(02)</b> Selected work</B>
+        <Mask className="wd-h2" lines={["Thirteen sites.", "All of them live."]} />
+        <B as="p" i={2} className="wd-small wd-muted">
+          Each is a full working website for a fictional company, with its own pages, concierge and enquiry form. Click
+          through them the way your customers would.
+        </B>
+        <B i={3} className="wd-work-list">
+          {DESIGNS.map((x, i) => (
+            <button key={x.path} type="button" aria-pressed={i === at} onClick={() => (setAt(i), setHeld(true))} onMouseEnter={() => (setAt(i), setHeld(true))}>
+              <span>{String(i + 1).padStart(2, "0")}</span>
+              <span>{x.name}</span>
+              <small>{tag(x)}</small>
+            </button>
+          ))}
+        </B>
+      </div>
+      <B i={2} className="wd-work-stage">
+        <div className="wd-frame">
+          <div className="wd-frame-bar" aria-hidden="true"><i /><i /><i /><span>webdev.aifundi.io{d.path}</span></div>
+          <a className="wd-frame-view" href={d.path} aria-label={`Open the ${d.name} sample site`}>
+            {DESIGNS.map((x, i) => (
+              <img key={x.path} src={shot(x.path)} alt="" width={1280} height={800} loading="lazy" className={i === at ? "is-on" : ""} />
+            ))}
+          </a>
+        </div>
+        <div className="wd-work-cap">
+          <div>
+            <h3>{d.name}</h3>
+            <p>{tag(d)} · {d.blurb.replace(/^[^:]+\):\s*/, "")}</p>
+          </div>
+          <div className="wd-actions">
+            <a className="wd-btn" href={d.path}>Open the sample <ArrowUpRight aria-hidden="true" /></a>
+            <a className="wd-btn line" href={BROWSE}>Every design</a>
+          </div>
+        </div>
+      </B>
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ 4. Process */
+
+const STEPS = [
+  { t: "Discover", p: "We sit with your team, look at the numbers and agree what the site has to achieve.", give: "A one-page brief and a fixed quote" },
+  { t: "Design", p: "Full design concepts built on your own words and pictures. You choose; we refine.", give: "Design looks to choose from" },
+  { t: "Build", p: "Hand-built, prerendered pages and a concierge that knows your business, on a staging site you can click through.", give: "A staging site you sign off" },
+  { t: "Run", p: "We host it, back it up, watch it and keep improving it, month after month.", give: `Care plan from ${rand(care)} a month` },
+];
+
+function Process() {
+  return (
+    <div className="wd-s wd-mist wd-proc">
+      <div>
+        <B as="p" i={0} className="wd-kick"><b>(03)</b> How we work</B>
+        <Mask className="wd-h2" lines={["Discover. Design.", "Build. Run."]} />
+      </div>
+      <ol className="wd-steps">
+        {STEPS.map((s, i) => (
+          <B as="li" i={i + 2} key={s.t}>
+            <span className="wd-step-n">0{i + 1}</span>
+            <h3>{s.t}</h3>
+            <p>{s.p}</p>
+            <p className="wd-give"><b>You get</b>{s.give}</p>
+          </B>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ 5. AI Concierge */
+
+const CHAT: { who: "you" | "bot"; text: string }[] = [
+  { who: "you", text: "Do you handle office fit-outs in Gqeberha? About 600 square metres." },
+  { who: "bot", text: "We do. Is the space empty now, and when would you like work to start?" },
+  { who: "you", text: "Empty from March. We'd like to move in by June." },
+  { who: "bot", text: "That works. I've passed this to Thandi, who runs our commercial projects. She'll call you tomorrow morning. Which number suits you?" },
+];
+
+function ChatDemo() {
+  const { active } = useSlide();
+  const [step, setStep] = useState(0);
+  useEffect(() => {
+    if (!active) return setStep(0);
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return setStep(CHAT.length * 2 + 1);
+    const ts: ReturnType<typeof setTimeout>[] = [];
+    let t = 700;
+    for (let s = 1; s <= CHAT.length * 2 + 1; s++) {
+      ts.push(setTimeout(() => setStep(s), t));
+      t += s % 2 ? 1100 : 1500;
+    }
+    return () => ts.forEach(clearTimeout);
+  }, [active]);
+  // step 2k+1: typing (for the concierge) before message k shows at 2k+2; the last step shows the lead card.
+  return (
+    <div className="wd-chat" aria-label="An example conversation with an AI concierge">
+      <div className="wd-chat-head"><span>Concierge · online</span><span>yourcompany.co.za</span></div>
+      {CHAT.map((m, k) => {
+        const typing = m.who === "bot" && step === 2 * k + 1;
+        return typing ? (
+          <div key={k} className="wd-typing is-in" aria-hidden="true"><i /><i /><i /></div>
+        ) : (
+          <p key={k} className={`wd-msg ${m.who} ${step >= 2 * k + 2 || (m.who === "you" && step >= 2 * k + 1) ? "is-in" : ""}`}>{m.text}</p>
+        );
+      })}
+      <div className={`wd-lead-card ${step >= CHAT.length * 2 + 1 ? "is-in" : ""}`}>
+        <b>New lead · Office fit-out, 600 m²</b>
+        <em>Sent to CRM</em>
+        <dl>
+          <div><dt>Where</dt><dd>Gqeberha</dd></div>
+          <div><dt>Start</dt><dd>March</dd></div>
+          <div><dt>Owner</dt><dd>Thandi</dd></div>
+          <div><dt>Next</dt><dd>Call tomorrow</dd></div>
+        </dl>
+      </div>
+      <span className="wd-example">Example conversation</span>
+    </div>
+  );
+}
+
+function Concierge() {
+  return (
+    <div className="wd-s wd-petrol wd-ai">
+      <div className="wd-ai-copy">
+        <B as="p" i={0} className="wd-kick"><b>(04)</b> AI Concierge</B>
+        <Mask className="wd-h2" lines={["Every enquiry answered.", "Even at 2am."]} />
+        <B as="p" i={3} className="wd-lead">
+          A concierge sits on every page we build. It answers from your own content, asks the questions your best
+          salesperson would, and puts a qualified lead in your CRM or TribeTravel inbox. {AI_TOKENS.included / 1_000_000} million
+          tokens a month, about {AI_TOKENS.chats} conversations, for {rand(AI_TOKENS.monthly)}.
+        </B>
+        <B i={4}><ul className="wd-ticks">
+          <li>Answers from your pages and price lists</li>
+          <li>Hands over to a person when it should</li>
+          <li>HubSpot, Zoho, Salesforce or Tribe</li>
+          <li>A monthly cap you set. No surprise bills.</li>
+        </ul></B>
+      </div>
+      <B i={2}><ChatDemo /></B>
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ 6. Technology */
+
+const SPECS = [
+  { t: "Prerendered pages", p: "Every page is built to plain HTML ahead of time, so it opens fast and search engines read all of it." },
+  { t: "Core Web Vitals", p: "Images sized for each screen, lean fonts, nothing that jumps while you read." },
+  { t: "SEO from day one", p: "Titles, structured data, a sitemap and Search Console in place before launch." },
+  { t: "POPIA consent", p: "A consent banner that works, a privacy page, and forms that ask before they keep anything." },
+  { t: "Hosting and backups", p: "Hosting, SSL, daily backups, security updates and uptime watch on every care plan." },
+  { t: "Analytics", p: "Google Analytics 4 and Meta Pixel installed, plus a dashboard of visits, enquiries and chats." },
+];
+
+function Technology() {
+  return (
+    <div className="wd-s wd-white wd-tech">
+      <div className="wd-tech-copy">
+        <B as="p" i={0} className="wd-kick"><b>(05)</b> Technology</B>
+        <Mask className="wd-h2" lines={["Fast, findable", "and POPIA-ready."]} />
+        <B as="p" i={3} className="wd-lead">A beautiful site that loads slowly loses the client before they see it. We build for speed first, then make it beautiful.</B>
+        <B i={4} className="wd-gauge">
+          <svg viewBox="0 0 120 120" aria-hidden="true" style={{ ["--g" as string]: 0.9 } as CSSProperties}>
+            <circle className="track" cx="60" cy="60" r="54" />
+            <circle className="arc" cx="60" cy="60" r="54" />
+          </svg>
+          <div className="wd-gauge-n">
+            <strong><Num value={90} format={(n) => `${n}+`} /></strong>
+            <span className="wd-small wd-muted">Our Lighthouse performance target for every launch</span>
+          </div>
+        </B>
+      </div>
+      <ul className="wd-specs">
+        {SPECS.map((s, i) => (
+          <B as="li" i={i + 2} key={s.t}>
+            <span>0{i + 1}</span>
+            <h3>{s.t}</h3>
+            <p>{s.p}</p>
+          </B>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ 7. Packages */
+
+const pagesOf = (n: number) => (n === 0 ? "Your current site" : n >= 15 ? `${n}+ pages` : `Up to ${n} pages`);
 
 function Packages() {
+  const [tribe, setTribe] = useState(false);
   return (
-    <section id="packages" className="scroll-mt-20 bg-[#EFF7F8] py-20 sm:py-24">
-      <div className={`${wrap} flex flex-col gap-12`}>
-        <div className="grid gap-6 lg:grid-cols-[1fr_1fr] lg:items-end">
-          <div className="flex flex-col gap-3">
-            <p className={kicker}>Our packages</p>
-            <h2 className={h2}>Five ways to get your agency online with Tribe.</h2>
-          </div>
-          <div className="flex flex-col gap-3 text-[16px] leading-relaxed text-[#59717C]">
-            <p>
-              <b className="text-[#102E3B]">Move to Tribe</b> keeps the website you already have and connects it: the AI Concierge, enquiries
-              and live pricing all run through Tribe, and you change your content there. <b className="text-[#102E3B]">New Website</b> builds
-              you a fresh six-page site. <b className="text-[#102E3B]">Pro</b>, <b className="text-[#102E3B]">Business Platform</b> and
-              {" "}<b className="text-[#102E3B]">Enterprise</b> add bookings, automation and, at the top, online payments and a client login.
-            </p>
-            <p className="text-[13px]">Prices are for agencies on a paid TribeTravel subscription and are once-off: pay 50% to start and 50% at go-live.</p>
-          </div>
+    <div className="wd-s wd-mist wd-pk">
+      <div className="wd-pk-head">
+        <div>
+          <B as="p" i={0} className="wd-kick"><b>(06)</b> Packages</B>
+          <Mask className="wd-h2" lines={["Clear prices, agreed up front."]} />
         </div>
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {PACKAGES.map((p) => <PackageCard key={p.id} p={p} />)}
-          <a href="/packages" className="flex flex-col justify-between gap-6 rounded-3xl bg-[#0A3D52] p-8 text-white transition hover:bg-[#062C3C]">
-            <div className="flex flex-col gap-3">
-              <p className={`${head} text-[12px] font-extrabold uppercase tracking-[0.16em] text-[#32BFD0]`}>Compare and price</p>
-              <p className={`${head} text-[26px] font-extrabold leading-tight tracking-[-0.02em]`}>See every feature side by side and build your own quote.</p>
-              <p className="text-[15px] text-[#C7DDE2]">Add pages, supplier feeds, WhatsApp updates and more, choose a care plan and send it to us for an official quote.</p>
-            </div>
-            <span className={`${btn} self-start bg-[#FF6B5C] text-white`}>Open the quote builder <ArrowRight className="h-4 w-4" aria-hidden="true" /></span>
-          </a>
-        </div>
+        <B i={2}>
+          <div className="wd-switch" role="radiogroup" aria-label="Show prices for">
+            <button type="button" role="radio" aria-checked={!tribe} onClick={() => setTribe(false)}>Businesses</button>
+            <button type="button" role="radio" aria-checked={tribe} onClick={() => setTribe(true)}>TribeTravel agencies</button>
+          </div>
+        </B>
       </div>
-    </section>
+      <B i={3}>
+        <table className="wd-pk-table">
+          <caption className="sr-only">Website packages and once-off prices</caption>
+          <thead>
+            <tr><th scope="col">Package</th><th scope="col">What it is</th><th scope="col">Size</th><th scope="col">Once-off</th><th><span className="sr-only">Link</span></th></tr>
+          </thead>
+          <tbody>
+            {PACKAGES.map((p) => (
+              <tr key={p.id}>
+                <td className="wd-pk-name">{p.name}{p.popular ? <small>Most chosen</small> : null}</td>
+                <td className="wd-pk-tag">{p.tagline}</td>
+                <td className="wd-pk-pages">{pagesOf(p.pages)}</td>
+                <td className="wd-pk-price">{p.from ? <span className="from">from</span> : null}<Num value={tribe ? p.tribe : p.other} /></td>
+                <td className="wd-pk-go"><a className="wd-link" href="/packages">Price it <ArrowRight aria-hidden="true" /></a></td>
+              </tr>
+            ))}
+            <tr className="wd-pk-custom">
+              <td className="wd-pk-name">Corporate and custom</td>
+              <td className="wd-pk-tag">Design systems, integrations, portals and web apps, scoped with you.</td>
+              <td className="wd-pk-pages">Any size</td>
+              <td className="wd-pk-price">Custom<small>quoted</small></td>
+              <td className="wd-pk-go"><a className="wd-link" href={START}>Talk to us <ArrowRight aria-hidden="true" /></a></td>
+            </tr>
+          </tbody>
+        </table>
+      </B>
+      <B i={4} className="wd-pk-foot">
+        <p className="wd-muted">
+          <span>Once-off, in rand</span><span>50% to start, 50% at go-live</span><span>Care plan from {rand(care)}/month</span><span>AI Concierge {rand(AI_TOKENS.monthly)}/month</span>
+        </p>
+        <p className="wd-muted">{tribe ? "Agencies on a paid TribeTravel plan pay less: Tribe runs much of the machinery behind the site." : "On TribeTravel? Switch above to see agency prices."}</p>
+      </B>
+    </div>
   );
 }
 
-function Tokens() {
-  const million = (n: number) => `${n / 1_000_000} million`;
+/* ------------------------------------------------------------------ 8. Working together */
+
+const QS: { q: string; a: ReactNode }[] = [
+  { q: "How long does a build take?", a: "It depends on the package and how quickly content comes together. You get a go-live date with your quote, and we plan the work back from it." },
+  { q: "Do we need to be on TribeTravel?", a: "No. TribeTravel agencies pay less because Tribe runs the CRM, quotes and supplier feeds behind the site. Any other business pays the standard price, and enquiries go to your inbox, or to HubSpot, Zoho or Salesforce with CRM sync." },
+  { q: "What does it cost each month?", a: <>A care plan from {rand(care)} a month (hosting, SSL, backups, security updates), the AI Concierge at {rand(AI_TOKENS.monthly)} a month, and business email at R40 per mailbox if you want it.</> },
+  { q: "Can you keep our current website?", a: "Yes. Move to Tribe keeps your site's look and adds the AI Concierge, enquiries into Tribe and live supplier pricing. Or we rebuild it properly." },
+  { q: "Who owns the domain and the content?", a: "You do. The domain stays in your name, and you change your own words, pictures and prices whenever you like." },
+];
+
+function Together() {
   return (
-    <section id="ai-tokens" className="scroll-mt-20 bg-white py-20 sm:py-24">
-      <div className={`${wrap} grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:items-center`}>
-        <div className="flex flex-col gap-4">
-          <p className={kicker}>The AI Concierge</p>
-          <h2 className={h2}>Included in every package, with a monthly cap you control.</h2>
-          <p className="text-[16px] leading-relaxed text-[#59717C]">
-            The concierge runs on AI that is paid for by the word, called tokens. A flat monthly fee covers a generous
-            allowance. If a busy month uses it all, you choose: top up at a set price, or the concierge hands visitors over
-            to your enquiry form until the next month. There are never surprise bills.
-          </p>
-        </div>
-        <div className="grid gap-4 sm:grid-cols-3">
-          {[
-            { big: `${rand(AI_TOKENS.monthly)}`, small: "a month", text: `Includes ${million(AI_TOKENS.included)} AI tokens, about ${AI_TOKENS.chats} visitor chats.` },
-            { big: `${rand(AI_TOKENS.topUp)}`, small: `per ${million(AI_TOKENS.topUpTokens)}`, text: "Extra tokens, only in a month that goes over, and only if you allow it." },
-            { big: "Capped", small: "by you", text: "No top-ups allowed? The concierge passes visitors to your enquiry form instead." },
-          ].map((t, i) => (
-            <div key={t.big} className={`flex flex-col gap-2 rounded-3xl p-6 ${i === 0 ? "bg-[#0A3D52] text-white" : "border border-[#D9E7E9] bg-[#EFF7F8] text-[#102E3B]"}`}>
-              <span className={`${head} text-[30px] font-extrabold leading-none tracking-[-0.03em] ${i === 0 ? "text-white" : "text-[#0A3D52]"}`}>{t.big}</span>
-              <span className={`text-[13px] font-semibold ${i === 0 ? "text-[#32BFD0]" : "text-[#0F6F8B]"}`}>{t.small}</span>
-              <p className={`text-[14px] leading-snug ${i === 0 ? "text-[#C7DDE2]" : "text-[#59717C]"}`}>{t.text}</p>
-            </div>
-          ))}
-        </div>
+    <div className="wd-s wd-white wd-faq">
+      <div className="wd-terms">
+        <B as="p" i={0} className="wd-kick"><b>(07)</b> Working together</B>
+        <Mask className="wd-h2" lines={["No surprises."]} />
+        <B as="p" i={2} className="wd-lead">One team from the first meeting to launch day, and the same team looking after the site afterwards.</B>
+        <B i={3}><dl>
+          <div><dt>Price</dt><dd>Fixed, from our price book</dd></div>
+          <div><dt>Payment</dt><dd>50% to start, 50% at go-live</dd></div>
+          <div><dt>Monthly</dt><dd>Care plan from {rand(care)}</dd></div>
+          <div><dt>Content</dt><dd>Yours to change</dd></div>
+        </dl></B>
       </div>
-    </section>
+      <B i={3} className="wd-qs">
+        {QS.map((x, i) => (
+          <details key={x.q} open={i === 0}>
+            <summary>{x.q}</summary>
+            <p>{x.a}</p>
+          </details>
+        ))}
+      </B>
+    </div>
   );
 }
 
-function Care() {
-  return (
-    <section className="border-t border-[#D9E7E9] bg-white pb-20 pt-16 sm:pb-24">
-      <div className={`${wrap} flex flex-col gap-10`}>
-        <div className="flex max-w-[60ch] flex-col gap-3">
-          <p className={kicker}>Care plans</p>
-          <h2 className={h2}>We host it, back it up and keep it safe.</h2>
-          <p className="text-[16px] text-[#59717C]">Every site takes one care plan. The AI tokens above are added to whichever plan you choose.</p>
-        </div>
-        <div className="grid gap-4 md:grid-cols-3">
-          {CARE_PLANS.map((c) => (
-            <div key={c.id} className="flex flex-col gap-2 rounded-3xl border border-[#D9E7E9] p-6">
-              <h3 className={`${head} text-[18px] font-extrabold text-[#0A3D52]`}>{c.name}</h3>
-              <p><span className={`${head} text-[28px] font-extrabold tracking-[-0.03em] text-[#102E3B]`}>{rand(c.monthly)}</span><span className="text-[13px] font-semibold text-[#59717C]">/month</span></p>
-              <p className="text-[14px] leading-snug text-[#59717C]">{c.hint}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
+/* ------------------------------------------------------------------ 9. Contact */
 
-function Footer() {
+function Contact() {
   return (
-    <footer className="bg-[#062C3C] text-[#C7DDE2]">
-      <div className={`${wrap} flex flex-col gap-10 py-16`}>
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-          <h2 className={`${head} max-w-[18ch] text-[clamp(30px,4vw,46px)] font-extrabold leading-[1.06] tracking-[-0.03em] text-white`}>
-            Ready to see what your site would cost?
-          </h2>
-          <div className="flex flex-col gap-3 sm:flex-row">
-            <a href="/packages" className={`${btn} bg-[#FF6B5C] text-white hover:bg-[#f2564a]`}>Build my quote <ArrowRight className="h-4 w-4" aria-hidden="true" /></a>
-            <a href="https://aifundi.io" className={`${btn} border border-white/25 text-white hover:border-[#32BFD0] hover:text-[#32BFD0]`}>About AiFundi <ArrowUpRight className="h-4 w-4" aria-hidden="true" /></a>
-          </div>
-        </div>
-        <div className="flex flex-col gap-3 border-t border-white/10 pt-6 text-[13px] sm:flex-row sm:items-center sm:justify-between">
-          <span className="flex items-center gap-3"><img src="/images/landing/mark.svg" alt="" width={28} height={28} />Websites for TribeTravel agencies, built and hosted by AIFUNDI. All prices in rand.</span>
-          <a href="https://tribetravel.io" className="hover:text-white">TribeTravel.io ↗</a>
-        </div>
-      </div>
-    </footer>
+    <div className="wd-s wd-dark wd-end">
+      <div className="wd-end-pic" aria-hidden="true"><img className="wd-kb" src="/images/studio/architecture.jpg" alt="" loading="lazy" /></div>
+      <B as="p" i={0} className="wd-kick"><b>(08)</b> Start a project</B>
+      <Mask className="wd-h1" lines={["Tell us what the site", "has to do."]} />
+      <B as="p" i={3} className="wd-lead">
+        A few lines is enough. We reply within one working day with how we'd approach it and what it would cost.
+      </B>
+      <B i={4} className="wd-actions">
+        <a className="wd-btn" href={START}>Start a project <ArrowRight aria-hidden="true" /></a>
+        <a className="wd-btn line" href="/packages">Build a quote</a>
+      </B>
+      <B i={5} className="wd-end-foot">
+        <span style={{ display: "flex", alignItems: "center", gap: 16 }}><AifundiLogo /> Web studio of AiFundi. South Africa, building for Africa and the world.</span>
+        <nav aria-label="Footer">
+          <a href={BROWSE}>Work</a>
+          <a href="/packages">Packages</a>
+          <a href="https://aifundi.io">AiFundi.io <ArrowUpRight size={14} aria-hidden="true" /></a>
+          <a href="https://tribetravel.io">TribeTravel.io <ArrowUpRight size={14} aria-hidden="true" /></a>
+        </nav>
+      </B>
+    </div>
   );
 }
 
 export function Landing() {
   return (
-    <div className={`${body} min-h-screen bg-white text-[#102E3B] [color-scheme:light]`}>
-      <AifundiHeader current="/" sticky />
-      <main>
-        <Hero />
-        <Packages />
-        <Tokens />
-        <Care />
-      </main>
-      <Footer />
-    </div>
+    <Deck autoplay className="wd" theme={{ font: "'Instrument Sans', 'Helvetica Neue', Arial, sans-serif", accent: "#00728F" }}
+      header={<AifundiHeader current="/" over />} label="AiFundi Web Studio">
+      <Slide name="Web studio" tone="light" dwell={17000}><Hero /></Slide>
+      <Slide name="Services" id="services" tone="light"><Services /></Slide>
+      <Slide name="Selected work" id="work" tone="dark" dwell={16000}><Work /></Slide>
+      <Slide name="How we work" id="process" tone="light"><Process /></Slide>
+      <Slide name="AI Concierge" id="concierge" tone="dark" dwell={14000}><Concierge /></Slide>
+      <Slide name="Technology" id="technology" tone="light"><Technology /></Slide>
+      <Slide name="Packages" id="packages" tone="light"><Packages /></Slide>
+      <Slide name="Working together" id="faq" tone="light"><Together /></Slide>
+      <Slide name="Start a project" id="contact" tone="dark"><Contact /></Slide>
+    </Deck>
   );
 }

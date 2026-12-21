@@ -1,52 +1,80 @@
-// Stop 4: what happens after an enquiry, as waypoints that light up as the plane passes.
-import { useRef } from "react";
-import { Bell, CalendarClock, CreditCard, Eye, FileText, MessageCircle, UserPlus } from "lucide-react";
-import { useOnScroll } from "@/designs/flight-path";
-import { StopLabel } from "@/designs/enterprise/parts";
-import { btn, display, ghost, gutter, h2, input, label, mono, orange, panel, soft } from "@/designs/enterprise/theme";
+// Automation: one enquiry flowing website → concierge → CRM → quote → payment, as a calm pipeline that lights up
+// stage by stage while its slide is on screen. Times and names are example data.
+import { useEffect, useState } from "react";
+import { CreditCard, FileText, Globe, MessageSquare, Users } from "lucide-react";
+import { useSlide } from "@/site-kit/deck";
+import { Example, Eyebrow, Mask } from "@/designs/enterprise/parts";
+import { brass, h2, label, serif, soft } from "@/designs/enterprise/theme";
 
 const FLOW = [
-  { icon: MessageCircle, title: "You enquire", text: "On the website, in the AI chat, or on WhatsApp." },
-  { icon: UserPlus, title: "Client created", text: "TribeTravel files you as a client with your trip brief. No retyping." },
-  { icon: FileText, title: "Draft quote", text: "A complete brief becomes a draft quote, built from live supplier rates." },
-  { icon: Bell, title: "Consultant alerted", text: "Your consultant checks it, prices it and sends it, usually the same day." },
-  { icon: Eye, title: "Quote tracked", text: "Tribe sees when you open it, and reminds your consultant if it goes quiet." },
-  { icon: CreditCard, title: "Accept and pay", text: "Accept online, then pay the invoice by card or EFT. It's posted to the books." },
-  { icon: CalendarClock, title: "Ready to go", text: "Documents, reminders before you fly, and help while you travel." },
+  { icon: Globe, name: "Website", time: "09:14", title: "An enquiry arrives", text: "Mauritius, April 2027, two adults, from the enquiry form on the home page." },
+  { icon: MessageSquare, name: "Concierge", time: "09:14", title: "The brief is completed", text: "The AI concierge asks about budget, board and dates, and says it is an AI." },
+  { icon: Users, name: "CRM", time: "09:15", title: "A client is created", text: "Filed in TribeTravel with the full brief, and synced to HubSpot. Nobody retypes a thing." },
+  { icon: FileText, name: "Quote", time: "11:02", title: "The quote goes out", text: "A draft from live Beachcomber rates; Thandi checks it, prices it and sends it." },
+  { icon: CreditCard, name: "Payment", time: "14:25", title: "Accepted and paid", text: "R19,600 deposit by card. Receipt sent, invoice posted to the books." },
 ];
 
-export function Automation() {
-  // Each waypoint lights up as it passes the lower part of the screen, one after the other.
-  const list = useRef<HTMLOListElement>(null);
-  useOnScroll((_, reduced) => {
-    list.current?.querySelectorAll<HTMLElement>("li").forEach((li, i) => {
-      const lit = reduced || li.getBoundingClientRect().top < window.innerHeight * (0.9 - i * 0.04);
-      li.dataset["lit"] = String(lit);
-    });
-  });
+export function Automation({ n = "05" }: { n?: string }) {
+  const { active } = useSlide();
+  const [step, setStep] = useState(FLOW.length - 1);
+  useEffect(() => {
+    if (!active || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    setStep(-1);
+    let i = -1;
+    const t = setInterval(() => {
+      i = i >= FLOW.length + 1 ? 0 : i + 1;   // hold on the last stage for a beat, then run again
+      setStep(Math.min(i, FLOW.length - 1));
+    }, 2000);
+    return () => clearInterval(t);
+  }, [active]);
+  const cur = FLOW[Math.max(0, step)]!;
 
   return (
-    <section data-stop className={`relative z-10 flex flex-col gap-14 ${gutter} py-24 md:py-28`}>
-      <div className="flex max-w-[760px] flex-col gap-4">
-        <StopLabel>Stop 4 · What happens next</StopLabel>
-        <h2 className={h2}>One message. <span className={orange}>The rest flies itself.</span></h2>
-        <p className={`text-lg leading-relaxed ${soft}`}>Every enquiry runs through TribeTravel, our travel system, so nothing gets lost between your first message and your flight home.</p>
+    <div className="flex min-h-full flex-col justify-center gap-[clamp(28px,6vh,64px)]">
+      <div className="flex flex-wrap items-end justify-between gap-8">
+        <div className="flex max-w-[700px] flex-col gap-5">
+          <Eyebrow n={n}>Automation</Eyebrow>
+          <Mask className={h2} lines={["One message.", <em key="e" className="text-[#D6C09A]">The rest runs itself.</em>]} />
+        </div>
+        <p data-b="" style={{ ["--i" as string]: 2 }} className={`max-w-[40ch] text-[15.5px] leading-relaxed ${soft}`}>
+          Every enquiry runs through TribeTravel, from the first message to the deposit, so nothing waits on a spreadsheet.
+        </p>
       </div>
-      <ol ref={list} className="relative grid gap-x-4 gap-y-8 sm:grid-cols-2 lg:grid-cols-7">
-        <span aria-hidden="true" className="absolute top-7 right-0 left-0 hidden border-t-2 border-dashed border-[#EDE6D8]/15 lg:block" />
-        {FLOW.map(({ icon: Icon, title, text }, i) => (
-          <li key={title} data-lit="false" className="group relative flex flex-col gap-3">
-            <span className="flex items-center gap-3">
-              <span className={`flex h-14 w-14 flex-none items-center justify-center rounded-full border-2 border-[#EDE6D8]/30 bg-[#0B1424] transition duration-500 group-data-[lit=true]:border-[#FF6A2E] group-data-[lit=true]:bg-[#FF6A2E] group-data-[lit=true]:text-[#0B1424]`}>
-                <Icon className="h-5 w-5" />
-              </span>
-              <span className={`${mono} text-sm ${soft} transition group-data-[lit=true]:text-[#FF6A2E]`}>WP{i + 1}</span>
-            </span>
-            <b className="text-[15px]">{title}</b>
-            <span className={`text-sm leading-relaxed ${soft}`}>{text}</span>
-          </li>
-        ))}
-      </ol>
-    </section>
+
+      <div data-b="" style={{ ["--i" as string]: 3 }} className="relative">
+        <ol className="relative grid grid-cols-5 gap-0">
+          {FLOW.map(({ icon: Icon, name, time }, i) => {
+            const lit = i <= step;
+            return (
+              <li key={name} className="relative flex flex-col items-center gap-4 text-center">
+                {i < FLOW.length - 1 && (
+                  <span aria-hidden="true" className="absolute top-[24px] left-[calc(50%+28px)] right-[calc(-50%+28px)] md:top-[34px] md:left-[calc(50%+40px)] md:right-[calc(-50%+40px)] h-px overflow-hidden bg-[#ECE6DA]/12">
+                    <span className="absolute inset-y-0 left-0 bg-[#B8996A] transition-[width] duration-[1600ms] ease-[cubic-bezier(.6,0,.2,1)]" style={{ width: i < step ? "100%" : "0%" }} />
+                    {i === step - 1 && <span className="ent-travel" />}
+                  </span>
+                )}
+                <span className={`relative flex h-12 w-12 items-center md:h-[68px] md:w-[68px] justify-center border transition-all duration-700 ${lit ? "border-[#D6C09A] bg-[#D6C09A]/[.08] text-[#D6C09A]" : "border-[#ECE6DA]/16 text-[#A39F95]"}`}>
+                  <Icon className="h-5 w-5 md:h-6 md:w-6" strokeWidth={1.25} />
+                  {i === step && <span aria-hidden="true" className="ent-pulse absolute inset-0 border border-[#D6C09A]/60" />}
+                </span>
+                <span className="flex flex-col gap-1">
+                  <b className={`text-[9.5px] font-semibold uppercase tracking-[0.12em] transition-colors md:text-[13px] md:tracking-[0.18em] duration-700 ${lit ? "text-[#ECE6DA]" : soft}`}>{name}</b>
+                  <span className={`text-[12px] tabular-nums ${soft}`}>{time}</span>
+                </span>
+              </li>
+            );
+          })}
+        </ol>
+      </div>
+
+      <div data-b="" style={{ ["--i" as string]: 4 }} className="grid grid-cols-1 items-start gap-6 border-t border-[#ECE6DA]/10 pt-6 md:grid-cols-[1fr_1.4fr_auto]">
+        <span className={`${label} ${brass} tabular-nums`} aria-live="polite">{String(Math.max(0, step) + 1).padStart(2, "0")} · {cur.name} · {cur.time}</span>
+        <div key={cur.name} className="d-slide flex flex-col gap-1.5">
+          <b className={`${serif} text-[30px] leading-tight font-medium`}>{cur.title}</b>
+          <p className={`text-[14.5px] leading-relaxed ${soft}`}>{cur.text}</p>
+        </div>
+        <Example>Example enquiry</Example>
+      </div>
+    </div>
   );
 }
