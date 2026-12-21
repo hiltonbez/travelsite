@@ -157,7 +157,7 @@ export function LivingMapHome() {
 
           <Slide name="The regions" tone="dark"><Accordion /></Slide>
 
-          <Slide name="Departures" tone={paper}>
+          <Slide name="Departures" tone={paper} id="seats">
             <div className="tb-slide tb-pad tb-depslide">
               <div className="tb-depslide-side">
                 <Head eyebrow="Small-group departures" lines={["Six seats.", "One vehicle.", <em key="e">Your own guide.</em>]}
@@ -205,7 +205,7 @@ export function LivingMapHome() {
             </div>
           </Slide>
 
-          <Slide name="In the loop" tone="dark" className="tb-char">
+          <Slide name="In the loop" tone="dark" className="tb-char" id="loop">
             <div className="tb-slide tb-pad tb-loop">
               <div>
                 <Head eyebrow="WhatsApp & email · lead reminders" lines={["Nothing", <em key="e">goes quiet.</em>]}

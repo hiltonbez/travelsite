@@ -45,11 +45,11 @@ function AtlasHomeBody() {
   return (
     <AtlasDeck current={BASE} autoplay>
       <Slide name="Where to next" tone="dark"><Frame tone="night"><HeroContent /></Frame></Slide>
-      <Slide name="Live packages" tone="light"><Frame tone="paper"><FeedsContent /></Frame></Slide>
+      <Slide name="Live packages" tone="light" id="feeds"><Frame tone="paper"><FeedsContent /></Frame></Slide>
       <Slide name="Destinations" tone="light"><Frame tone="white"><DestinationsContent /></Frame></Slide>
-      <Slide name="Group departures" tone="light"><Frame tone="paper"><DeparturesContent /></Frame></Slide>
-      <Slide name="How we work" tone="dark"><Frame tone="night"><FlowContent /></Frame></Slide>
-      <Slide name="Behind the counter" tone="light"><Frame tone="paper"><DashboardContent /></Frame></Slide>
+      <Slide name="Group departures" tone="light" id="groups"><Frame tone="paper"><DeparturesContent /></Frame></Slide>
+      <Slide name="How we work" tone="dark" id="flow"><Frame tone="night"><FlowContent /></Frame></Slide>
+      <Slide name="Behind the counter" tone="light" id="dashboard"><Frame tone="paper"><DashboardContent /></Frame></Slide>
       <Slide name="Plan my trip" tone="light" id="quote"><Frame tone="white"><PlanContent /></Frame></Slide>
       <Slide name="The trip letter" tone="dark"><Frame tone="night"><LetterContent /></Frame></Slide>
     </AtlasDeck>

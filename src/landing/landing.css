@@ -350,6 +350,8 @@
 .wd-big-adds { display: flex; flex-direction: column; gap: 8px; font-size: .9375rem; }
 .wd-big-adds ul { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 20px; }
 .wd-big-adds li { display: flex; gap: 8px; align-items: baseline; line-height: 1.35; }
+.wd-big-adds a { display: flex; gap: 8px; align-items: baseline; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px; transition: text-decoration-color .3s; }
+.wd-big-adds a:hover { text-decoration-color: currentColor; }
 .wd-big-adds svg { flex: none; width: 15px; height: 15px; color: var(--teal); translate: 0 2px; }
 .wd-dark .wd-big-adds svg { color: #6FC3D6; }
 .wd-big-sample { display: flex; flex-direction: column; gap: 12px; }
@@ -422,7 +424,7 @@
   .wd-styles-pics { max-height: 11svh; }
   .wd-plan-sum { display: none; }
   .wd-big-tag { display: none; }
-  .wd-big-sample .wd-card-view { max-height: 22svh; }
+  .wd-big-sample .wd-card-view { max-height: 20svh; }
   .wd-br-intro .wd-lead, .wd-br-intro .wd-btn.line, .wd-br-note { display: none; }
   .wd-br-index a { padding: 9px 0; }
   /* A style's designs: a sideways swipe row, so a slide fits the screen */

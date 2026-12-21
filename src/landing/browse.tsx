@@ -9,7 +9,8 @@ import { Deck, Slide, B } from "@/site-kit/deck";
 import { AifundiHeader, BROWSE, START } from "@/landing/header";
 import { Mask } from "@/landing/page";
 import { DESIGNS, type Design } from "@/lib/designs";
-import { MATRIX, ORDER, PACKAGES, rand, type Package, type PackageId } from "@/pricing/data";
+import { SHOWCASE } from "@/lib/showcase";
+import { ORDER, PACKAGES, rand, type Package, type PackageId } from "@/pricing/data";
 
 const pkg = (id: PackageId) => PACKAGES.find((p) => p.id === id)!;
 const priceIt = (id: PackageId) => `/packages?pkg=${id}#builder`;
@@ -34,14 +35,6 @@ const BIG: Big[] = [
   { id: "enterprise", slide: "enterprise", tone: "dark", title: ["Enterprise."] },
 ];
 const sampleOf = (p: Package) => DESIGNS.find((d) => d.path === p.href)!;
-
-/** What a package adds to the one below it, from the package matrix: "Online deposits", "Pages: 15+". */
-function adds(id: PackageId): string[] {
-  const k = ORDER.indexOf(id);
-  return MATRIX.flatMap((g) => g.rows)
-    .filter((r) => r.cells[k] && r.cells[k] !== r.cells[k - 1])
-    .map((r) => (typeof r.cells[k] === "string" ? `${r.label}: ${String(r.cells[k]).toLowerCase()}` : r.label));
-}
 
 /** "Tribe Site Pro (R16,500): a 10-page explorer's map…" → "A 10-page explorer's map…" */
 function about(d: Design) {
@@ -149,8 +142,10 @@ function BigSlide({ b, n }: { b: Big; n: number }) {
         <B i={2}><Price p={p} big /></B>
         <B as="p" i={3} className="wd-big-tag">{p.tagline}</B>
         <B i={4} className="wd-big-adds">
-          <p className="wd-muted">Everything in {below.name}, plus:</p>
-          <ul>{adds(b.id).map((a) => <li key={a}><Check aria-hidden="true" />{a}</li>)}</ul>
+          <p className="wd-muted">Everything in {below.name}, plus, each shown on the sample:</p>
+          <ul>{(SHOWCASE[b.id]?.features ?? []).map((f) => (
+            <li key={f.label}><a href={`${d.path}#${f.slide}`} target="_blank" rel="noopener noreferrer"><Check aria-hidden="true" />{f.label}</a></li>
+          ))}</ul>
         </B>
         <B i={5} className="wd-card-links">
           <a className="wd-link" href={d.path} target="_blank" rel="noopener noreferrer">Open {d.name} <ArrowUpRight aria-hidden="true" /></a>
