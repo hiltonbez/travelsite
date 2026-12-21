@@ -80,7 +80,7 @@ function titleSlide(id: string, look: Look, page: SitePage, label: string, intro
             {intro}
           </B>
         </div>
-        <p className="sp-credit">Photograph: Unsplash. Illustrative, not a named place.</p>
+        <p className="sp-credit">{look.credit ?? "Photograph: Unsplash. Illustrative, not a named place."}</p>
       </div>
     </Slide>
   );

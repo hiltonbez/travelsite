@@ -22,6 +22,21 @@
   margin: 0;
 }
 .sp-offscript :is(h1, h2, h3) { letter-spacing: 0; line-height: .92; }
+.sp-solazo .sp-title h1 { font-size: clamp(46px, min(8vw, 14vh), 132px); line-height: 1.05; }
+.sp-postcard :is(h1, h2, h3) { letter-spacing: -0.035em; }
+.sp-postcard .sp-title h1 { font-size: clamp(44px, min(8.4vw, 14vh), 136px); }
+/* Meridian: the title poster hangs as a framed print (the illustrations are 768px wide, never full-bleed). */
+.sp-meridian .sp-title { color: var(--sp-fg); align-items: center; }
+.sp-meridian .sp-title-shade, .sp-meridian .sp-credit { display: none; }
+.sp-meridian .sp-title-photo { inset: calc(var(--sp-head) + 3vh) var(--sp-gut) auto auto; width: min(32vw, calc((100svh - var(--sp-head) - var(--bar, 68px) - 9vh) * .71)); height: auto; aspect-ratio: 768 / 1080; padding: 12px 12px 48px; background: #f3e6c8; box-shadow: 0 34px 60px -30px #000a; rotate: 1.5deg; }
+.sp-meridian .sp-title-copy { max-width: 56%; padding-bottom: 0; }
+.sp-meridian .sp-title .sp-eyebrow { color: var(--sp-accent); opacity: 1; }
+.sp-meridian .sp-head.is-photo { color: var(--sp-fg); }
+@media (max-width: 860px) {
+  .sp-meridian .sp-title { align-items: flex-end; }
+  .sp-meridian .sp-title-photo { inset: calc(var(--sp-head) + 16px) auto auto 50%; translate: -50% 0; width: auto; height: 42%; aspect-ratio: auto; padding: 8px 8px 30px; rotate: -1deg; }
+  .sp-meridian .sp-title-copy { max-width: none; padding-bottom: 36px; }
+}
 
 /* Header */
 .sp-head {

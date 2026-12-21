@@ -5,11 +5,11 @@ import postcardCss from "@/designs/postcard/postcard.css?url";
 export const Route = createFileRoute("/designs/postcard")({
   head: () => ({
     meta: [
-      { title: "Postcard — coastal holidays, personally planned | webdev.aifundi.io sample site" },
+      { title: "Postcard — classic holidays to real places, personally planned | webdev.aifundi.io sample site" },
       {
         name: "description",
         content:
-          "Postcard is a timeless coastal travel site: coasts by month, featured holidays, live supplier packages, a plan-by-postcard planner and an AI concierge. A webdev.aifundi.io sample design.",
+          "Postcard is a classic travel site built like a stack of film prints and postcards: a rack of places by month, cards that turn over, live supplier packages, a plan-by-postcard planner and an AI concierge. A webdev.aifundi.io sample design.",
       },
       { property: "og:title", content: "Postcard — a webdev.aifundi.io sample travel site" },
     ],
@@ -18,9 +18,9 @@ export const Route = createFileRoute("/designs/postcard")({
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..500;1,6..96,400..500&family=Jost:wght@400;500&family=DM+Mono:wght@400&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=Courier+Prime:wght@400;700&family=Hepta+Slab:wght@400..800&family=Nanum+Pen+Script&display=swap",
       },
-      { rel: "preload", as: "image", href: "/images/studio/postcard-editorial.webp" },
+      { rel: "preload", as: "image", href: "/images/postcard/film/hero.webp" },
     ],
   }),
   component: PostcardSite,

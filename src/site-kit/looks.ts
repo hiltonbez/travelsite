@@ -26,6 +26,8 @@ export type Look = {
   tag: string;
   /** Four photos (ids in public/images/<id>/), one per page title slide. */
   photos: [string, string, string, string];
+  /** The title photo's credit line, when it is not the Unsplash default. */
+  credit?: string;
 };
 
 const GF = "https://fonts.googleapis.com/css2?";
@@ -88,18 +90,28 @@ export const LOOKS: Record<string, Look> = {
     photos: ["1580060839134-75a5edca2e99", "1534351590666-13e3e96b5017", "1570077188670-e3a8d69ac5ff", "1537996194471-e657df975ab4"],
   },
   meridian: {
-    bg: "#f3eee5", fg: "#26241f", panel: "#ebe4d7", accent: "#a8643f", onAccent: "#f3eee5", tone: "light",
-    display: "Fraunces, Georgia, serif", displayStyle: "300", body: "Manrope, Arial, sans-serif",
-    mono: "Manrope, Arial, sans-serif", tag: "Travel journal",
-    fonts: `${GF}family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..500,0..100;1,9..144,300..500,0..100&family=Manrope:wght@400;500;600&display=swap`,
-    photos: ["1493976040374-85c8e12f0c0e", "1529260830199-42c24126f198", "1516483638261-f4dbaf036963", "1502003148287-a82ef80a6abc"],
+    bg: "#0e3b3e", fg: "#f3e6c8", panel: "#164b4f", accent: "#e5a92c", onAccent: "#1c1e1d", tone: "dark",
+    display: "Gloock, Georgia, serif", displayStyle: "400", body: "Barlow, Arial, sans-serif",
+    mono: "'Barlow Condensed', 'Arial Narrow', sans-serif", tag: "Travel Bureau",
+    fonts: `${GF}family=Gloock&family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&display=swap`,
+    photos: ["poster/kyoto", "poster/rome", "poster/lisbon", "poster/rockies"],
   },
   postcard: {
-    bg: "#f6f3ec", fg: "#0f2c3c", panel: "#ebe1cf", accent: "#2f6a86", onAccent: "#f6f3ec", tone: "light",
-    display: "'Bodoni Moda', Georgia, serif", displayStyle: "400", body: "Jost, system-ui, sans-serif",
-    mono: "'DM Mono', ui-monospace, monospace", tag: "Classic holidays",
-    fonts: `${GF}family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..500;1,6..96,400..500&family=Jost:wght@400;500&family=DM+Mono:wght@400&display=swap`,
-    photos: ["1516483638261-f4dbaf036963", "1534008897995-27a23e859048", "1528127269322-539801943592", "1510414842594-a61c69b5ae57"],
+    bg: "#ebd3c8", fg: "#19202d", panel: "#fbfaf6", accent: "#c8372d", onAccent: "#fbfaf6", tone: "light",
+    display: "'Hepta Slab', Rockwell, Georgia, serif", displayStyle: "600", body: "'Albert Sans', system-ui, sans-serif",
+    mono: "'Courier Prime', 'Courier New', ui-monospace, monospace", tag: "Classic holidays",
+    fonts: `${GF}family=Albert+Sans:wght@400;500;600;700&family=Courier+Prime:wght@400;700&family=Hepta+Slab:wght@400..800&display=swap`,
+    photos: ["film/hydra", "film/azores", "film/paternoster", "film/mozambique"],
+    credit: "Photograph: an original made for this design. Illustrative.",
+  },
+
+  solazo: {
+    bg: "#1e0b3a", fg: "#fff4e6", panel: "#2e1356", accent: "#ff2e88", onAccent: "#fff4e6", tone: "dark",
+    display: "Shrikhand, 'Arial Black', sans-serif", displayStyle: "400", body: "Figtree, Arial, sans-serif",
+    mono: "Unbounded, Arial, sans-serif", tag: "Party trips",
+    fonts: `${GF}family=Figtree:wght@400;500;600;700;800&family=Shrikhand&family=Unbounded:wght@500;700;900&display=swap`,
+    photos: ["ibiza", "hvar", "barcelona", "lisbon"],
+    credit: "Photograph: an original made for this design. Illustrative.",
   },
 };
 
