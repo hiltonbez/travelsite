@@ -5,14 +5,14 @@
 import { useEffect, useState, type CSSProperties } from "react";
 import { contact } from "@/lib/contact";
 import { BRAND } from "@/lib/site-content";
-import { ABOUT, PLACES, PRIVACY } from "@/site-kit/content";
+import { ABOUT, PRIVACY } from "@/site-kit/content";
 import { ChatPanel } from "@/site-kit/chat-panel";
 import { ConsentNotice } from "@/site-kit/consent";
 import { B, Deck, Slide } from "@/site-kit/deck";
 import { DemoBadge } from "@/site-kit/demo-badge";
 import { EnquiryForm } from "@/site-kit/enquiry-form";
 import { LivePackages } from "@/site-kit/live-packages";
-import { LOOKS, lookPhoto, type Look } from "@/site-kit/looks";
+import { LOOKS, lookPhoto, placesFor, type Look } from "@/site-kit/looks";
 import { SITE_PAGES, skinFor, type SitePage } from "@/site-kit/skins";
 import "./subpage.css";
 
@@ -93,7 +93,7 @@ function destinationsSlides(id: string) {
           <B as="p" i={0} className="sp-eyebrow">Where we send people most</B>
           <B as="h2" i={1}>Six places, planned in detail.</B>
           <ul className="sp-places" aria-label="Destinations">
-            {PLACES.map((p, i) => (
+            {placesFor(id).map((p, i) => (
               <B as="li" i={2 + i * 0.5} key={p.slug} className="sp-place">
                 <img src={p.photo} alt="" loading="lazy" />
                 <div>
@@ -105,6 +105,7 @@ function destinationsSlides(id: string) {
               </B>
             ))}
           </ul>
+          <p className="sp-swipe" aria-hidden="true">Swipe for more →</p>
         </div>
       </Slide>,
       <Slide key="s2" name="Live packages" id="live-slide">
@@ -152,6 +153,7 @@ function aboutSlides(id: string) {
               </B>
             ))}
           </ol>
+          <p className="sp-swipe" aria-hidden="true">Swipe for more →</p>
           <B as="p" i={5} className="sp-actions">
             <a className="sp-btn" href={`/designs/${id}/quote`}>Ask for a quote</a>
             <a className="sp-link" href={`/designs/${id}/contact`}>Or talk to us first</a>
@@ -239,6 +241,7 @@ function privacySlides(id: string) {
               </B>
             ))}
           </div>
+          <p className="sp-swipe" aria-hidden="true">Swipe for more →</p>
         </div>
       </Slide>,
       <Slide key="s10" name="Questions" id="questions">

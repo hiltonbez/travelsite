@@ -28,7 +28,13 @@ export type Look = {
   photos: [string, string, string, string];
   /** The title photo's credit line, when it is not the Unsplash default. */
   credit?: string;
+  /** Photos for the six shared places (place slug → photo id in public/images/<id>/), when the design has its own. */
+  placePhotos?: Record<string, string>;
+  /** A design's own six places, shown in place of the shared ones (photo ids in public/images/<id>/). */
+  places?: Place[];
 };
+
+import { PLACES, type Place } from "@/site-kit/content";
 
 const GF = "https://fonts.googleapis.com/css2?";
 
@@ -95,6 +101,10 @@ export const LOOKS: Record<string, Look> = {
     mono: "'Barlow Condensed', 'Arial Narrow', sans-serif", tag: "Travel Bureau",
     fonts: `${GF}family=Gloock&family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&display=swap`,
     photos: ["poster/kyoto", "poster/rome", "poster/lisbon", "poster/rockies"],
+    placePhotos: {
+      mauritius: "poster/mauritius", zanzibar: "poster/zanzibar", "victoria-falls": "poster/vicfalls",
+      kruger: "poster/safari", "cape-town": "poster/capetown", santorini: "poster/greek",
+    },
   },
   postcard: {
     bg: "#ebd3c8", fg: "#19202d", panel: "#fbfaf6", accent: "#c8372d", onAccent: "#fbfaf6", tone: "light",
@@ -102,6 +112,10 @@ export const LOOKS: Record<string, Look> = {
     mono: "'Courier Prime', 'Courier New', ui-monospace, monospace", tag: "Classic holidays",
     fonts: `${GF}family=Albert+Sans:wght@400;500;600;700&family=Courier+Prime:wght@400;700&family=Hepta+Slab:wght@400..800&display=swap`,
     photos: ["film/hydra", "film/azores", "film/paternoster", "film/mozambique"],
+    placePhotos: {
+      mauritius: "film/mauritius", zanzibar: "film/zanzibar", "victoria-falls": "film/vicfalls",
+      kruger: "film/kruger", "cape-town": "film/capetown", santorini: "film/greek",
+    },
     credit: "Photograph: an original made for this design. Illustrative.",
   },
 
@@ -111,8 +125,23 @@ export const LOOKS: Record<string, Look> = {
     mono: "Unbounded, Arial, sans-serif", tag: "Party trips",
     fonts: `${GF}family=Figtree:wght@400;500;600;700;800&family=Shrikhand&family=Unbounded:wght@500;700;900&display=swap`,
     photos: ["ibiza", "hvar", "barcelona", "lisbon"],
+    places: [
+      { slug: "ibiza", name: "Ibiza", region: "Spain", tagline: "Villa days, a boat to Formentera, sunsets on the cliffs.", intro: "", photo: "ibiza" },
+      { slug: "hvar", name: "Hvar", region: "Croatia", tagline: "A week on a boat between islands, swims before breakfast.", intro: "", photo: "hvar" },
+      { slug: "algarve", name: "The Algarve", region: "Portugal", tagline: "Sea caves, surf lessons and a road trip to Sagres.", intro: "", photo: "algarve" },
+      { slug: "barcelona", name: "Barcelona", region: "Spain", tagline: "Rooftops, tapas crawls and the beach after dark.", intro: "", photo: "barcelona" },
+      { slug: "lisbon", name: "Lisbon", region: "Portugal", tagline: "Trams, miradouros and nights in the Bairro Alto.", intro: "", photo: "lisbon" },
+      { slug: "greek-islands", name: "Ios, Naxos & Mykonos", region: "Greece", tagline: "Ferries between three islands, beach clubs on all of them.", intro: "", photo: "beachclub" },
+    ],
     credit: "Photograph: an original made for this design. Illustrative.",
   },
 };
 
 export const lookPhoto = (id: string, photo: string) => `/images/${id}/${photo}.webp`;
+
+/** The six places on a design's Destinations page, each with a photo URL: the design's own, or the shared originals. */
+export function placesFor(id: string): Place[] {
+  const look = LOOKS[id];
+  if (look?.places) return look.places.map((p) => ({ ...p, photo: lookPhoto(id, p.photo) }));
+  return PLACES.map((p) => ({ ...p, photo: look?.placePhotos?.[p.slug] ? lookPhoto(id, look.placePhotos[p.slug]!) : p.photo }));
+}

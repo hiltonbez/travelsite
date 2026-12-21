@@ -27,6 +27,10 @@ quote, contact) use `poster/kyoto`, `poster/rome`, `poster/lisbon` and `poster/r
 | `poster/safari.webp` | 1280×720 | Journey "Two camps, one slow safari"; planner idea "wildlife" | An open safari vehicle watching elephants under an acacia at sunset |
 | `poster/table.webp` | 1280×720 | "Why book with us" poster Nº 16 | Friends at a long dinner table under lanterns in an olive grove |
 | `poster/journal.webp` | 1024×768 | Journal cover poster Nº 17 | Desk still life: open travel journal with sketches, map, compass, coffee |
+| `poster/vicfalls.webp` | 1024×768 | Sub-page destinations grid (Victoria Falls) | Victoria Falls from the rainforest path, rainbow in the spray, a figure with a red umbrella |
+
+The sub-page destinations grid (`placePhotos` in `src/site-kit/looks.ts`) uses `poster/mauritius`, `poster/zanzibar`,
+`poster/vicfalls`, `poster/safari`, `poster/capetown` and `poster/greek`.
 
 Places on the captions are illustrative: the pictures are imagined scenes in the spirit of each destination, not
 records of a particular view.

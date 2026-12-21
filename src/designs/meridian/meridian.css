@@ -2356,3 +2356,118 @@
     transform: none;
   }
 }
+
+/* Phones: every slide fits one screen. Card lists become rows you swipe through, and the second pictures step back. */
+@media (max-width: 860px) {
+  .mer-journey-list,
+  .mer-ideas ul {
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    margin-right: calc(-1 * var(--pad));
+    padding: 0 var(--pad) 10px 0;
+    scrollbar-width: none;
+  }
+  .mer-journey-list::-webkit-scrollbar,
+  .mer-ideas ul::-webkit-scrollbar {
+    display: none;
+  }
+  .mer-journey-list > *,
+  .mer-ideas li {
+    flex: 0 0 80%;
+    scroll-snap-align: start;
+  }
+  .mer-journey-list figure {
+    height: 25svh;
+  }
+  .mer-journeys-head .mer-h2 {
+    font-size: clamp(30px, 8.6vw, 38px);
+  }
+
+  .mer-journal-cover,
+  .mer-journal-quote {
+    display: none;
+  }
+
+  .mer-planner {
+    gap: 16px;
+  }
+  .mer-planner-controls {
+    gap: 12px;
+    margin-top: 12px;
+  }
+  .mer-chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin-right: calc(-1 * var(--pad));
+    padding-right: var(--pad);
+  }
+  .mer-chips::-webkit-scrollbar {
+    display: none;
+  }
+  .mer-chips button,
+  .mer-seg button {
+    min-height: 34px;
+    padding: 0 11px;
+    font-size: 13px;
+    flex: none;
+  }
+  .mer-planner-controls .mer-field {
+    display: none;
+  }
+  .mer-ideas-foot p {
+    display: none;
+  }
+
+  .mer-people-art .mer-poster-img {
+    aspect-ratio: auto;
+    height: 20svh;
+  }
+  .mer-people {
+    gap: 16px;
+  }
+  .mer-stats > div {
+    padding: 8px 0;
+  }
+  .mer-stats b {
+    font-size: 38px;
+  }
+
+  .mer-enquire-copy .mer-sub {
+    display: none;
+  }
+  .mer-contact-mini {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 18px;
+    font-size: 17px;
+  }
+  .mer-enquire .mer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 0 12px;
+  }
+  .mer-enquire {
+    gap: 16px;
+  }
+
+  .mer-end {
+    gap: 12px;
+    padding-bottom: 12px;
+  }
+  .mer-end-contact {
+    display: none;
+  }
+  .mer-journal,
+  .mer-people,
+  .mer-enquire {
+    padding-bottom: 12px;
+  }
+  .mer-journal .mer-h2,
+  .mer-people .mer-h2,
+  .mer-enquire .mer-h2 {
+    font-size: clamp(30px, 8.4vw, 38px);
+  }
+}

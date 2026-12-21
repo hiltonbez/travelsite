@@ -21,5 +21,16 @@ medium-format film look (Kodak Portra). WebP in `public/images/postcard/film/`.
 | `film/tidalpool.webp` | 1500×2000 | Swimmer in a red cap in a False Bay tidal pool, Kalk Bay | Kalk Bay on the rack, letter, contact sheet |
 
 Sub-pages (`src/site-kit/looks.ts`, `postcard.photos`): `film/hydra`, `film/azores`, `film/paternoster`,
-`film/mozambique`. The shared destinations grid on `/designs/postcard/destinations` still comes from
-`src/site-kit/pages.tsx` (shared by every design) and is not part of this file.
+`film/mozambique`.
+
+Destinations grid on the sub-pages (`placePhotos` in `src/site-kit/looks.ts`), 1024×768, made the same way on
+21 Dec 2026:
+
+| File | Subject |
+| --- | --- |
+| `film/mauritius.webp` | Wooden pirogue on a Mauritian lagoon beach, Le Morne in the haze |
+| `film/zanzibar.webp` | (the home deck's Zanzibar print) |
+| `film/vicfalls.webp` | Two walkers in yellow ponchos on the spray path at Victoria Falls |
+| `film/kruger.webp` | Enamel coffee pot on a safari vehicle bonnet at dawn, impala beyond |
+| `film/capetown.webp` | Lunch at a long table outside a Cape Dutch farmhouse in the Winelands |
+| `film/greek.webp` | Whitewashed chapel with a blue door and a sleeping cat on a Greek island |

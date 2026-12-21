@@ -189,3 +189,28 @@
 }
 .sp .tk-consent button { border-radius: 0; border-color: var(--sp-fg); font: 500 13.5px var(--sp-body); }
 .sp .tk-consent button:first-child { background: var(--sp-fg); color: var(--sp-bg); }
+
+/* Phones: long lists become a row of cards you swipe through inside the slide, and the forms tighten up, so every
+   slide fits one screen instead of scrolling inside itself. */
+@media (max-width: 860px) {
+  .sp-places, .sp-steps, .sp-policy {
+    display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+    margin-right: calc(-1 * var(--sp-gut)); padding-right: var(--sp-gut); scrollbar-width: none; columns: auto;
+  }
+  :is(.sp-places, .sp-steps, .sp-policy)::-webkit-scrollbar { display: none; }
+  .sp-places > li, .sp-steps > li, .sp-policy > div { flex: 0 0 78%; scroll-snap-align: start; }
+  .sp-policy > div { flex-basis: 84%; }
+  .sp-place { grid-template-columns: 1fr; gap: 12px; }
+  .sp-place img { aspect-ratio: 3 / 2; }
+  .sp-steps h3 { margin: 10px 0 8px; }
+  .sp-swipe { display: block; }
+  .sp .concept-plan { gap: 14px; }
+  .sp .concept-plan h2 { font-size: clamp(28px, 8vw, 36px); }
+  .sp .concept-plan > div > p, .sp .concept-plan .plan-note { display: none; }
+  .sp .plan-fields { grid-template-columns: 1fr 1fr; gap: 10px 14px; }
+  .sp :is(.concept-plan, .live-check-form) label { font-size: 10.5px; gap: 4px; }
+  .sp .concept-plan form > label, .sp .concept-plan .plan-fields > label:has(textarea) { margin-top: 6px; }
+  .sp .concept-plan textarea { min-height: 54px; }
+  .sp .plan-consent { margin-top: 10px; font-size: 12.5px !important; }
+}
+.sp-swipe { display: none; font: 11px var(--sp-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--sp-soft); margin: 10px 0 0; }
