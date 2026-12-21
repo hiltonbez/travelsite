@@ -319,7 +319,45 @@
 .wd-br-index a:hover { padding-left: 12px; color: var(--teal); }
 .wd-br-index a span:first-child, .wd-br-index a small { font-size: .875rem; font-weight: 400; opacity: .6; letter-spacing: 0; font-variant-numeric: tabular-nums; }
 .wd-br-index svg { width: 20px; height: 20px; }
+.wd-br-name { display: flex; flex-direction: column; gap: 2px; }
+.wd-br-name small, .wd-br-price small { font-size: .8125rem; font-weight: 400; opacity: .6; letter-spacing: 0; }
+.wd-br-price { font-variant-numeric: tabular-nums; }
+.wd-br-note { padding-top: 12px; font-size: .875rem; opacity: .65; }
+/* Prices: TribeTravel first */
+.wd-price p:first-child { font-size: 1.0625rem; }
+.wd-price p:first-child b { font-size: 1.5rem; font-weight: 500; letter-spacing: -.02em; margin-right: .3em; font-variant-numeric: tabular-nums; }
+.wd-price b small { font-size: .6em; font-weight: 400; }
+.wd-price .wd-muted { font-size: .9375rem; }
+.wd-price.big p:first-child b { font-size: clamp(2rem, 3.2vw, 3.2rem); letter-spacing: -.035em; }
+.wd-tag { margin-left: .4em; padding: 3px 9px; background: var(--teal); color: #fff; font-size: .8125rem; opacity: 1; }
+.wd-kick .wd-tag { opacity: 1; }
+/* Packages 1 and 2 */
+.wd-starter { gap: clamp(18px, 3vh, 34px); }
+.wd-starter-grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(20px, 2.6vw, 44px); align-items: stretch; }
+.wd-plan { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding: clamp(20px, 2.4vw, 34px); background: #fff; box-shadow: 0 0 0 1px rgb(4 34 47 / .1); }
+.wd-plan-name { font-size: clamp(1.4rem, 2vw, 2.1rem); font-weight: 500; letter-spacing: -.025em; line-height: 1.05; }
+.wd-plan-sum { font-size: .9375rem; line-height: 1.45; opacity: .8; max-width: 40em; }
+.wd-styles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; width: 100%; margin-top: auto; }
+.wd-styles a { display: flex; flex-direction: column; gap: 8px; font-size: .9375rem; font-weight: 500; min-height: 44px; transition: color .3s; }
+.wd-styles a:hover { color: var(--teal); }
+.wd-styles-pics { display: grid; grid-template-rows: 1fr 1fr; gap: 4px; aspect-ratio: 4 / 5; max-height: 22vh; overflow: hidden; }
+.wd-styles-pics img { width: 100%; height: 100%; min-height: 0; object-fit: cover; object-position: top; box-shadow: 0 0 0 1px rgb(4 34 47 / .12); transition: transform 1.2s var(--slow); }
+.wd-styles a:hover img { transform: scale(1.04); }
+/* Tribe Site Pro, Business Platform, Enterprise */
+.wd-big { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 4vw, 72px); align-items: center; }
+.wd-big-copy { display: flex; flex-direction: column; gap: clamp(10px, 1.8vh, 18px); }
+.wd-big-tag { font-size: clamp(1.0625rem, 1.3vw, 1.3rem); line-height: 1.4; max-width: 28em; }
+.wd-big-adds { display: flex; flex-direction: column; gap: 8px; font-size: .9375rem; }
+.wd-big-adds ul { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 20px; }
+.wd-big-adds li { display: flex; gap: 8px; align-items: baseline; line-height: 1.35; }
+.wd-big-adds svg { flex: none; width: 15px; height: 15px; color: var(--teal); translate: 0 2px; }
+.wd-dark .wd-big-adds svg { color: #6FC3D6; }
+.wd-big-sample { display: flex; flex-direction: column; gap: 12px; }
+.wd-big-sample .wd-card-view { max-height: min(62vh, calc(100svh - 240px)); }
+.wd-big-sample p { font-size: .9375rem; line-height: 1.45; }
+.wd-big-sample b { font-weight: 500; }
 .wd-cat { gap: clamp(18px, 3vh, 34px); }
+.wd-swipe { display: none; }
 .wd-cat-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px 48px; align-items: end; }
 .wd-cat-head .wd-lead { justify-self: end; max-width: 30em; opacity: .8; }
 .wd-cat-grid { display: grid; grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr)); gap: clamp(20px, 2.6vw, 44px); }
@@ -373,6 +411,25 @@
   .wd-cat-head .wd-lead { justify-self: start; }
   .wd-cat-grid { grid-template-columns: minmax(0, 1fr) !important; }
   .wd-card-view { max-height: none; }
+  .wd-starter-grid, .wd-big { grid-template-columns: minmax(0, 1fr); }
+  .wd-big-sample { order: -1; }
+  .wd-big-sample .wd-card-view { max-height: 26svh; }
+  .wd-big-sample p { display: none; }
+  .wd-big-adds ul { grid-template-columns: 1fr; }
+  .wd-styles { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+  .wd-styles a { font-size: .6875rem; letter-spacing: -.01em; }
+  .wd-starter .wd-cat-head .wd-lead { display: none; }
+  .wd-styles-pics { max-height: 11svh; }
+  .wd-plan-sum { display: none; }
+  .wd-big-tag { display: none; }
+  .wd-big-sample .wd-card-view { max-height: 22svh; }
+  .wd-br-intro .wd-lead, .wd-br-intro .wd-btn.line, .wd-br-note { display: none; }
+  .wd-br-index a { padding: 9px 0; }
+  /* A style's designs: a sideways swipe row, so a slide fits the screen */
+  .wd-cat-grid { display: flex !important; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-right: calc(var(--gutter) * -1); padding-right: var(--gutter); gap: 16px; }
+  .wd-cat-grid::-webkit-scrollbar { display: none; }
+  .wd-cat-grid > .wd-card { flex: 0 0 84%; scroll-snap-align: start; }
+  .wd-swipe { display: block !important; font-size: .875rem; opacity: .65; }
 }
 @media (prefers-reduced-motion: reduce) {
   .wd *, .wd *::before, .wd *::after { animation: none !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
