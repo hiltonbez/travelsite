@@ -29,10 +29,15 @@
 .wd-top.is-over { position: fixed; inset: 0 0 auto; background: transparent; }
 .wd-top[data-tone="dark"] { color: #fff; }
 .wd-top-home { display: flex; align-items: center; gap: 14px; color: inherit !important; text-decoration: none !important; min-height: 44px; }
-.wd-logo { display: block; width: 138px; height: auto; }
-.wd-logo-arch { fill: url(#wd-logo-arch); } .wd-logo-word { fill: var(--petrol); } .wd-logo-teal { fill: var(--teal); } .wd-logo-dot { fill: #FF5F4A; }
+/* The logo: 3D mark + words. --lw is the width of the words; the mark is about twice their cap height. */
+.wd-logo { --lw: 102px; display: flex; align-items: center; gap: calc(var(--lw) * .05); flex: none; }
+.wd-logo-mark { display: block; flex: none; height: calc(var(--lw) * .287); aspect-ratio: 204 / 180; translate: 0 calc(var(--lw) * .012); }
+.wd-logo-mark img { display: block; width: 100%; height: 100%; transition: filter .6s; }
+.wd-logo-words { display: block; flex: none; width: var(--lw); height: auto; }
+.wd-logo-word { fill: var(--petrol); } .wd-logo-teal { fill: var(--teal); }
 .wd-logo path, .wd-logo circle, .wd-logo rect { transition: fill .6s; }
-.wd-top[data-tone="dark"] .wd-logo-arch, .wd-top[data-tone="dark"] .wd-logo-word, .wd-top[data-tone="dark"] .wd-logo-teal { fill: #fff; }
+.wd-top[data-tone="dark"] .wd-logo-word, .wd-top[data-tone="dark"] .wd-logo-teal { fill: #fff; }
+.wd-top[data-tone="dark"] .wd-logo-mark img, .wd-top.is-open .wd-logo-mark img, .wd-end-foot .wd-logo-mark img { filter: drop-shadow(0 0 .6px rgb(233 240 242 / .9)) brightness(1.35); }
 .wd-top-studio { font-size: .8125rem; letter-spacing: .14em; text-transform: uppercase; padding-left: 14px; border-left: 1px solid currentColor; line-height: 1; opacity: .75; white-space: nowrap; }
 .wd-menu { display: flex; align-items: center; gap: clamp(18px, 2.2vw, 38px); font-weight: 500; font-size: 1.0625rem; }
 .wd-menu a { display: inline-flex; align-items: center; min-height: 44px; color: inherit !important; text-decoration: none !important; white-space: nowrap; }
@@ -51,12 +56,12 @@
     padding: 96px var(--gutter) 48px; background: var(--ink); color: #fff; font-size: clamp(1.75rem, 6vw, 2.6rem); letter-spacing: -.02em;
     visibility: hidden; opacity: 0; transition: opacity .5s var(--slow), visibility 0s .5s; }
   .wd-top.is-open { color: #fff; }
-  .wd-top.is-open .wd-logo-arch, .wd-top.is-open .wd-logo-word, .wd-top.is-open .wd-logo-teal { fill: #fff; }
+  .wd-top.is-open .wd-logo-word, .wd-top.is-open .wd-logo-teal { fill: #fff; }
   .wd-top.is-open .wd-menu { visibility: visible; opacity: 1; transition: opacity .5s var(--slow); }
   .wd-top-home { z-index: 2; }
   .wd-menu .wd-menu-cta { margin-top: 24px; font-size: 1.125rem; background: #fff; color: var(--ink) !important; }
 }
-@media (max-width: 520px) { .wd-logo { width: 112px; } .wd-top-studio { display: none; } }
+@media (max-width: 520px) { .wd-logo { --lw: 83px; } .wd-top-studio { display: none; } }
 @media (max-width: 600px) { .wd-hero-stage { min-height: 250px !important; margin-top: 20px !important; } .wd-stack { width: 52vw !important; --zk: .45px; } }
 
 /* ---------------------------------------------------------------- Type and buttons */
@@ -304,8 +309,8 @@
 .wd-end-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px 32px; padding-top: 22px; border-top: 1px solid rgb(255 255 255 / .2); font-size: .875rem; }
 .wd-end-foot nav { display: flex; flex-wrap: wrap; gap: 4px 26px; }
 .wd-end-foot nav a { opacity: .8; min-height: 44px; display: inline-flex; align-items: center; } .wd-end-foot nav a:hover { opacity: 1; }
-.wd-end-foot .wd-logo { width: 120px; }
-.wd-end-foot .wd-logo-arch, .wd-end-foot .wd-logo-word, .wd-end-foot .wd-logo-teal { fill: #fff; }
+.wd-end-foot .wd-logo { --lw: 89px; }
+.wd-end-foot .wd-logo-word, .wd-end-foot .wd-logo-teal { fill: #fff; }
 
 /* ---------------------------------------------------------------- Browse designs */
 .wd-br-intro { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(28px, 5vw, 96px); align-items: center; }

@@ -11,38 +11,34 @@ export const LANDING_FONTS = "family=Instrument+Sans:wdth,wght@75..100,400..600"
 export const BROWSE = "/designs/studio";
 export const START = "/packages#request";
 
-/** The AiFundi mark (aifundi.io's logo, drawn so it can follow the slide's colours). */
+/** The AiFundi logo, as on aifundi.io: the 3D mark (a picture) left of the "AiFundi.io" words, drawn so they can follow
+ *  the slide's colours, with a 3D silver dot. */
 export function AifundiLogo({ className = "" }: { className?: string }) {
   return (
-    <svg className={`wd-logo ${className}`} viewBox="30 190 1995 412" role="img" aria-label="AiFundi">
-      <defs>
-        <linearGradient id="wd-logo-arch" gradientUnits="userSpaceOnUse" x1="262" y1="440" x2="345" y2="470">
-          <stop offset="0" stopColor="#053B50" />
-          <stop offset="1" stopColor="#00728F" />
-        </linearGradient>
-      </defs>
-      <circle className="wd-logo-dot" cx="281" cy="253" r="51" />
-      <circle className="wd-logo-word" cx="99.5" cy="534.5" r="55.5" />
-      <circle className="wd-logo-teal" cx="453.5" cy="534.5" r="55.5" />
-      <path className="wd-logo-arch" d="M217 284C245 366 300 451 415 473C388 486 378 516 384 555C352 530 336 499 312 462C296 437 274 425 249 425C215 425 191 449 188 480C186 506 180 526 171 543C172 488 140 458 83 464C114 450 141 430 156 404C178 366 196 326 217 284Z" />
-      <path className="wd-logo-teal" d="M333 298C342 298 350 303 354 312L393 394C408 425 436 450 474 464C420 461 366 450 324 424C298 407 288 382 288 353C288 324 306 300 333 298Z" />
-      <g className="wd-logo-word">
-        <path d="M543 530L639 342C648 324 672 324 681 342L777 530H720L664 418Q660 411 656 418L600 530Z" />
-        <circle cx="826" cy="336.5" r="30.5" />
-        <rect x="800" y="380" width="52" height="150" rx="5" />
-        <path d="M880 330H998Q1004 330 1004 336V368Q1004 376 996 376H927V415H986Q994 415 994 423V453Q994 461 986 461H927V530H880Q874 530 874 524V336Q874 330 880 330Z" />
-        <path d="M1021 330H1067Q1073 330 1073 336V446C1073 472 1090 490 1114 490C1138 490 1154 472 1154 446V330H1200Q1207 330 1207 337V446C1207 500 1168 536 1114 536C1060 536 1021 500 1021 446Z" />
-        <path d="M1227 330H1253Q1260 330 1265 336L1356 443V330H1402Q1408 330 1408 336V532H1380Q1372 532 1367 526L1279 426V532H1227Z" />
-        <path fillRule="evenodd" d="M1437 330H1508C1570 330 1611 372 1611 431C1611 490 1570 532 1508 532H1437Q1430 532 1430 525V337Q1430 330 1437 330ZM1483 376V486H1506C1538 486 1558 464 1558 431C1558 398 1538 376 1506 376Z" />
-        <path d="M1628 330H1675Q1681 330 1681 336V526Q1681 532 1675 532H1628Z" />
-      </g>
-      <circle className="wd-logo-dot" cx="1731" cy="502" r="32" />
-      <g className="wd-logo-teal">
-        <circle cx="1804" cy="338.5" r="30.5" />
-        <rect x="1778" y="382" width="52" height="150" rx="5" />
-        <path fillRule="evenodd" d="M1927.5 379A84 79 0 1 0 1927.5 537A84 79 0 1 0 1927.5 379ZM1927.5 422.5A35 35 0 1 1 1927.5 492.5A35 35 0 1 1 1927.5 422.5Z" />
-      </g>
-    </svg>
+    <span className={`wd-logo ${className}`} role="img" aria-label="AiFundi">
+      <picture className="wd-logo-mark">
+        <source srcSet="/images/landing/aifundi-mark-3d.webp" type="image/webp" />
+        <img src="/images/landing/aifundi-mark-3d.png" alt="" width={204} height={180} />
+      </picture>
+      <svg className="wd-logo-words" viewBox="538 302 1478 240" width={1478} height={240} aria-hidden="true">
+        <g className="wd-logo-word">
+          <path d="M543 530L639 342C648 324 672 324 681 342L777 530H720L664 418Q660 411 656 418L600 530Z" />
+          <circle cx="826" cy="336.5" r="30.5" />
+          <rect x="800" y="380" width="52" height="150" rx="5" />
+          <path d="M880 330H998Q1004 330 1004 336V368Q1004 376 996 376H927V415H986Q994 415 994 423V453Q994 461 986 461H927V530H880Q874 530 874 524V336Q874 330 880 330Z" />
+          <path d="M1021 330H1067Q1073 330 1073 336V446C1073 472 1090 490 1114 490C1138 490 1154 472 1154 446V330H1200Q1207 330 1207 337V446C1207 500 1168 536 1114 536C1060 536 1021 500 1021 446Z" />
+          <path d="M1227 330H1253Q1260 330 1265 336L1356 443V330H1402Q1408 330 1408 336V532H1380Q1372 532 1367 526L1279 426V532H1227Z" />
+          <path fillRule="evenodd" d="M1437 330H1508C1570 330 1611 372 1611 431C1611 490 1570 532 1508 532H1437Q1430 532 1430 525V337Q1430 330 1437 330ZM1483 376V486H1506C1538 486 1558 464 1558 431C1558 398 1538 376 1506 376Z" />
+          <path d="M1628 330H1675Q1681 330 1681 336V526Q1681 532 1675 532H1628Z" />
+        </g>
+        <image href="/images/landing/aifundi-dot-3d.png" x="1686" y="448" width="89" height="84" />
+        <g className="wd-logo-teal">
+          <circle cx="1804" cy="338.5" r="30.5" />
+          <rect x="1778" y="382" width="52" height="150" rx="5" />
+          <path fillRule="evenodd" d="M1927.5 379A84 79 0 1 0 1927.5 537A84 79 0 1 0 1927.5 379ZM1927.5 422.5A35 35 0 1 1 1927.5 492.5A35 35 0 1 1 1927.5 422.5Z" />
+        </g>
+      </svg>
+    </span>
   );
 }
 
