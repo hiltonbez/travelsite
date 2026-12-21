@@ -30,6 +30,11 @@ export function Tag({ children }: { children: React.ReactNode }) {
   return <span className="tb-example">{children}</span>;
 }
 
+/** A hint under a row of cards that scrolls sideways on phones (hidden on wider screens). */
+export function Swipe() {
+  return <p className="tb-swipe" aria-hidden="true">Swipe for more →</p>;
+}
+
 // ------------------------------------------------------------------------------------------------ enquiry
 
 /** The safari enquiry: where, when, who, and a line about what matters. */
@@ -165,9 +170,11 @@ export function SeatPlan({ d, picked = [], onToggle }: { d: Departure; picked?: 
 
 /** Departures as a quiet table: dates, the trip, the region, the price, seats left. */
 export function DepartureTable({ limit, current, onPick, only }: { limit?: number; current?: string; onPick?: (slug: string) => void; only?: string }) {
+  const list = DEPARTURES.filter((d) => !only || d.region === only).slice(0, limit);
   return (
+    <>
     <ol className="tb-deps">
-      {DEPARTURES.filter((d) => !only || d.region === only).slice(0, limit).map((d, i) => {
+      {list.map((d, i) => {
         const r = region(d.region);
         return (
           <li key={d.slug} className={current === d.slug ? "is-on" : ""} data-b="" style={{ "--i": i + 2 } as React.CSSProperties}
@@ -181,6 +188,8 @@ export function DepartureTable({ limit, current, onPick, only }: { limit?: numbe
         );
       })}
     </ol>
+    {list.length > 1 && <Swipe />}
+    </>
   );
 }
 
@@ -206,12 +215,15 @@ export function SeatBooking() {
     <div className="tb-booking">
       <div className="tb-booking-list" role="radiogroup" aria-label="Departure">
         <p className="tb-eyebrow">1 · Choose a departure</p>
-        {DEPARTURES.map((x) => (
-          <button key={x.slug} type="button" role="radio" aria-checked={x.slug === slug} onClick={() => (setSlug(x.slug), setPicked([]))}>
-            <span><b>{x.name}</b><small>{x.dates} · from {x.price}</small></span>
-            <SeatBar d={x} />
-          </button>
-        ))}
+        <div className="tb-booking-row">
+          {DEPARTURES.map((x) => (
+            <button key={x.slug} type="button" role="radio" aria-checked={x.slug === slug} onClick={() => (setSlug(x.slug), setPicked([]))}>
+              <span><b>{x.name}</b><small>{x.dates} · from {x.price}</small></span>
+              <SeatBar d={x} />
+            </button>
+          ))}
+        </div>
+        <Swipe />
         <p className="tb-quiet"><Tag>Example departures</Tag> Requests are real and go to the operator.</p>
       </div>
       <div className="tb-booking-plan">
@@ -272,6 +284,7 @@ export function RateCards({ limit = 4 }: { limit?: number }) {
             </a>
           ))}
         </div>
+        <Swipe />
       </div>
     );
   }
@@ -286,6 +299,7 @@ export function RateCards({ limit = 4 }: { limit?: number }) {
           </button>
         ))}
       </div>
+      <Swipe />
       <BookingDialog pkg={book} minDays={minDays} onClose={() => setBook(null)} className="tb-dialog" />
     </>
   );

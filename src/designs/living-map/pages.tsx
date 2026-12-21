@@ -6,7 +6,7 @@ import { B, Slide } from "@/site-kit/deck";
 import { WhatsAppIcon, contact, mailto, tel } from "@/designs/shared";
 import { DEPARTURES, GUIDES, PHOTO, REGIONS, STORIES, region } from "@/designs/living-map/content";
 import {
-  BookCall, Concierge, DepartureTable, Newsletter, PhoneUpdates, PlanForm, RateCards, Reminders, SeatBooking, SeatPlan, Tag,
+  BookCall, Concierge, DepartureTable, Newsletter, PhoneUpdates, PlanForm, RateCards, Reminders, SeatBooking, SeatPlan, Swipe, Tag,
 } from "@/designs/living-map/features";
 import { AfricaMap, Counter, Photo, Reveal, SafariSite, openConcierge, type Tone } from "@/designs/living-map/frame";
 import { BASE, FULL_NAME, NAME } from "@/designs/living-map/theme";
@@ -59,6 +59,7 @@ function MapSlideBody() {
             </li>
           ))}
         </ol>
+        <Swipe />
         <B i={10} as="p" className="tb-quiet tb-mapslide-line">{r.coords} · {r.tagline}</B>
       </div>
       <B i={2} className="tb-mapslide-map"><AfricaMap active={on} onPick={setOn} /></B>
@@ -312,6 +313,7 @@ export function DestinationPage({ slug }: { slug: string }) {
                     <li key={t} data-b="" style={ix(i + 4)}><small>Day {i + 1}</small><b>{t}</b><span>{text}</span></li>
                   ))}
                 </ol>
+                <Swipe />
                 <B i={8} as="p" className="tb-quiet">Every safari is tailor-made: we change the days, the camps and the pace to suit you.</B>
               </div>
             </div>
@@ -435,6 +437,7 @@ export function BookPage() {
                   {[["Within a day", "Two or three ideas, with honest prices."], ["Within a week", "A day-by-day proposal you can change."], ["Deposit", "Seats and camps confirmed in writing."], ["Before you fly", "Documents, packing list and a call."]]
                     .map(([t, x], i) => <li key={t} data-b="" style={ix(i + 3)}><small>{String(i + 1).padStart(2, "0")}</small><b>{t}</b><span>{x}</span></li>)}
                 </ol>
+                <Swipe />
               </div>
               <B i={2} className="tb-loop-phone"><PhoneUpdates /></B>
               <B i={8} className="tb-loop-ops"><Tag>Example messages</Tag><p className="tb-quiet">Sent automatically by TribeTravel, in {FULL_NAME}'s name.</p></B>
@@ -482,6 +485,7 @@ export function SpecialsPage() {
                   </article>
                 ))}
               </div>
+              <Swipe />
               <B i={7} className="tb-row-end"><Tag>Example offers</Tag><a href={`${BASE}/book#tailor`} className="tb-arrow">Ask about an offer</a></B>
             </div>
           </Slide>
@@ -570,6 +574,7 @@ export function AboutPage() {
                   </li>
                 ))}
               </ul>
+              <Swipe />
               <B i={8}><Tag>Example team</Tag></B>
             </div>
           </Slide>
@@ -666,6 +671,7 @@ export function PrivacyPage() {
             <dl className="tb-facts tb-facts-wide">
               {sections.map(([t, x], i) => <B key={t} i={i + 3}><dt>{t}</dt><dd>{x}</dd></B>)}
             </dl>
+            <Swipe />
             <Footer />
           </div>
         </Slide>

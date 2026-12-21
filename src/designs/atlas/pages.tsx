@@ -17,7 +17,7 @@ import {
   DashboardContent, DeparturesContent, DestinationCard, DestinationsContent, FeedsContent, FlowContent, Heading, HeroContent, LetterContent, PlanContent, coords,
 } from "@/designs/atlas/home";
 import { AtlasDeck, FooterRow } from "@/designs/atlas/layout";
-import { CountUp, ExampleTag, Eyebrow, Frame, Lines } from "@/designs/atlas/parts";
+import { CountUp, ExampleTag, Eyebrow, Frame, Lines, SwipeHint } from "@/designs/atlas/parts";
 import { BASE, FEEDS, btnLight, display, em, ghost, h1, h2, label, mono, muted } from "@/designs/atlas/theme";
 
 /** An inner page's opening slide (night): where you are, the title, a line of intro, and what the page puts beside it. */
@@ -139,24 +139,24 @@ function DestinationPageBody({ slug }: { slug: string }) {
 
       <Slide name="A sample itinerary" tone="light">
         <Frame tone="white">
-          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[1.05fr_.95fr]">
-            <div data-b="" style={{ ["--i" as string]: 1 }} className="grid h-[clamp(260px,62svh,600px)] grid-cols-[1.4fr_1fr] grid-rows-2 gap-2">
+          <div className="atl-gap-s grid grid-cols-1 items-center gap-12 lg:grid-cols-[1.05fr_.95fr]">
+            <div data-b="" style={{ ["--i" as string]: 1 }} className="atl-itin-photos grid h-[clamp(260px,62svh,600px)] grid-cols-[1.4fr_1fr] grid-rows-2 gap-2">
               <span className="atlas-zoom row-span-2 overflow-hidden"><img src={d.photos[0]} alt={d.name} className="atlas-kb h-full w-full object-cover" /></span>
               <span className="atlas-zoom overflow-hidden"><img src={d.photos[1]} alt="" loading="lazy" className="h-full w-full object-cover" /></span>
               <span className="atlas-zoom overflow-hidden"><img src={d.photos[2]} alt="" loading="lazy" className="h-full w-full object-cover" /></span>
             </div>
-            <div className="flex flex-col gap-6">
+            <div className="atl-gap-s flex flex-col gap-6">
               <Eyebrow>A sample itinerary</Eyebrow>
               <Lines className={h2} lines={[`${d.days.length} days in ${short},`, italic("at your pace.")]} />
               <ol className="flex flex-col">
                 {d.days.map(([title, text], i) => (
-                  <li key={title} data-b="" style={{ ["--i" as string]: 3 + i }} className="grid grid-cols-[3rem_1fr] gap-2 border-t border-[#0C1B2A]/10 py-3">
+                  <li key={title} data-b="" style={{ ["--i" as string]: 3 + i }} className="atl-day grid grid-cols-[3rem_1fr] gap-2 border-t border-[#0C1B2A]/10 py-3">
                     <span className={`${mono} text-[12px] text-[#8A6428]`}>0{i + 1}</span>
                     <span><b className="font-semibold">{title}</b><span className={`block text-[14px] leading-snug ${muted}`}>{text}</span></span>
                   </li>
                 ))}
               </ol>
-              <p className={`text-[13px] ${muted}`}>Every trip is tailor-made: we change the days, the hotels and the pace to suit you.</p>
+              <p className={`atl-ph-hide text-[13px] ${muted}`}>Every trip is tailor-made: we change the days, the hotels and the pace to suit you.</p>
             </div>
           </div>
         </Frame>
@@ -175,12 +175,13 @@ function DestinationPageBody({ slug }: { slug: string }) {
 
       <Slide name="More destinations" tone="dark">
         <Frame tone="night">
-          <div className="flex flex-col gap-8">
-            <div className="flex flex-wrap items-end justify-between gap-6">
+          <div className="atl-gap-s flex flex-col gap-8">
+            <div className="atl-gap-s flex flex-wrap items-end justify-between gap-6">
               <div className="flex flex-col gap-4"><Eyebrow>More destinations</Eyebrow><Lines className={h2} lines={["Somewhere", italic("else in mind?")]} /></div>
               <a data-b="" style={{ ["--i" as string]: 2 }} href={`${BASE}/destinations`} className={`${ghost} text-white`}>All destinations <ArrowRight className="h-4 w-4" /></a>
             </div>
-            <div className="grid grid-cols-1 gap-2 md:grid-cols-3">{others.map((x, i) => <DestinationCard key={x.slug} d={x} i={i} tall={false} />)}</div>
+            <div className="atl-swipe grid grid-cols-1 gap-2 md:grid-cols-3">{others.map((x, i) => <DestinationCard key={x.slug} d={x} i={i} tall={false} />)}</div>
+            <SwipeHint />
             <FooterRow />
           </div>
         </Frame>
@@ -272,21 +273,22 @@ function SuppliersPageBody() {
       </Slide>
       <Slide name="How it works" tone="dark">
         <Frame tone="night">
-          <div className="flex flex-col gap-10">
+          <div className="atl-gap-s flex flex-col gap-10">
             <div className="flex flex-col gap-4"><Eyebrow>How it works</Eyebrow><Lines className={h2} lines={["From their system", italic("to this page.")]} /></div>
-            <ol className="grid grid-cols-1 gap-px bg-white/12 md:grid-cols-3">
+            <ol className="atl-swipe grid grid-cols-1 gap-px bg-white/12 md:grid-cols-3">
               {[
                 ["The supplier updates", "A rate changes or a new package goes on sale in the supplier's own system."],
                 ["TribeTravel picks it up", "Our travel system reads the feed, matches it to our destinations and adds our service."],
                 ["It's on this page", "You see it at today's price. Book it online, or ask and we'll hold it for you."],
               ].map(([t, x], i) => (
-                <li key={t} data-b="" style={{ ["--i" as string]: 3 + i }} className="flex min-h-[230px] flex-col gap-3 bg-[#0E2134] p-7">
-                  <span className={`${display} text-[64px] leading-none text-[#D6B97F]/70`}>0{i + 1}</span>
+                <li key={t} data-b="" style={{ ["--i" as string]: 3 + i }} className="atl-step flex min-h-[230px] flex-col gap-3 bg-[#0E2134] p-7">
+                  <span className={`atl-step-n ${display} text-[64px] leading-none text-[#D6B97F]/70`}>0{i + 1}</span>
                   <b className={`${display} mt-auto text-[26px]`}>{t}</b>
                   <p className="text-[15px] leading-relaxed text-white/65">{x}</p>
                 </li>
               ))}
             </ol>
+            <SwipeHint />
             <FooterRow />
           </div>
         </Frame>
@@ -299,8 +301,8 @@ function SuppliersPageBody() {
 function FlowRunSlide() {
   const step = useSteps();
   return (
-    <div className="flex flex-col gap-10">
-      <div className="flex flex-wrap items-end justify-between gap-6">
+    <div className="atl-gap flex flex-col gap-10">
+      <div className="atl-gap-s flex flex-wrap items-end justify-between gap-6">
         <div className="flex flex-col gap-4"><Eyebrow>One enquiry, start to finish</Eyebrow><Lines className={h2} lines={["Seven steps.", italic("No retyping.")]} /></div>
         <span data-b="" style={{ ["--i" as string]: 2 }} className="text-[#8A6428]"><ExampleTag>Example run</ExampleTag></span>
       </div>
@@ -324,11 +326,11 @@ function SentStrip({ step }: { step: number }) {
 function SentSlide() {
   const step = useSteps();
   return (
-    <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[.8fr_1.2fr]">
-      <div className="flex flex-col gap-6">
+    <div className="atl-gap grid grid-cols-1 items-center gap-12 lg:grid-cols-[.8fr_1.2fr]">
+      <div className="atl-gap-s flex flex-col gap-6">
         <Eyebrow>What it sent</Eyebrow>
         <Lines className={h2} lines={["The right message,", italic("at the right moment.")]} />
-        <p data-b="" style={{ ["--i" as string]: 2 }} className={`max-w-[44ch] text-[17px] leading-relaxed ${muted}`}>The client hears on WhatsApp and email, the consultant gets a nudge only when it's needed, and the supplier gets the booking without anyone retyping it.</p>
+        <p data-b="" style={{ ["--i" as string]: 2 }} className={`atl-ph-hide max-w-[44ch] text-[17px] leading-relaxed ${muted}`}>The client hears on WhatsApp and email, the consultant gets a nudge only when it's needed, and the supplier gets the booking without anyone retyping it.</p>
         <span data-b="" style={{ ["--i" as string]: 3 }} className="text-[#8A6428]"><ExampleTag>Example messages</ExampleTag></span>
       </div>
       <div data-b="" style={{ ["--i" as string]: 3 }}><SentMessages step={step} /></div>
@@ -349,11 +351,11 @@ function AutomationPageBody() {
       <Slide name="What it sent" tone="light"><Frame tone="white"><SentSlide /></Frame></Slide>
       <Slide name="The rules" tone="dark">
         <Frame tone="night">
-          <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-[.7fr_1.3fr]">
-            <div className="flex flex-col gap-6">
+          <div className="atl-gap grid grid-cols-1 items-start gap-12 lg:grid-cols-[.7fr_1.3fr]">
+            <div className="atl-gap-s flex flex-col gap-6">
               <Eyebrow>The rules behind it</Eyebrow>
               <Lines className={h2} lines={["Written once.", italic("Run every time.")]} />
-              <p data-b="" style={{ ["--i" as string]: 2 }} className="max-w-[40ch] text-[17px] leading-relaxed text-white/70">Lead reminders, WhatsApp and email notifications and supplier messages are rules in TribeTravel. These are some of ours.</p>
+              <p data-b="" style={{ ["--i" as string]: 2 }} className="atl-ph-hide max-w-[40ch] text-[17px] leading-relaxed text-white/70">Lead reminders, WhatsApp and email notifications and supplier messages are rules in TribeTravel. These are some of ours.</p>
               <span data-b="" style={{ ["--i" as string]: 3 }} className="text-[#D6B97F]"><ExampleTag>Example rules</ExampleTag></span>
             </div>
             <Rules />
@@ -395,10 +397,11 @@ function DashboardPageBody() {
           <div className="flex flex-col gap-6">
             <Heading eyebrow="Customer and supplier management" lines={["Every client.", italic("Every supplier.")]}
               intro="Each client's trips, quotes, messages and preferences in one place, and each supplier's feed, contracts and bookings beside them." />
-            <div data-b="" style={{ ["--i" as string]: 3 }} className="grid grid-cols-1 gap-4 lg:grid-cols-[1.15fr_1fr]">
+            <div data-b="" style={{ ["--i" as string]: 3 }} className="atl-swipe atl-swipe-wide grid grid-cols-1 gap-4 lg:grid-cols-[1.15fr_1fr]">
               <ClientList />
               <SupplierList />
             </div>
+            <SwipeHint />
           </div>
         </Frame>
       </Slide>
@@ -445,9 +448,9 @@ function AboutPageBody() {
       </Slide>
       <Slide name="Your consultants" tone="light">
         <Frame tone="white">
-          <div className="flex flex-col gap-10">
-            <Heading eyebrow="Your consultants" lines={["The people", italic("behind your quote.")]} intro="Example consultants for this sample site." />
-            <div className="grid grid-cols-1 gap-px bg-[#0C1B2A]/10 md:grid-cols-3">
+          <div className="atl-gap-s flex flex-col gap-10">
+            <Heading eyebrow="Your consultants" lines={["The people", italic("behind your quote.")]} intro="Example consultants for this sample site." keep />
+            <div className="atl-swipe atl-lined grid grid-cols-1 gap-px bg-[#0C1B2A]/10 md:grid-cols-3">
               {TEAM.map(([name, role, line], i) => (
                 <div key={name} data-b="" style={{ ["--i" as string]: 3 + i }} className="flex flex-col gap-4 bg-white p-7">
                   <span aria-hidden="true" className={`flex h-16 w-16 items-center justify-center rounded-full border border-[#0C1B2A]/15 ${display} text-[22px]`}>
@@ -459,14 +462,15 @@ function AboutPageBody() {
                 </div>
               ))}
             </div>
+            <SwipeHint />
           </div>
         </Frame>
       </Slide>
       <Slide name="Why book with us" tone="dark">
         <Frame tone="night">
-          <div className="flex flex-col gap-10">
+          <div className="atl-gap-s flex flex-col gap-10">
             <div className="flex flex-col gap-4"><Eyebrow>Why book with us</Eyebrow><Lines className={h2} lines={["Protected,", italic("from quote to home.")]} /></div>
-            <div className="grid grid-cols-1 gap-px bg-white/12 md:grid-cols-3">
+            <div className="atl-swipe grid grid-cols-1 gap-px bg-white/12 md:grid-cols-3">
               {[["Accredited", "Your agency's ASATA and IATA numbers go here."], ["Protected", "Payments go through a registered trust account."], ["Always on", "A real person on WhatsApp while you travel."]].map(([t, x], i) => (
                 <div key={t} data-b="" style={{ ["--i" as string]: 3 + i }} className="flex flex-col gap-3 bg-[#0E2134] p-7">
                   <span className={`${mono} text-[12px] text-[#D6B97F]`}>0{i + 1}</span>
@@ -475,6 +479,7 @@ function AboutPageBody() {
                 </div>
               ))}
             </div>
+            <SwipeHint />
             <a data-b="" style={{ ["--i" as string]: 6 }} href={`${BASE}/contact`} className={`${btnLight} self-start`}>Talk to a consultant <ArrowRight className="h-4 w-4" /></a>
             <FooterRow />
           </div>
@@ -495,19 +500,19 @@ function ContactPageBody() {
     <AtlasDeck current={`${BASE}/contact`}>
       <Slide name="Contact" tone="dark">
         <PageHero crumb="Contact" title={["Talk to", italic("a real person.")]} intro="Ask for a quote, chat to our assistant, or send us a WhatsApp. We reply the same day.">
-          <div className="grid grid-cols-1 gap-px bg-white/12 sm:grid-cols-2 xl:grid-cols-4">
+          <div className="atl-ways grid grid-cols-1 gap-px bg-white/12 sm:grid-cols-2 xl:grid-cols-4">
             {ways.map(([icon, title, line, href, cta]) => (
               <a key={cta} href={href} target={href.startsWith("http") ? "_blank" : undefined} rel="noreferrer" className="group flex flex-col gap-3 bg-[#0E2134] p-5 transition-colors hover:bg-[#13304A]">
                 <span className="text-[#D6B97F]">{icon}</span>
-                <b className="text-[15px] font-semibold break-all">{title}</b>
-                <span className="text-[13px] leading-snug text-white/55">{line}</span>
+                <b className="atl-way-title text-[15px] font-semibold break-all">{title}</b>
+                <span className="atl-ph-hide text-[13px] leading-snug text-white/55">{line}</span>
                 <span className="mt-auto flex items-center gap-1.5 text-[13px] font-semibold">{cta} <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" /></span>
               </a>
             ))}
             <button type="button" onClick={openChat} className="group flex flex-col gap-3 bg-[#0E2134] p-5 text-left transition-colors hover:bg-[#13304A]">
               <span className="text-[#D6B97F]"><MessageSquare className="h-5 w-5" strokeWidth={1.6} /></span>
               <b className="text-[15px] font-semibold">AI assistant</b>
-              <span className="text-[13px] leading-snug text-white/55">Day or night. It builds your brief for a consultant.</span>
+              <span className="atl-ph-hide text-[13px] leading-snug text-white/55">Day or night. It builds your brief for a consultant.</span>
               <span className="mt-auto flex items-center gap-1.5 text-[13px] font-semibold">Ask now <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" /></span>
             </button>
           </div>
@@ -539,7 +544,8 @@ function PrivacyPageBody() {
       </Slide>
       <Slide name="The policy" tone="light">
         <Frame tone="paper">
-          <div className="grid grid-cols-1 gap-px bg-[#0C1B2A]/10 md:grid-cols-2 xl:grid-cols-3">
+          <div className="flex flex-col gap-2">
+          <div className="atl-swipe atl-lined grid grid-cols-1 gap-px bg-[#0C1B2A]/10 md:grid-cols-2 xl:grid-cols-3">
             {sections.map(([t, x], i) => (
               <div key={t} data-b="" style={{ ["--i" as string]: i }} className="flex flex-col gap-3 bg-[#F4F1EA] p-6 md:p-7">
                 <span className={`${mono} text-[12px] text-[#8A6428]`}>0{i + 1}</span>
@@ -547,6 +553,8 @@ function PrivacyPageBody() {
                 <p className={`text-[15px] leading-relaxed ${muted}`}>{x}</p>
               </div>
             ))}
+          </div>
+          <SwipeHint />
           </div>
         </Frame>
       </Slide>

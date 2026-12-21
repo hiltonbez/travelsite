@@ -8,7 +8,7 @@ import { useEnquiry } from "@/lib/enquiry";
 import { rand } from "@/lib/packages";
 import { BRAND, BotTrap, FormStatus, contact, tel } from "@/designs/shared";
 import { DEPARTURES, type Departure } from "@/designs/atlas/content";
-import { Consent } from "@/designs/atlas/parts";
+import { Consent, SwipeHint } from "@/designs/atlas/parts";
 import { reducedMotion, useOnStage } from "@/designs/atlas/hooks";
 import { btn, card, display, input, label, mono, muted } from "@/designs/atlas/theme";
 
@@ -59,7 +59,7 @@ export function Departures({ count = DEPARTURES.length }: { count?: number }) {
 
   return (
     <>
-      <div className={`grid gap-4 sm:grid-cols-2 ${count > 3 ? "xl:grid-cols-3" : "lg:grid-cols-3"}`}>
+      <div className={`atl-swipe grid gap-4 sm:grid-cols-2 ${count > 3 ? "xl:grid-cols-3" : "lg:grid-cols-3"}`}>
         {list.map((d, i) => {
           const l = left[d.id]!;
           return (
@@ -86,6 +86,7 @@ export function Departures({ count = DEPARTURES.length }: { count?: number }) {
           );
         })}
       </div>
+      <SwipeHint />
       <Dialog open={!!pick} onOpenChange={(o) => !o && setPick(null)}>
         <DialogContent className="atlas-dialog max-h-[100svh] max-w-xl overflow-y-auto p-0 sm:max-h-[90vh]">
           {pick && <SeatRequest key={pick.id} d={pick} left={left[pick.id]!} onClose={() => setPick(null)} />}
@@ -243,7 +244,7 @@ export function CallSlots() {
           {pick && (
             <form onSubmit={onSubmit} className="atlas-pop grid gap-3 border-t border-[#0C1B2A]/8 pt-5">
               <p className={`text-sm ${muted}`}>Your call: <b className="text-[#0C1B2A]">{today?.label} at {pick.slice(11)}</b> ({typeof slots === "object" ? slots.minutes : 30} minutes)</p>
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <div className="atl-two grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <input name="name" required autoComplete="name" placeholder="Your name" aria-label="Your name" className={input} />
                 <input name="phone" type="tel" required autoComplete="tel" placeholder="Mobile number" aria-label="Mobile number" className={input} />
               </div>

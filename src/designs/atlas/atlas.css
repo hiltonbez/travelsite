@@ -112,8 +112,71 @@
 .atlas-dialog .eyebrow { font-family: "DM Mono", ui-monospace, monospace; letter-spacing: .16em; }
 .atlas-dialog button, .atlas-dialog input, .atlas-dialog select { border-radius: 0; }
 
+.atl-hint { display: none; }
+
+/* Phones: every slide fits one screen. Lists of cards become rows you swipe through (the deck keeps sideways swipes
+   for a row until it reaches its end), second paragraphs step back, and pictures and charts get shorter. */
 @media (max-width: 860px) {
   .atlas-frame.t-paper::before { background-size: 64px 64px; }
+  .atlas-frame .atlas-in { padding-top: 80px; padding-bottom: 18px; }
+
+  /* Secondary copy steps back; tighter gaps between a slide's blocks. */
+  .atl-ph-hide { display: none; }
+  .atl-gap { gap: 22px; }
+  .atl-gap-s { gap: 16px; }
+
+  /* A row of cards to swipe through, with the next card peeking in at the right edge. */
+  .atl-swipe {
+    display: flex; gap: 10px; background: none;
+    overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none;
+    margin-right: calc(-1 * clamp(20px, 4.4vw, 80px)); padding-right: clamp(20px, 4.4vw, 80px);
+  }
+  .atl-swipe::-webkit-scrollbar { display: none; }
+  .atl-swipe > * { flex: 0 0 80%; min-width: 0; scroll-snap-align: start; }
+  .atl-swipe.atl-swipe-wide > * { flex-basis: 86%; }
+  .atl-swipe.atl-swipe-in { margin-right: -12px; padding-right: 12px; }
+  .atl-swipe.atl-lined > * { border: 1px solid rgb(12 27 42 / .1); }
+  .atl-hint { display: block; }
+  .atl-swipe.atl-swipe-sent { padding-bottom: 14px; }
+  .atl-wrap { flex-wrap: wrap; row-gap: 10px; }
+  .atl-wrap > * { white-space: nowrap; }
+
+  /* Cards and pictures, shorter. */
+  .atl-dcard-short { height: 26svh; }
+  .atl-itin-photos { height: 15svh; }
+  .atl-day { padding-top: 8px; padding-bottom: 8px; }
+  .atl-feedlist { max-height: min(30svh, 260px) !important; }
+  .atl-step { min-height: 0; padding: 20px; }
+  .atl-step-n { font-size: 44px; }
+  .atl-rule { padding-top: 10px; padding-bottom: 10px; }
+  .atl-rule b { font-size: 18px; }
+  .atl-rule span { font-size: 14px; }
+
+  /* The automation flow: smaller marks and short connectors; each step keeps its time and title. */
+  .atl-flow .atlas-link { height: 10px; margin: 2px 0 2px 17px; }
+  .atl-flow-step { padding-top: 0; padding-bottom: 0; align-items: center; }
+  .atl-flow-ic { width: 36px; height: 36px; }
+
+  /* Forms: two fields to a row, and buttons that still make a 44px target. */
+  .atl-two { grid-template-columns: 1fr 1fr; }
+  .atl-quote { padding: 20px; gap: 18px; }
+  .atl-pill { padding: 0 12px; font-size: 13px; }
+  .atl-chip { min-height: 44px; }
+
+  /* The dashboard mock-ups. */
+  .atl-kpi { padding: 12px; gap: 4px; }
+  .atl-chart { height: 88px; }
+  .atl-donut { grid-template-columns: 96px 1fr; gap: 14px; }
+  .atl-donut svg { width: 96px; height: 96px; }
+
+  /* Contact: the four ways in a two-by-two grid. */
+  .atl-ways { grid-template-columns: 1fr 1fr; }
+  .atl-ways > * { padding: 16px; }
+  .atl-way-title { font-size: 13px; word-break: normal; overflow-wrap: anywhere; }
+
+  /* The footer row on a last slide, closer in. */
+  .atl-foot { margin-top: 18px; padding-top: 10px; gap: 4px; }
+  .atl-foot > div { column-gap: 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .atlas-pop, .atlas-msg, .atlas-arrive, .atlas-ping, .atlas-ring, .atlas-link .pulse, .atlas-deck .is-built .atlas-kb { animation: none !important; }

@@ -14,7 +14,7 @@ const WHO = ["2 adults", "A family", "Just me", "A group (6+)"];
 const STEPS = ["Where to", "When and who", "Your details"];
 
 const pill = (on: boolean) =>
-  `flex min-h-11 items-center gap-2 border px-4 text-[14px] font-semibold transition-colors ${on ? "border-[#0C1B2A] bg-[#0C1B2A] text-white" : "border-[#0C1B2A]/15 bg-white hover:border-[#0C1B2A]/50"}`;
+  `atl-pill flex min-h-11 items-center gap-2 border px-4 text-[14px] font-semibold transition-colors ${on ? "border-[#0C1B2A] bg-[#0C1B2A] text-white" : "border-[#0C1B2A]/15 bg-white hover:border-[#0C1B2A]/50"}`;
 
 export function QuoteForm({ place }: { place?: string | undefined }) {
   const [step, setStep] = useState(place ? 1 : 0);
@@ -36,7 +36,7 @@ export function QuoteForm({ place }: { place?: string | undefined }) {
   if (status.kind === "sent") return <WhatHappensNow where={where === ELSEWHERE ? "trip" : where} />;
 
   return (
-    <form id="quote" ref={formRef} noValidate onSubmit={submit} className="flex flex-col gap-6 border border-[#0C1B2A]/10 bg-white p-6 sm:p-8">
+    <form id="quote" ref={formRef} noValidate onSubmit={submit} className="atl-quote flex flex-col gap-6 border border-[#0C1B2A]/10 bg-white p-6 sm:p-8">
       <ol className="grid grid-cols-3 gap-2" aria-label="Steps">
         {STEPS.map((s, i) => (
           <li key={s} aria-current={i === step ? "step" : undefined} className="flex flex-col gap-2">
@@ -74,7 +74,7 @@ export function QuoteForm({ place }: { place?: string | undefined }) {
       {/* Step 3: details */}
       <fieldset hidden={step !== 2} className="flex flex-col gap-4">
         <legend className={`${display} mb-4 text-[26px] leading-tight`}>Where should we send your quote?</legend>
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div className="atl-two grid grid-cols-1 gap-4 sm:grid-cols-2">
           <label className="flex flex-col gap-1"><span className={`${label} ${muted}`}>Your name</span><input name="name" required autoComplete="name" className={input} /></label>
           <label className="flex flex-col gap-1"><span className={`${label} ${muted}`}>Email</span><input name="email" type="email" required autoComplete="email" className={input} /></label>
           <label className="flex flex-col gap-1"><span className={`${label} ${muted}`}>Mobile (optional)</span><input name="phone" type="tel" autoComplete="tel" className={input} /></label>

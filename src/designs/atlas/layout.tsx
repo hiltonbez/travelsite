@@ -111,12 +111,12 @@ export function Newsletter() {
       <div className="flex flex-wrap gap-2" role="group" aria-label="What would you like to hear about?">
         {["Islands", "Safari", "Cruises", "Europe", "Group departures"].map((x) => (
           <button key={x} type="button" aria-pressed={interests.includes(x)} onClick={() => toggle(x)}
-            className={`min-h-10 border px-4 text-[13px] font-semibold transition-colors ${interests.includes(x) ? "border-[#D6B97F] bg-[#D6B97F] text-[#0C1B2A]" : "border-white/25 hover:border-white/60"}`}>
+            className={`atl-chip min-h-10 border px-4 text-[13px] font-semibold transition-colors ${interests.includes(x) ? "border-[#D6B97F] bg-[#D6B97F] text-[#0C1B2A]" : "border-white/25 hover:border-white/60"}`}>
             {x}
           </button>
         ))}
       </div>
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
+      <div className="atl-gap-s flex flex-col gap-3 sm:flex-row sm:items-end">
         <label className="flex flex-1 flex-col gap-1">
           <span className={`${label} text-white/60`}>Email</span>
           <input name="email" type="email" required autoComplete="email" placeholder="you@example.com"
@@ -137,7 +137,7 @@ export function Newsletter() {
 export function FooterRow() {
   const link = "flex min-h-11 items-center hover:text-white";
   return (
-    <div data-b="" style={{ ["--i" as string]: 8 }} className="mt-10 flex flex-col gap-4 border-t border-white/12 pt-5 text-[13px] text-white/60 md:flex-row md:items-center md:justify-between">
+    <div data-b="" style={{ ["--i" as string]: 8 }} className="atl-foot mt-10 flex flex-col gap-4 border-t border-white/12 pt-5 text-[13px] text-white/60 md:flex-row md:items-center md:justify-between">
       <div className="flex flex-wrap gap-x-6">
         <a href={tel} className={link}>{contact.phoneDisplay}</a>
         <a href={mailto} className={link}>{contact.email}</a>

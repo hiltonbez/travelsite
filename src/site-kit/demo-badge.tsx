@@ -38,6 +38,14 @@ export function DemoBadge({ name, tone = "dark" }: { name: string; tone?: "dark"
     document.addEventListener("deck:slide", look);
     return () => document.removeEventListener("deck:slide", look);
   }, [show]);
+  // On phones the pill would cover the bottom of every slide, so it shrinks to a small price tag ("R60k"), opening
+  // out for a few seconds on arrival and whenever a feature's slide comes up.
+  const [wide, setWide] = useState(true);
+  useEffect(() => {
+    setWide(true);
+    const t = window.setTimeout(() => setWide(false), 4000);
+    return () => window.clearTimeout(t);
+  }, [here]);
   if (!SHOW_DESIGNS) return null;
 
   const close = () => {
@@ -47,6 +55,7 @@ export function DemoBadge({ name, tone = "dark" }: { name: string; tone?: "dark"
   const dark = tone === "dark";
   const priceIt = p ? `/packages?pkg=${p.id}#builder` : "/packages";
   const from = p?.from ? "from " : "";
+  const phoneHide = wide ? "" : "max-[860px]:hidden";
   /** On the design's home deck a feature link moves the deck (it handles "#id" links); elsewhere it loads the home. */
   const featureHref = (f: Feature) =>
     show && typeof location !== "undefined" && location.pathname.replace(/\/$/, "") === show.home ? `#${f.slide}` : `${show?.home}#${f.slide}`;
@@ -99,22 +108,29 @@ export function DemoBadge({ name, tone = "dark" }: { name: string; tone?: "dark"
       ) : null}
       <div
         data-deck-ignore
-        className={`fixed bottom-[70px] right-[12px] min-[861px]:bottom-[78px] min-[861px]:right-[14px] z-[70] flex items-center gap-1 rounded-full border px-1.5 py-1 text-[13px] font-semibold shadow-[0_10px_30px_-12px_rgba(4,34,47,.5)] backdrop-blur ${font} ${
+        className={`fixed bottom-[70px] right-[8px] min-[861px]:bottom-[78px] min-[861px]:right-[14px] z-[70] flex items-center gap-1 rounded-full border px-1.5 py-1 text-[13px] font-semibold shadow-[0_10px_30px_-12px_rgba(4,34,47,.5)] backdrop-blur ${font} ${
           dark ? "border-white/15 bg-[#04222F]/85 text-white" : "border-[#04222F]/10 bg-white/90 text-[#04222F]"
         }`}
       >
-        <a href="/designs/studio" className={`rounded-full px-2.5 py-1.5 !no-underline opacity-80 hover:opacity-100 ${dark ? "!text-white" : "!text-[#04222F]"}`} aria-label={`Sample design ${name}: back to all designs`}>
+        <a href="/designs/studio" className={`${phoneHide} rounded-full px-2.5 py-1.5 !no-underline opacity-80 hover:opacity-100 ${dark ? "!text-white" : "!text-[#04222F]"}`} aria-label={`Sample design ${name}: back to all designs`}>
           ←<span className="sr-only"> All designs</span>
         </a>
         {p ? (
           <button type="button" onClick={() => (open ? close() : setOpen(true))} aria-expanded={open}
-            className={`rounded-full px-2.5 py-1.5 ${dark ? "text-white" : "text-[#04222F]"} hover:opacity-100`}>
-            {here ? <><span className={dark ? "text-[#6FC3D6]" : "text-[#00728F]"}>★</span> {p.name} feature: {here.label}</> : <>{p.name} package · {from}{rand(p.tribe)}</>}
+            className={`min-h-[40px] rounded-full px-2.5 py-1.5 ${dark ? "text-white" : "text-[#04222F]"} hover:opacity-100`}>
+            <span className={phoneHide}>
+              {here ? <><span className={dark ? "text-[#6FC3D6]" : "text-[#00728F]"}>★</span> {p.name} feature: {here.label}</> : <>{p.name} package · {from}{rand(p.tribe)}</>}
+            </span>
+            {wide ? null : (
+              <span className="min-[861px]:hidden" aria-label={`${p.name} package, ${from}${rand(p.tribe)}: what it includes`}>
+                {here ? "★ " : ""}{from ? "from " : ""}R{p.tribe / 1000}k
+              </span>
+            )}
           </button>
         ) : (
           <span className="px-1.5">{name}</span>
         )}
-        <a href={priceIt} className={`rounded-full px-3 py-1.5 !no-underline ${dark ? "!bg-white !text-[#04222F]" : "!bg-[#04222F] !text-white"}`}>
+        <a href={priceIt} className={`${phoneHide} whitespace-nowrap rounded-full px-3 py-1.5 !no-underline ${dark ? "!bg-white !text-[#04222F]" : "!bg-[#04222F] !text-white"}`}>
           Price it
         </a>
       </div>

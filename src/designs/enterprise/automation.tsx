@@ -30,7 +30,7 @@ export function Automation({ n = "05" }: { n?: string }) {
   const cur = FLOW[Math.max(0, step)]!;
 
   return (
-    <div className="flex min-h-full flex-col justify-center gap-[clamp(28px,6vh,64px)]">
+    <div className="flex min-h-full flex-col justify-center gap-[clamp(28px,6vh,64px)] max-[860px]:gap-6">
       <div className="flex flex-wrap items-end justify-between gap-8">
         <div className="flex max-w-[700px] flex-col gap-5">
           <Eyebrow n={n}>Automation</Eyebrow>
@@ -58,7 +58,7 @@ export function Automation({ n = "05" }: { n?: string }) {
                   {i === step && <span aria-hidden="true" className="ent-pulse absolute inset-0 border border-[#D6C09A]/60" />}
                 </span>
                 <span className="flex flex-col gap-1">
-                  <b className={`text-[9.5px] font-semibold uppercase tracking-[0.12em] transition-colors md:text-[13px] md:tracking-[0.18em] duration-700 ${lit ? "text-[#ECE6DA]" : soft}`}>{name}</b>
+                  <b className={`text-[10.5px] font-semibold uppercase tracking-[0.04em] transition-colors md:text-[13px] md:tracking-[0.18em] duration-700 ${lit ? "text-[#ECE6DA]" : soft}`}>{name}</b>
                   <span className={`text-[12px] tabular-nums ${soft}`}>{time}</span>
                 </span>
               </li>
