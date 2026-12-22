@@ -100,7 +100,7 @@ export function DemoBadge({ name, tone = "dark" }: { name: string; tone?: "dark"
             <p className="mt-3 text-[14px] leading-[1.45] text-white/85">{p.summary}</p>
           )}
           <div className="mt-5 flex flex-wrap gap-2">
-            <button type="button" onClick={close} className="min-h-11 bg-white px-4 text-[14px] font-medium text-[#04222F] hover:bg-[#E9F0F2]">Explore the site</button>
+            <button type="button" onClick={close} className="min-h-11 bg-white px-4 text-[14px] font-medium !text-[#04222F] hover:bg-[#E9F0F2]">Explore the site</button>
             <a href={priceIt} className="inline-flex min-h-11 items-center px-4 text-[14px] font-medium !text-white !no-underline ring-1 ring-inset ring-white/40 hover:ring-white">Price it</a>
             <a href="/designs/studio" className="inline-flex min-h-11 items-center px-2 text-[14px] font-medium !text-white/80 underline underline-offset-4 hover:!text-white">All packages</a>
           </div>
