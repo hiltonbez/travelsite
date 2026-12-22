@@ -225,7 +225,6 @@ function route(slugs: string[]) {
   let d = `M${pts[0]![0]} ${pts[0]![1]}`;
   for (let i = 1; i < pts.length; i++) {
     const [x0, y0] = pts[i - 1]!, [x1, y1] = pts[i]!;
-    if (x0 === x1 && y0 === y1) continue;
     const mx = (x0 + x1) / 2, my = (y0 + y1) / 2, len = Math.hypot(x1 - x0, y1 - y0);
     const bend = (i % 2 ? 1 : -1) * Math.min(26, len * 0.28);
     d += ` Q${(mx - ((y1 - y0) / len) * bend).toFixed(1)} ${(my + ((x1 - x0) / len) * bend).toFixed(1)} ${x1} ${y1}`;
@@ -243,7 +242,6 @@ export const TOUR = ["namib", "okavango", "sabi-sand", "serengeti", "amboseli", 
 export function AfricaMap({ active, path = TOUR, onPick, className = "", view = "0 -6 400 380", label = "Map of Africa with Tamboti's six safari regions" }: {
   active?: string; path?: string[]; onPick?: (slug: string) => void; className?: string; view?: string; label?: string;
 }) {
-  const [vx, vy, vw, vh] = view.split(" ").map(Number) as [number, number, number, number];
   return (
     <svg viewBox={view} className={`tb-map ${className}`} role="img" aria-label={label}>
       <defs>
@@ -257,8 +255,8 @@ export function AfricaMap({ active, path = TOUR, onPick, className = "", view = 
       {/* lines of latitude: the equator and the Tropic of Capricorn */}
       <line x1="-20" x2="420" y1="190" y2="190" className="tb-map-grid" />
       <line x1="-20" x2="420" y1="307" y2="307" className="tb-map-grid" />
-      {/* a note is drawn only where most of it is inside the view (a zoomed-in map would otherwise clip it) */}
-      {([["Equator", 186], ["Capricorn", 303]] as const).filter(([, y]) => 396 - 30 < vx + vw && 396 > vx && y > vy && y - 8 < vy + vh).map(([t, y]) => <text key={t} x="396" y={y} textAnchor="end" className="tb-map-note">{t}</text>)}
+      <text x="396" y="186" textAnchor="end" className="tb-map-note">Equator</text>
+      <text x="396" y="303" textAnchor="end" className="tb-map-note">Capricorn</text>
       <path d={route(path)} pathLength={1} className="tb-route" />
       {REGIONS.map((r) => {
         const [dx, dy, anchor] = LABEL[r.slug] ?? [9, 4, "start"];
@@ -267,9 +265,7 @@ export function AfricaMap({ active, path = TOUR, onPick, className = "", view = 
           <g className={`tb-dot ${on ? "is-on" : ""}`}>
             <circle cx={r.at[0]} cy={r.at[1]} r={on ? 9 : 0} className="tb-dot-halo" />
             <circle cx={r.at[0]} cy={r.at[1]} r="3.2" className="tb-dot-core" />
-            {/* likewise a name only where most of it is inside the view */}
-            {(anchor === "end" ? r.at[0] + dx - 20 > vx : r.at[0] + dx + 20 < vx + vw) &&
-              <text x={r.at[0] + dx} y={r.at[1] + dy} textAnchor={anchor} className="tb-map-label">{r.name}</text>}
+            <text x={r.at[0] + dx} y={r.at[1] + dy} textAnchor={anchor} className="tb-map-label">{r.name}</text>
           </g>
         );
         return onPick ? (

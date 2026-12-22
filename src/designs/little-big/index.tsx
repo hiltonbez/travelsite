@@ -14,8 +14,7 @@ import { useEnquiry } from "@/lib/enquiry";
 import { BotTrap, FormStatus, contact } from "@/designs/shared";
 import { familyMatches } from "@/designs/studio/planning";
 
-/** Unsplash photos stored locally in public/images/little-big/ (credits in MEDIA.md). */
-const U = (id: string, _w?: number) => `/images/little-big/${id}.webp`;
+const U = (id: string, w = 2000) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=80`;
 
 type Voice = "big" | "little";
 type Brief = { destination: string; dates?: string; travellers?: string; notes: string };

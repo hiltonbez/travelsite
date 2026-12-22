@@ -12,8 +12,7 @@ import { useEnquiry } from "@/lib/enquiry";
 import { contact } from "@/lib/contact";
 import { BotTrap, FormStatus } from "@/designs/shared";
 
-/** Unsplash photos stored locally in public/images/maison/ (credits in MEDIA.md). */
-const U = (id: string, _w?: number) => `/images/maison/${id}.webp`;
+const U = (id: string, w = 1800) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=80`;
 
 type Piece = { id: string; title: string; place: string; type: "Stay" | "Experience"; line: string; image: string };
 const COLLECTION: Piece[] = [

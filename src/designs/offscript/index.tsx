@@ -13,8 +13,7 @@ import { useEnquiry } from "@/lib/enquiry";
 import { BotTrap, FormStatus, contact } from "@/designs/shared";
 import { moveStop, routeTotals, type RouteStop } from "@/designs/studio/planning";
 
-/** Unsplash photos stored locally in public/images/offscript/ (credits in MEDIA.md). */
-const U = (id: string, _w?: number) => `/images/offscript/${id}.webp`;
+const U = (id: string, w = 2000) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=80`;
 type Brief = { destination: string; travellers?: string; notes: string };
 
 function goTo(id: string) {

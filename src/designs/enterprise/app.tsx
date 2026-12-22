@@ -70,8 +70,8 @@ function TripAlerts() {
   return (
     <form onSubmit={onSubmit} className="flex flex-col gap-3">
       <span className={`${label} ${soft}`}>Alert me when my quote is ready</span>
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-end max-[860px]:flex-row max-[860px]:items-end">
-        <input name="email" type="email" required autoComplete="email" placeholder="The email you enquired with" aria-label="Email" className={`${input} flex-1 max-[860px]:min-w-0`} />
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
+        <input name="email" type="email" required autoComplete="email" placeholder="The email you enquired with" aria-label="Email" className={`${input} flex-1`} />
         <button type="submit" disabled={state === "busy"} className={`${btn} whitespace-nowrap`}>{state === "busy" ? "Turning on…" : "Turn on alerts"}</button>
       </div>
       {error && <p role="alert" className="text-sm font-semibold text-[#E8D9B8]">{error}</p>}
@@ -116,7 +116,7 @@ function Phone() {
         </Screen>
         <Screen on={at === 1}>
           <div className="flex flex-col gap-1 px-5 pt-14">
-            <span className={`text-[9.5px] font-semibold uppercase tracking-[0.24em] max-[860px]:text-[10.5px] ${brass}`}>Itinerary</span>
+            <span className={`text-[9.5px] font-semibold uppercase tracking-[0.24em] ${brass}`}>Itinerary</span>
             <span className={`${serif} text-[30px] leading-none`}>Seven days</span>
           </div>
           <ol className="mt-4 flex flex-col px-5">
@@ -127,7 +127,7 @@ function Phone() {
         </Screen>
         <Screen on={at === 2}>
           <div className="flex flex-col gap-1 px-5 pt-14">
-            <span className={`text-[9.5px] font-semibold uppercase tracking-[0.24em] max-[860px]:text-[10.5px] ${brass}`}>Deposit</span>
+            <span className={`text-[9.5px] font-semibold uppercase tracking-[0.24em] ${brass}`}>Deposit</span>
             <span className={`${serif} text-[40px] leading-none tabular-nums`}>R19,600</span>
             <span className={`text-[11px] ${soft}`}>25% of R78,400 · balance due 45 days out</span>
           </div>
@@ -140,13 +140,13 @@ function Phone() {
         </Screen>
         <Screen on={at === 3}>
           <div className="flex flex-col gap-1 px-5 pt-14">
-            <span className={`text-[9.5px] font-semibold uppercase tracking-[0.24em] max-[860px]:text-[10.5px] ${brass}`}>Concierge</span>
+            <span className={`text-[9.5px] font-semibold uppercase tracking-[0.24em] ${brass}`}>Concierge</span>
             <span className={`${serif} text-[30px] leading-none`}>At any hour</span>
           </div>
           <div className="mt-5 flex flex-col gap-2.5 px-4 text-[11.5px] leading-snug">
             <p className="self-end bg-[#ECE6DA] px-3 py-2 text-[#0C1016]">Can we add a night in Grand Baie?</p>
             <p className="max-w-[88%] border-l border-[#B8996A]/60 bg-[#ECE6DA]/[.05] px-3 py-2">Of course. I've asked Thandi to add it; the updated quote will be here by morning.</p>
-            <p className={`text-[10px] max-[860px]:text-[10.5px] ${soft}`}>AI assistant · a consultant confirms every change</p>
+            <p className={`text-[10px] ${soft}`}>AI assistant · a consultant confirms every change</p>
           </div>
         </Screen>
         <div className="absolute inset-x-0 bottom-3 flex justify-center gap-1.5" aria-hidden="true">
@@ -160,11 +160,11 @@ function Phone() {
 export function InstallApp({ n = "08" }: { n?: string }) {
   const app = useInstall();
   return (
-    <div className="grid grid-cols-1 min-h-full items-center gap-[clamp(28px,6vw,110px)] lg:grid-cols-[1.1fr_.9fr] max-[860px]:gap-5">
-      <div className="flex flex-col gap-6 max-[860px]:gap-4">
+    <div className="grid min-h-full items-center gap-[clamp(28px,6vw,110px)] lg:grid-cols-[1.1fr_.9fr]">
+      <div className="flex flex-col gap-6">
         <Eyebrow n={n}>The {BRAND.name} app</Eyebrow>
         <Mask className={h2} lines={["The whole trip,", <em key="e" className="text-[#D6C09A]">in a pocket.</em>]} />
-        <p data-b="" style={{ ["--i" as string]: 2 }} className={`max-w-[46ch] text-[15.5px] leading-relaxed max-[860px]:hidden ${soft}`}>
+        <p data-b="" style={{ ["--i" as string]: 2 }} className={`max-w-[46ch] text-[15.5px] leading-relaxed ${soft}`}>
           Added to the home screen, the site opens like an app, works on a weak signal and keeps the quote, the itinerary and the concierge a tap away.
         </p>
         <div data-b="" style={{ ["--i" as string]: 3 }}>
@@ -182,11 +182,11 @@ export function InstallApp({ n = "08" }: { n?: string }) {
         </div>
         <div data-b="" style={{ ["--i" as string]: 4 }} className="max-w-[560px]"><TripAlerts /></div>
         <button data-b="" style={{ ["--i" as string]: 5 }} type="button" onClick={() => window.dispatchEvent(new Event(OPEN_EVENT))}
-          className={`self-start text-[12px] font-semibold uppercase tracking-[0.18em] underline-offset-[6px] hover:underline max-[860px]:hidden ${brass}`}>
+          className={`self-start text-[12px] font-semibold uppercase tracking-[0.18em] underline-offset-[6px] hover:underline ${brass}`}>
           Or ask the concierge now
         </button>
       </div>
-      <div data-b="" style={{ ["--i" as string]: 2 }} className="ent-app-phone flex justify-center"><Phone /></div>
+      <div data-b="" style={{ ["--i" as string]: 2 }} className="flex justify-center"><Phone /></div>
     </div>
   );
 }

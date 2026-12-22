@@ -46,7 +46,7 @@ export function Wordmark({ className = "" }: { className?: string }) {
   return (
     <a href={BASE} className={`flex flex-col leading-none ${className}`} aria-label={`${BRAND.name}, home`}>
       <span className={`${serif} text-[25px] tracking-[0.02em] whitespace-nowrap`}>Sun-Set <i className="font-normal">Travel</i></span>
-      <span className="mt-1 text-[9.5px] font-semibold uppercase tracking-[0.42em] opacity-70 max-[860px]:text-[10.5px] max-[860px]:tracking-[0.34em]">Private travel office</span>
+      <span className="mt-1 text-[8.5px] font-semibold uppercase tracking-[0.42em] opacity-70">Private travel office</span>
     </a>
   );
 }
@@ -59,7 +59,7 @@ function Header({ current, cta }: { current: string; cta: string }) {
     <>
       <header className="ent-head pointer-events-none fixed inset-x-0 top-0 z-30 flex items-center justify-between gap-6 px-[clamp(20px,5vw,88px)] pt-[clamp(16px,3vh,30px)]">
         <Wordmark className="pointer-events-auto" />
-        <nav aria-label="Main" className="pointer-events-auto hidden items-center gap-[clamp(18px,2vw,32px)] whitespace-nowrap text-[12px] font-semibold uppercase tracking-[0.2em] min-[1400px]:flex">
+        <nav aria-label="Main" className="pointer-events-auto hidden items-center gap-8 text-[12px] font-semibold uppercase tracking-[0.2em] xl:flex">
           {MENU.map(([h, text]) => (
             <a key={h} href={href(h)} aria-current={here(h) ? "page" : undefined} className={`ent-navlink ${here(h) ? "is-here" : ""}`}>{text}</a>
           ))}
@@ -67,10 +67,10 @@ function Header({ current, cta }: { current: string; cta: string }) {
         <div className="pointer-events-auto flex items-center gap-5">
           <button type="button" onClick={() => window.dispatchEvent(new Event(OPEN_EVENT))}
             className="ent-navlink hidden text-[12px] font-semibold uppercase tracking-[0.2em] md:block">Concierge</button>
-          <a href={SIGN_IN_URL} className="ent-navlink hidden whitespace-nowrap text-[12px] font-semibold uppercase tracking-[0.2em] md:block">Sign in</a>
-          <a href={cta} className="ent-cta hidden min-h-11 items-center whitespace-nowrap px-5 text-[11.5px] font-semibold uppercase tracking-[0.2em] sm:inline-flex">Plan a journey</a>
+          <a href={SIGN_IN_URL} className="ent-navlink hidden text-[12px] font-semibold uppercase tracking-[0.2em] md:block">Sign in</a>
+          <a href={cta} className="ent-cta hidden min-h-11 items-center px-5 text-[11.5px] font-semibold uppercase tracking-[0.2em] sm:inline-flex">Plan a journey</a>
           <button type="button" onClick={() => setOpen(true)} aria-label="Open the menu" aria-expanded={open}
-            className="flex h-11 w-11 items-center justify-center border border-current/30 min-[1400px]:hidden">
+            className="flex h-11 w-11 items-center justify-center border border-current/30 xl:hidden">
             <Menu className="h-5 w-5" strokeWidth={1.5} />
           </button>
         </div>
@@ -116,8 +116,8 @@ export function Newsletter({ id = "newsletter-email", compact = false }: { id?: 
     return <p role="status" className={`${serif} text-2xl`}>Thank you. The next letter goes out at the start of the month.</p>;
   }
   return (
-    <form onSubmit={onSubmit} className="flex flex-col gap-5 max-[860px]:gap-3">
-      <div className={`flex flex-wrap gap-x-5 gap-y-2 ${compact ? "[@media(max-height:820px)]:hidden max-[860px]:hidden" : ""}`} role="group" aria-label="What would you like to hear about?">
+    <form onSubmit={onSubmit} className="flex flex-col gap-5">
+      <div className={`flex flex-wrap gap-x-5 gap-y-2 ${compact ? "[@media(max-height:820px)]:hidden" : ""}`} role="group" aria-label="What would you like to hear about?">
         {["Islands", "Safari", "Cruises", "Europe", "Late availability"].map((x) => (
           <button key={x} type="button" aria-pressed={interests.includes(x)} onClick={() => toggle(x)}
             className={`flex min-h-9 items-center gap-2 text-[13px] transition-colors ${interests.includes(x) ? "text-[#D6C09A]" : `${soft} hover:text-[#ECE6DA]`}`}>
@@ -125,9 +125,9 @@ export function Newsletter({ id = "newsletter-email", compact = false }: { id?: 
           </button>
         ))}
       </div>
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-end max-[860px]:flex-row max-[860px]:items-end">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
         <label className="sr-only" htmlFor={id}>Email</label>
-        <input id={id} name="email" type="email" required autoComplete="email" placeholder="Your email address" className={`${input} flex-1 max-[860px]:min-w-0`} />
+        <input id={id} name="email" type="email" required autoComplete="email" placeholder="Your email address" className={`${input} flex-1`} />
         <button type="submit" disabled={sending} className={btn}>{sending ? "Signing up…" : "Subscribe"}</button>
       </div>
       <Consent />
@@ -139,13 +139,11 @@ export function Newsletter({ id = "newsletter-email", compact = false }: { id?: 
 
 /** The closing strip of a page's last slide: where else to go, how to reach us, the small print. */
 export function Colophon({ current }: { current: string }) {
-  // Phones: only one row of links stays (the header's menu has the rest), so the last slide still fits the screen.
-  const col = `flex flex-col gap-2.5 text-[13px] [@media(min-width:1024px)_and_(max-height:860px)]:hidden max-[860px]:hidden ${soft}`;
-  const foot = "hover:text-[#D6C09A] max-[860px]:inline-flex max-[860px]:min-h-11 max-[860px]:items-center";
+  const col = `flex flex-col gap-2.5 text-[13px] [@media(min-width:1024px)_and_(max-height:860px)]:hidden ${soft}`;
   const head = `${label} mb-1 text-[#ECE6DA]`;
   return (
-    <footer className="mt-auto grid gap-x-8 gap-y-6 border-t border-[#ECE6DA]/12 pt-7 max-[860px]:gap-y-0 max-[860px]:pt-1 [@media(min-width:1024px)_and_(max-height:860px)]:gap-y-2 [@media(min-width:1024px)_and_(max-height:860px)]:pt-4 text-[#ECE6DA] sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
-      <div className="flex flex-col gap-3 max-[860px]:hidden">
+    <footer className="mt-auto grid gap-x-8 gap-y-6 border-t border-[#ECE6DA]/12 pt-7 [@media(min-width:1024px)_and_(max-height:860px)]:gap-y-2 [@media(min-width:1024px)_and_(max-height:860px)]:pt-4 text-[#ECE6DA] sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+      <div className="flex flex-col gap-3">
         <Wordmark />
         <p className={`max-w-[34ch] text-[13px] leading-relaxed [@media(min-width:1024px)_and_(max-height:860px)]:hidden ${soft}`}>Tailor-made travel from Johannesburg. Live rates, a concierge at any hour and a consultant who has been there.</p>
       </div>
@@ -166,13 +164,13 @@ export function Colophon({ current }: { current: string }) {
         <a href={mailto} className="break-all hover:text-[#D6C09A]">{contact.email}</a>
         <a href={contact.whatsapp} target="_blank" rel="noreferrer" className="hover:text-[#D6C09A]">WhatsApp</a>
       </div>
-      <nav aria-label="Footer" className={`hidden flex-wrap items-center gap-x-6 gap-y-1 text-[13px] lg:col-span-3 [@media(min-width:1024px)_and_(max-height:860px)]:flex max-[860px]:flex max-[860px]:gap-x-5 max-[860px]:gap-y-0 ${soft}`}>
-        <a href={`${BASE}/about`} className={foot}>About us</a>
-        <a href={homeSlide(current, "agency")} className={`${foot} max-[860px]:!hidden`}>What your agency sees</a>
-        <a href={SIGN_IN_URL} className={foot}>Client sign-in</a>
-        <a href={`${BASE}/privacy`} className={foot}>Privacy (POPIA)</a>
+      <nav aria-label="Footer" className={`hidden flex-wrap items-center gap-x-6 gap-y-1 text-[13px] lg:col-span-3 [@media(min-width:1024px)_and_(max-height:860px)]:flex ${soft}`}>
+        <a href={`${BASE}/about`} className="hover:text-[#D6C09A]">About us</a>
+        <a href={homeSlide(current, "agency")} className="hover:text-[#D6C09A]">What your agency sees</a>
+        <a href={SIGN_IN_URL} className="hover:text-[#D6C09A]">Client sign-in</a>
+        <a href={`${BASE}/privacy`} className="hover:text-[#D6C09A]">Privacy (POPIA)</a>
       </nav>
-      <p className={`text-[11px] tracking-[0.08em] ${soft} sm:col-span-2 lg:col-span-4 max-[860px]:hidden`}>© {BRAND.name} · A sample website by AiFundi, running on TribeTravel. Figures marked as examples are illustrative.</p>
+      <p className={`text-[11px] tracking-[0.08em] ${soft} sm:col-span-2 lg:col-span-4`}>© {BRAND.name} · A sample website by AiFundi, running on TribeTravel. Figures marked as examples are illustrative.</p>
     </footer>
   );
 }

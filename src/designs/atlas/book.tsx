@@ -8,7 +8,7 @@ import { useEnquiry } from "@/lib/enquiry";
 import { rand } from "@/lib/packages";
 import { BRAND, BotTrap, FormStatus, contact, tel } from "@/designs/shared";
 import { DEPARTURES, type Departure } from "@/designs/atlas/content";
-import { Consent, SwipeHint } from "@/designs/atlas/parts";
+import { Consent } from "@/designs/atlas/parts";
 import { reducedMotion, useOnStage } from "@/designs/atlas/hooks";
 import { btn, card, display, input, label, mono, muted } from "@/designs/atlas/theme";
 
@@ -59,12 +59,12 @@ export function Departures({ count = DEPARTURES.length }: { count?: number }) {
 
   return (
     <>
-      <div className={`atl-swipe grid gap-4 sm:grid-cols-2 ${count > 3 ? "xl:grid-cols-3" : "lg:grid-cols-3"}`}>
+      <div className={`grid gap-4 sm:grid-cols-2 ${count > 3 ? "xl:grid-cols-3" : "lg:grid-cols-3"}`}>
         {list.map((d, i) => {
           const l = left[d.id]!;
           return (
             <article key={d.id} data-b="" style={{ ["--i" as string]: 3 + i }} className={`flex min-w-0 overflow-hidden ${card} ${count > 3 ? "flex-row" : "flex-col"}`}>
-              <div className={`atlas-zoom relative flex-none ${count > 3 ? "w-[34%]" : "atl-dep-img h-[clamp(110px,22svh,230px)]"}`}>
+              <div className={`atlas-zoom relative flex-none ${count > 3 ? "w-[34%]" : "h-[clamp(110px,22svh,230px)]"}`}>
                 <img src={d.image} alt={d.title} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
                 {just === d.id && <span className="atlas-pop absolute inset-x-0 bottom-0 bg-[#0C1B2A]/85 px-3 py-1.5 text-[11px] font-semibold text-white">A seat was just booked</span>}
               </div>
@@ -86,7 +86,6 @@ export function Departures({ count = DEPARTURES.length }: { count?: number }) {
           );
         })}
       </div>
-      <SwipeHint />
       <Dialog open={!!pick} onOpenChange={(o) => !o && setPick(null)}>
         <DialogContent className="atlas-dialog max-h-[100svh] max-w-xl overflow-y-auto p-0 sm:max-h-[90vh]">
           {pick && <SeatRequest key={pick.id} d={pick} left={left[pick.id]!} onClose={() => setPick(null)} />}
@@ -131,7 +130,7 @@ function SeatRequest({ d, left, onClose }: { d: Departure; left: number; onClose
           ))}
         </div>
       </fieldset>
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <div className="grid gap-4 sm:grid-cols-2">
         <label className="flex flex-col gap-1"><span className={`${label} ${muted}`}>Name</span><input name="name" required autoComplete="name" className={input} /></label>
         <label className="flex flex-col gap-1"><span className={`${label} ${muted}`}>Email</span><input name="email" type="email" required autoComplete="email" className={input} /></label>
         <label className="flex flex-col gap-1 sm:col-span-2"><span className={`${label} ${muted}`}>Mobile (optional)</span><input name="phone" type="tel" autoComplete="tel" className={input} /></label>
@@ -244,7 +243,7 @@ export function CallSlots() {
           {pick && (
             <form onSubmit={onSubmit} className="atlas-pop grid gap-3 border-t border-[#0C1B2A]/8 pt-5">
               <p className={`text-sm ${muted}`}>Your call: <b className="text-[#0C1B2A]">{today?.label} at {pick.slice(11)}</b> ({typeof slots === "object" ? slots.minutes : 30} minutes)</p>
-              <div className="atl-two grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <div className="grid gap-3 sm:grid-cols-2">
                 <input name="name" required autoComplete="name" placeholder="Your name" aria-label="Your name" className={input} />
                 <input name="phone" type="tel" required autoComplete="tel" placeholder="Mobile number" aria-label="Mobile number" className={input} />
               </div>

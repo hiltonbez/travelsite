@@ -1,0 +1,500 @@
+
+> build:static
+> vite build && node scripts/snapshot.mjs
+
+The plugin "vite-tsconfig-paths" is detected. Vite now supports tsconfig paths resolution natively via the resolve.tsconfigPaths option. You can remove the plugin and set resolve.tsconfigPaths: true in your Vite config instead.
+vite v8.1.5 building client environment for production...
+[2K
+transforming...✓ 2188 modules transformed.
+rendering chunks...
+computing gzip size...
+.output/public/assets/falls-1-CoQ7cL4a.jpg                        69.35 kB
+.output/public/assets/zanzibar-1-oi0fGgIq.jpg                     73.75 kB
+.output/public/assets/resort-1-D8qf267s.jpg                       85.92 kB
+.output/public/assets/resort-7-BBi0mBVR.jpg                       90.56 kB
+.output/public/assets/zanzibar-3-yoyUJw65.jpg                     92.24 kB
+.output/public/assets/kruger-2-C5QeZMG-.jpg                       95.42 kB
+.output/public/assets/falls-3-B-xboSLX.jpg                        99.04 kB
+.output/public/assets/resort-2-B1OfoCuf.jpg                      109.28 kB
+.output/public/assets/santorini-1-gd-S-dIn.jpg                   114.50 kB
+.output/public/assets/capetown-1-BajF7gmp.jpg                    120.03 kB
+.output/public/assets/capetown-3-B9YwA1dQ.jpg                    124.02 kB
+.output/public/assets/capetown-2-B78W5rTe.jpg                    124.82 kB
+.output/public/assets/falls-2-BKE0NDMn.jpg                       125.38 kB
+.output/public/assets/santorini-2-DlsoQtq-.jpg                   129.47 kB
+.output/public/assets/santorini-3-D5kr2xLc.jpg                   129.82 kB
+.output/public/assets/mauritius-1-BdGUDYl1.jpg                   133.50 kB
+.output/public/assets/resort-6-B1la4Z7q.jpg                      135.25 kB
+.output/public/assets/resort-5-SSxXQkAQ.jpg                      137.40 kB
+.output/public/assets/cities-Q2uxdY-m.jpg                        140.62 kB
+.output/public/assets/mauritius-2-DHmfDThF.jpg                   140.86 kB
+.output/public/assets/resort-4-DGEGxyyN.jpg                      155.42 kB
+.output/public/assets/kruger-1-sKhy_uKw.jpg                      163.14 kB
+.output/public/assets/cruises-OXByEPCQ.jpg                       167.17 kB
+.output/public/assets/kruger-3-B1-DvXe5.jpg                      171.37 kB
+.output/public/assets/zanzibar-2-CWdH6NIl.jpg                    177.97 kB
+.output/public/assets/safari-Dxzs_DrN.jpg                        211.56 kB
+.output/public/assets/islands-sbhdeGq0.jpg                       221.40 kB
+.output/public/assets/mauritius-3-DS3ZSDKb.jpg                   231.32 kB
+.output/public/assets/resort-3-DbzrYRz3.jpg                      242.48 kB
+.output/public/assets/designs-B3lpd8hf.css                         2.70 kB │ gzip:   0.98 kB
+.output/public/assets/atlas-N581PGOw.css                           3.74 kB │ gzip:   1.22 kB
+.output/public/assets/living-map-CG474w2h.css                      5.52 kB │ gzip:   1.89 kB
+.output/public/assets/window-seat-D4GRwun_.css                    10.38 kB │ gzip:   2.50 kB
+.output/public/assets/styles-BKSksSk1.css                        160.49 kB │ gzip:  26.60 kB
+.output/public/assets/studio-BZqKktnY.css                        166.91 kB │ gzip:  32.46 kB
+.output/public/assets/resort-5-Chp-sNSt.js                         0.05 kB │ gzip:   0.07 kB
+.output/public/assets/capetown-2-B9TL31YJ.js                       0.05 kB │ gzip:   0.07 kB
+.output/public/assets/atlas.about-lSwzgWSi.js                      0.07 kB │ gzip:   0.08 kB
+.output/public/assets/atlas.automation-BNWnU7_r.js                 0.07 kB │ gzip:   0.08 kB
+.output/public/assets/atlas.book-5i_1_rWJ.js                       0.07 kB │ gzip:   0.08 kB
+.output/public/assets/atlas.contact-CIRAHO4U.js                    0.07 kB │ gzip:   0.08 kB
+.output/public/assets/atlas.dashboard-CDlcrav6.js                  0.07 kB │ gzip:   0.08 kB
+.output/public/assets/atlas.destinations.index-ek2GNIqm.js         0.07 kB │ gzip:   0.08 kB
+.output/public/assets/atlas.index-9ca6VZjB.js                      0.07 kB │ gzip:   0.08 kB
+.output/public/assets/atlas.privacy-Cor5zolS.js                    0.07 kB │ gzip:   0.08 kB
+.output/public/assets/atlas.suppliers-B7J3H-WD.js                  0.07 kB │ gzip:   0.08 kB
+.output/public/assets/enterprise.about-D8mgeNdf.js                 0.07 kB │ gzip:   0.08 kB
+.output/public/assets/enterprise.contact-CpBjrD4l.js               0.07 kB │ gzip:   0.08 kB
+.output/public/assets/enterprise.destinations.index-CK5QoiD0.js    0.07 kB │ gzip:   0.08 kB
+.output/public/assets/enterprise.gallery-DSxDHYWU.js               0.07 kB │ gzip:   0.08 kB
+.output/public/assets/enterprise.index-DYo_-Y8o.js                 0.07 kB │ gzip:   0.08 kB
+.output/public/assets/enterprise.news.index-D0gBaOSW.js            0.07 kB │ gzip:   0.08 kB
+.output/public/assets/enterprise.news.post-DM0PYcZ_.js             0.07 kB │ gzip:   0.08 kB
+.output/public/assets/enterprise.privacy-DKrjYtm-.js               0.07 kB │ gzip:   0.08 kB
+.output/public/assets/living-map.about-B5if2D-2.js                 0.07 kB │ gzip:   0.08 kB
+.output/public/assets/living-map.book-DhzqTMeR.js                  0.07 kB │ gzip:   0.08 kB
+.output/public/assets/living-map.contact-BetOdiaD.js               0.07 kB │ gzip:   0.08 kB
+.output/public/assets/living-map.departures-B89xtf9F.js            0.07 kB │ gzip:   0.08 kB
+.output/public/assets/living-map.destinations.index-Cdf1NyMX.js    0.07 kB │ gzip:   0.08 kB
+.output/public/assets/living-map.privacy-D9D8q0Ny.js               0.07 kB │ gzip:   0.08 kB
+.output/public/assets/living-map.reviews-D9zANaRQ.js               0.07 kB │ gzip:   0.08 kB
+.output/public/assets/living-map.specials-BPCVwonT.js              0.07 kB │ gzip:   0.08 kB
+.output/public/assets/window-seat.about-DvGk0TSL.js                0.07 kB │ gzip:   0.08 kB
+.output/public/assets/window-seat.contact-C9VFgm5z.js              0.07 kB │ gzip:   0.08 kB
+.output/public/assets/window-seat.destinations-YuJBb9Zc.js         0.07 kB │ gzip:   0.08 kB
+.output/public/assets/window-seat.privacy-DmOuvJtz.js              0.07 kB │ gzip:   0.08 kB
+.output/public/assets/window-seat.quote-BWE3coHV.js                0.07 kB │ gzip:   0.08 kB
+.output/public/assets/capetown-1-9g4NS2ri.js                       0.09 kB │ gzip:   0.10 kB
+.output/public/assets/not-found-i5RsCZif.js                        0.11 kB │ gzip:   0.11 kB
+.output/public/assets/studio-AVwilMkP.js                           0.14 kB │ gzip:   0.14 kB
+.output/public/assets/maison-DAMrZSRU.js                           0.14 kB │ gzip:   0.14 kB
+.output/public/assets/vector-BfaZYXx3.js                           0.14 kB │ gzip:   0.14 kB
+.output/public/assets/altitude-DKPjyP6A.js                         0.15 kB │ gzip:   0.14 kB
+.output/public/assets/meridian-CgYvipNP.js                         0.15 kB │ gzip:   0.14 kB
+.output/public/assets/nocturne-BZaIyWvW.js                         0.15 kB │ gzip:   0.14 kB
+.output/public/assets/postcard-D-k2lk0f.js                         0.15 kB │ gzip:   0.14 kB
+.output/public/assets/offscript-DEWjEXyS.js                        0.15 kB │ gzip:   0.15 kB
+.output/public/assets/sidequest-CUoDCrnM.js                        0.15 kB │ gzip:   0.15 kB
+.output/public/assets/wildlings-0xKky3XR.js                        0.15 kB │ gzip:   0.15 kB
+.output/public/assets/little-big-tMbCjy8P.js                       0.15 kB │ gzip:   0.15 kB
+.output/public/assets/arrow-down-CB9x4Fuv.js                       0.16 kB │ gzip:   0.15 kB
+.output/public/assets/arrow-left-DqpaThY5.js                       0.16 kB │ gzip:   0.15 kB
+.output/public/assets/arrow-up-right-BL6vXaeP.js                   0.16 kB │ gzip:   0.15 kB
+.output/public/assets/circle-check-B_9OfbJo.js                     0.17 kB │ gzip:   0.16 kB
+.output/public/assets/menu-DEuI6GwN.js                             0.18 kB │ gzip:   0.15 kB
+.output/public/assets/rotate-ccw-z3X966AE.js                       0.19 kB │ gzip:   0.17 kB
+.output/public/assets/mail-D1oTy5ZQ.js                             0.21 kB │ gzip:   0.19 kB
+.output/public/assets/enterprise.news._slug-B3M-_rTd.js            0.21 kB │ gzip:   0.18 kB
+.output/public/assets/moon-BAGmEwVO.js                             0.21 kB │ gzip:   0.19 kB
+.output/public/assets/plus-DcD4xX4-.js                             0.21 kB │ gzip:   0.16 kB
+.output/public/assets/atlas.destinations._slug-DnwXdNSL.js         0.21 kB │ gzip:   0.17 kB
+.output/public/assets/enterprise.destinations._slug-DTlhAF_T.js    0.21 kB │ gzip:   0.18 kB
+.output/public/assets/living-map.destinations._slug-_V24OX-A.js    0.21 kB │ gzip:   0.18 kB
+.output/public/assets/window-seat-7io1zdeF.js                      0.25 kB │ gzip:   0.19 kB
+.output/public/assets/eye-B9dF4YcV.js                              0.25 kB │ gzip:   0.19 kB
+.output/public/assets/atlas-XDSMEW4s.js                            0.26 kB │ gzip:   0.20 kB
+.output/public/assets/enterprise-CXrKAWxB.js                       0.26 kB │ gzip:   0.20 kB
+.output/public/assets/living-map-CX25OrXB.js                       0.26 kB │ gzip:   0.20 kB
+.output/public/assets/send-CGZBgPY1.js                             0.28 kB │ gzip:   0.22 kB
+.output/public/assets/phone-w8Jv77y0.js                            0.31 kB │ gzip:   0.22 kB
+.output/public/assets/play-BjgINc9T.js                             0.34 kB │ gzip:   0.24 kB
+.output/public/assets/clock-6zS7KiaT.js                            0.36 kB │ gzip:   0.24 kB
+.output/public/assets/destinations._slug-BqeA6aKh.js               0.41 kB │ gzip:   0.29 kB
+.output/public/assets/trips._slug--juKcEoi.js                      0.42 kB │ gzip:   0.29 kB
+.output/public/assets/star-BAnyj0ai.js                             0.46 kB │ gzip:   0.29 kB
+.output/public/assets/sun-CHTpD1Uj.js                              0.46 kB │ gzip:   0.25 kB
+.output/public/assets/sparkles-B-ihwhNn.js                         0.49 kB │ gzip:   0.27 kB
+.output/public/assets/rolldown-runtime-CbXtAM7H.js                 0.58 kB │ gzip:   0.36 kB
+.output/public/assets/users-BoemYXev.js                            0.71 kB │ gzip:   0.41 kB
+.output/public/assets/packages-Cb07ZDSM.js                         0.72 kB │ gzip:   0.47 kB
+.output/public/assets/loader-circle-D1crVIrF.js                    1.39 kB │ gzip:   0.81 kB
+.output/public/assets/thompsons-D_Kin4Mg.js                        1.77 kB │ gzip:   0.88 kB
+.output/public/assets/theme-BpIfeRC-.js                            1.88 kB │ gzip:   0.89 kB
+.output/public/assets/useSelector-BYHOVCVV.js                      2.31 kB │ gzip:   1.00 kB
+.output/public/assets/agency-extras-CRSbVtC4.js                    2.37 kB │ gzip:   1.33 kB
+.output/public/assets/flight-path-ByVW6QAx.js                      2.63 kB │ gzip:   1.32 kB
+.output/public/assets/chat-tKMMlSgW.js                             2.75 kB │ gzip:   1.46 kB
+.output/public/assets/design-bar-D_BxZLdj.js                       3.35 kB │ gzip:   1.49 kB
+.output/public/assets/seo-3ZhoyIiL.js                              3.72 kB │ gzip:   1.63 kB
+.output/public/assets/trips-BEAMOKen.js                            7.40 kB │ gzip:   2.57 kB
+.output/public/assets/living-map.index-Dg8pkIst.js                 7.66 kB │ gzip:   2.94 kB
+.output/public/assets/content-CpZh1trz.js                          9.24 kB │ gzip:   4.16 kB
+.output/public/assets/boarding-pass-D0DgriZN.js                    9.46 kB │ gzip:   3.24 kB
+.output/public/assets/preload-helper-DCHeTo7C.js                  14.82 kB │ gzip:   6.15 kB
+.output/public/assets/pages-5UlHy8wR2.js                          16.64 kB │ gzip:   5.50 kB
+.output/public/assets/site-content-DUcoyd_h.js                    18.98 kB │ gzip:   7.37 kB
+.output/public/assets/pages-BTsOKL9P.js                           24.98 kB │ gzip:   7.45 kB
+.output/public/assets/routes-CMOxPNCt.js                          26.26 kB │ gzip:   7.46 kB
+.output/public/assets/layout-C8oUEvoL.js                          27.01 kB │ gzip:   8.95 kB
+.output/public/assets/shared-Bjfan6n6.js                          29.24 kB │ gzip:   9.64 kB
+.output/public/assets/packages-DuMbonot.js                        37.08 kB │ gzip:  10.48 kB
+.output/public/assets/packages-BuYkRzcU.js                        51.17 kB │ gzip:  16.84 kB
+.output/public/assets/rates-DwEX3bon.js                           71.45 kB │ gzip:  22.06 kB
+.output/public/assets/pages-bIRK7DkL.js                          100.23 kB │ gzip:  25.44 kB
+.output/public/assets/studio-QND_Z5Ls.js                         116.50 kB │ gzip:  34.33 kB
+.output/public/assets/pages-CkrlLpbt.js                          118.38 kB │ gzip:  33.69 kB
+.output/public/assets/index-CY__ZvBL.js                          388.38 kB │ gzip: 121.00 kB
+
+[PLUGIN_TIMINGS] Your build spent significant time in plugins. Here is a breakdown:
+  - vite-tsconfig-paths (71%)
+  - tanstack-start-core:import-protection (23%)
+  - tanstack-start-core:import-protection-transform-cache (2%)
+See https://rolldown.rs/reference/InputOptions.checks#plugintimings for more details.
+
+✓ built in 12.81s
+vite v8.1.5 building ssr environment for production...
+[2K
+transforming...✓ 300 modules transformed.
+rendering chunks...
+computing gzip size...
+node_modules/.nitro/vite/services/ssr/assets/falls-1-CoQ7cL4a.jpg                        69.35 kB
+node_modules/.nitro/vite/services/ssr/assets/zanzibar-1-oi0fGgIq.jpg                     73.75 kB
+node_modules/.nitro/vite/services/ssr/assets/resort-1-D8qf267s.jpg                       85.92 kB
+node_modules/.nitro/vite/services/ssr/assets/resort-7-BBi0mBVR.jpg                       90.56 kB
+node_modules/.nitro/vite/services/ssr/assets/zanzibar-3-yoyUJw65.jpg                     92.24 kB
+node_modules/.nitro/vite/services/ssr/assets/kruger-2-C5QeZMG-.jpg                       95.42 kB
+node_modules/.nitro/vite/services/ssr/assets/falls-3-B-xboSLX.jpg                        99.04 kB
+node_modules/.nitro/vite/services/ssr/assets/resort-2-B1OfoCuf.jpg                      109.28 kB
+node_modules/.nitro/vite/services/ssr/assets/santorini-1-gd-S-dIn.jpg                   114.50 kB
+node_modules/.nitro/vite/services/ssr/assets/capetown-1-BajF7gmp.jpg                    120.03 kB
+node_modules/.nitro/vite/services/ssr/assets/capetown-3-B9YwA1dQ.jpg                    124.02 kB
+node_modules/.nitro/vite/services/ssr/assets/capetown-2-B78W5rTe.jpg                    124.82 kB
+node_modules/.nitro/vite/services/ssr/assets/falls-2-BKE0NDMn.jpg                       125.38 kB
+node_modules/.nitro/vite/services/ssr/assets/santorini-2-DlsoQtq-.jpg                   129.47 kB
+node_modules/.nitro/vite/services/ssr/assets/santorini-3-D5kr2xLc.jpg                   129.82 kB
+node_modules/.nitro/vite/services/ssr/assets/mauritius-1-BdGUDYl1.jpg                   133.50 kB
+node_modules/.nitro/vite/services/ssr/assets/resort-6-B1la4Z7q.jpg                      135.25 kB
+node_modules/.nitro/vite/services/ssr/assets/resort-5-SSxXQkAQ.jpg                      137.40 kB
+node_modules/.nitro/vite/services/ssr/assets/cities-Q2uxdY-m.jpg                        140.62 kB
+node_modules/.nitro/vite/services/ssr/assets/mauritius-2-DHmfDThF.jpg                   140.86 kB
+node_modules/.nitro/vite/services/ssr/assets/resort-4-DGEGxyyN.jpg                      155.42 kB
+node_modules/.nitro/vite/services/ssr/assets/kruger-1-sKhy_uKw.jpg                      163.14 kB
+node_modules/.nitro/vite/services/ssr/assets/cruises-OXByEPCQ.jpg                       167.17 kB
+node_modules/.nitro/vite/services/ssr/assets/kruger-3-B1-DvXe5.jpg                      171.37 kB
+node_modules/.nitro/vite/services/ssr/assets/zanzibar-2-CWdH6NIl.jpg                    177.97 kB
+node_modules/.nitro/vite/services/ssr/assets/safari-Dxzs_DrN.jpg                        211.56 kB
+node_modules/.nitro/vite/services/ssr/assets/islands-sbhdeGq0.jpg                       221.40 kB
+node_modules/.nitro/vite/services/ssr/assets/mauritius-3-DS3ZSDKb.jpg                   231.32 kB
+node_modules/.nitro/vite/services/ssr/assets/resort-3-DbzrYRz3.jpg                      242.48 kB
+node_modules/.nitro/vite/services/ssr/assets/designs-B3lpd8hf.css                         2.70 kB │ gzip:  0.98 kB
+node_modules/.nitro/vite/services/ssr/assets/atlas-N581PGOw.css                           3.74 kB │ gzip:  1.22 kB
+node_modules/.nitro/vite/services/ssr/assets/living-map-CG474w2h.css                      5.52 kB │ gzip:  1.89 kB
+node_modules/.nitro/vite/services/ssr/assets/window-seat-D4GRwun_.css                    10.38 kB │ gzip:  2.50 kB
+node_modules/.nitro/vite/services/ssr/assets/styles-BKSksSk1.css                        160.49 kB │ gzip: 26.60 kB
+node_modules/.nitro/vite/services/ssr/assets/studio-BZqKktnY.css                        166.91 kB │ gzip: 32.46 kB
+node_modules/.nitro/vite/services/ssr/assets/resort-5-D3Re82ti.js                         0.13 kB │ gzip:  0.11 kB
+node_modules/.nitro/vite/services/ssr/assets/capetown-2-B4x-4OZD.js                       0.15 kB │ gzip:  0.12 kB
+node_modules/.nitro/vite/services/ssr/assets/atlas.book-2GpDeD1C.js                       0.20 kB │ gzip:  0.16 kB
+node_modules/.nitro/vite/services/ssr/assets/atlas.about-TF2JVHi7.js                      0.20 kB │ gzip:  0.16 kB
+node_modules/.nitro/vite/services/ssr/assets/atlas.index-epvH7Lm7.js                      0.20 kB │ gzip:  0.16 kB
+node_modules/.nitro/vite/services/ssr/assets/living-map.book-CRUAxF4f.js                  0.20 kB │ gzip:  0.16 kB
+node_modules/.nitro/vite/services/ssr/assets/enterprise.about-Bway2_LR.js                 0.20 kB │ gzip:  0.16 kB
+node_modules/.nitro/vite/services/ssr/assets/living-map.about-g7Ni55lm.js                 0.20 kB │ gzip:  0.16 kB
+node_modules/.nitro/vite/services/ssr/assets/atlas.contact-dwnp-ejU.js                    0.21 kB │ gzip:  0.16 kB
+node_modules/.nitro/vite/services/ssr/assets/atlas.privacy-BSkqRKJT.js                    0.21 kB │ gzip:  0.16 kB
+node_modules/.nitro/vite/services/ssr/assets/window-seat.about-BpFhVg3s.js                0.21 kB │ gzip:  0.16 kB
+node_modules/.nitro/vite/services/ssr/assets/window-seat.quote-Dln4_yV0.js                0.21 kB │ gzip:  0.16 kB
+node_modules/.nitro/vite/services/ssr/assets/enterprise.news.post-BEF44qfo.js             0.21 kB │ gzip:  0.16 kB
+node_modules/.nitro/vite/services/ssr/assets/enterprise.news.index-DFNc8gqT.js            0.21 kB │ gzip:  0.16 kB
+node_modules/.nitro/vite/services/ssr/assets/enterprise.contact-CD_hC-ee.js               0.21 kB │ gzip:  0.16 kB
+node_modules/.nitro/vite/services/ssr/assets/enterprise.gallery-BkzpMgAA.js               0.21 kB │ gzip:  0.16 kB
+node_modules/.nitro/vite/services/ssr/assets/enterprise.privacy-DMx_pP7r.js               0.21 kB │ gzip:  0.16 kB
+node_modules/.nitro/vite/services/ssr/assets/living-map.contact-B2PaFtNx.js               0.21 kB │ gzip:  0.16 kB
+node_modules/.nitro/vite/services/ssr/assets/living-map.privacy-C64ucOrA.js               0.21 kB │ gzip:  0.16 kB
+node_modules/.nitro/vite/services/ssr/assets/living-map.reviews-CRLMAHtU.js               0.21 kB │ gzip:  0.16 kB
+node_modules/.nitro/vite/services/ssr/assets/atlas.dashboard-DTFl3GZE.js                  0.21 kB │ gzip:  0.16 kB
+node_modules/.nitro/vite/services/ssr/assets/atlas.suppliers-DtJ3Hm3K.js                  0.21 kB │ gzip:  0.16 kB
+node_modules/.nitro/vite/services/ssr/assets/window-seat.contact-MORhdbnd.js              0.21 kB │ gzip:  0.16 kB
+node_modules/.nitro/vite/services/ssr/assets/window-seat.privacy-kolmhmgQ.js              0.21 kB │ gzip:  0.16 kB
+node_modules/.nitro/vite/services/ssr/assets/living-map.specials-C0ROXuun.js              0.21 kB │ gzip:  0.16 kB
+node_modules/.nitro/vite/services/ssr/assets/atlas.automation-BfPJnEbL.js                 0.21 kB │ gzip:  0.16 kB
+node_modules/.nitro/vite/services/ssr/assets/enterprise.index-DkifkHEk.js                 0.21 kB │ gzip:  0.16 kB
+node_modules/.nitro/vite/services/ssr/assets/living-map.departures-Dghf4dLY.js            0.22 kB │ gzip:  0.16 kB
+node_modules/.nitro/vite/services/ssr/assets/empty-plugin-adapters-D9UWiqvJ.js            0.22 kB │ gzip:  0.16 kB
+node_modules/.nitro/vite/services/ssr/assets/atlas.destinations.index-lt_RGOog.js         0.23 kB │ gzip:  0.16 kB
+node_modules/.nitro/vite/services/ssr/assets/window-seat.destinations-CQGOxYQg.js         0.23 kB │ gzip:  0.17 kB
+node_modules/.nitro/vite/services/ssr/assets/enterprise.destinations.index-BiU1BAfS.js    0.23 kB │ gzip:  0.17 kB
+node_modules/.nitro/vite/services/ssr/assets/living-map.destinations.index-BvWoU_Zl.js    0.23 kB │ gzip:  0.17 kB
+node_modules/.nitro/vite/services/ssr/assets/studio-2n0v3_NL.js                           0.27 kB │ gzip:  0.20 kB
+node_modules/.nitro/vite/services/ssr/assets/maison-BlTKW03S.js                           0.29 kB │ gzip:  0.21 kB
+node_modules/.nitro/vite/services/ssr/assets/vector-DNZZ9Szl.js                           0.29 kB │ gzip:  0.21 kB
+node_modules/.nitro/vite/services/ssr/assets/altitude-B8YrJ018.js                         0.29 kB │ gzip:  0.21 kB
+node_modules/.nitro/vite/services/ssr/assets/meridian-BaCemlzh.js                         0.29 kB │ gzip:  0.21 kB
+node_modules/.nitro/vite/services/ssr/assets/nocturne-CVG5-bIi.js                         0.29 kB │ gzip:  0.21 kB
+node_modules/.nitro/vite/services/ssr/assets/postcard-BioyjI8c.js                         0.29 kB │ gzip:  0.21 kB
+node_modules/.nitro/vite/services/ssr/assets/offscript-BzLZxHU0.js                        0.29 kB │ gzip:  0.21 kB
+node_modules/.nitro/vite/services/ssr/assets/sidequest-CXrc1oTM.js                        0.29 kB │ gzip:  0.21 kB
+node_modules/.nitro/vite/services/ssr/assets/wildlings-lY3oC0dm.js                        0.29 kB │ gzip:  0.22 kB
+node_modules/.nitro/vite/services/ssr/assets/capetown-1-BvKXVtug.js                       0.29 kB │ gzip:  0.16 kB
+node_modules/.nitro/vite/services/ssr/assets/little-big-B5w_CwJw.js                       0.29 kB │ gzip:  0.22 kB
+node_modules/.nitro/vite/services/ssr/assets/enterprise.news._slug-Cd2M9GwR.js            0.41 kB │ gzip:  0.27 kB
+node_modules/.nitro/vite/services/ssr/assets/atlas.destinations._slug-BRNyue-O.js         0.43 kB │ gzip:  0.27 kB
+node_modules/.nitro/vite/services/ssr/assets/enterprise.destinations._slug-GzW73bXQ.js    0.44 kB │ gzip:  0.27 kB
+node_modules/.nitro/vite/services/ssr/assets/living-map.destinations._slug-vocS6eJW.js    0.44 kB │ gzip:  0.27 kB
+node_modules/.nitro/vite/services/ssr/assets/window-seat-5i17E0e5.js                      0.44 kB │ gzip:  0.28 kB
+node_modules/.nitro/vite/services/ssr/assets/atlas-C4dEqJOP.js                            0.44 kB │ gzip:  0.27 kB
+node_modules/.nitro/vite/services/ssr/assets/enterprise-D-a4XATE.js                       0.45 kB │ gzip:  0.28 kB
+node_modules/.nitro/vite/services/ssr/assets/living-map-CmCbMMdU.js                       0.45 kB │ gzip:  0.28 kB
+node_modules/.nitro/vite/services/ssr/assets/trips._slug-CUw-n8p4.js                      0.65 kB │ gzip:  0.40 kB
+node_modules/.nitro/vite/services/ssr/assets/destinations._slug-Cap87f1L.js               0.73 kB │ gzip:  0.41 kB
+node_modules/.nitro/vite/services/ssr/assets/thompsons-CO0h_MOD.js                        0.79 kB │ gzip:  0.48 kB
+node_modules/.nitro/vite/services/ssr/assets/enterprise.news._slug-ewz-8VOf.js            0.83 kB │ gzip:  0.47 kB
+node_modules/.nitro/vite/services/ssr/assets/atlas.destinations._slug-BB_3I86j.js         0.84 kB │ gzip:  0.47 kB
+node_modules/.nitro/vite/services/ssr/assets/enterprise.destinations._slug-BcMOO7li.js    0.86 kB │ gzip:  0.47 kB
+node_modules/.nitro/vite/services/ssr/assets/living-map.destinations._slug-gK6WG5rc.js    0.86 kB │ gzip:  0.47 kB
+node_modules/.nitro/vite/services/ssr/assets/packages-Db3XpOGC.js                         1.13 kB │ gzip:  0.65 kB
+node_modules/.nitro/vite/services/ssr/assets/trips._slug-B-k5OYpj.js                      1.34 kB │ gzip:  0.65 kB
+node_modules/.nitro/vite/services/ssr/assets/destinations._slug-C63hidJ6.js               1.48 kB │ gzip:  0.69 kB
+node_modules/.nitro/vite/services/ssr/assets/start-RKGGYzjZ.js                            1.57 kB │ gzip:  0.71 kB
+node_modules/.nitro/vite/services/ssr/assets/theme-CVsRp0UD.js                            1.58 kB │ gzip:  0.78 kB
+node_modules/.nitro/vite/services/ssr/assets/routes-C1uCPr_b.js                           1.68 kB │ gzip:  0.75 kB
+node_modules/.nitro/vite/services/ssr/assets/theme-BSDrmXFo.js                            2.13 kB │ gzip:  1.05 kB
+node_modules/.nitro/vite/services/ssr/assets/theme-D-owiW4j.js                            2.51 kB │ gzip:  1.18 kB
+node_modules/.nitro/vite/services/ssr/assets/agency-extras-pJE13lmG.js                    2.63 kB │ gzip:  1.39 kB
+node_modules/.nitro/vite/services/ssr/assets/theme-Dv4V0MC8.js                            2.66 kB │ gzip:  1.27 kB
+node_modules/.nitro/vite/services/ssr/assets/shared-M4BSFo8v.js                           3.00 kB │ gzip:  1.43 kB
+node_modules/.nitro/vite/services/ssr/assets/theme-DZZEbe4M.js                            3.07 kB │ gzip:  1.47 kB
+node_modules/.nitro/vite/services/ssr/assets/createCsrfMiddleware-B2To0gPJ.js             3.19 kB │ gzip:  1.01 kB
+node_modules/.nitro/vite/services/ssr/assets/chat-BhVSbFBe.js                             3.61 kB │ gzip:  1.60 kB
+node_modules/.nitro/vite/services/ssr/assets/flight-path-C-h1XAYV.js                      4.02 kB │ gzip:  1.71 kB
+node_modules/.nitro/vite/services/ssr/index.js                                            4.61 kB │ gzip:  1.92 kB
+node_modules/.nitro/vite/services/ssr/assets/design-bar-DI5yHobG.js                       4.86 kB │ gzip:  1.96 kB
+node_modules/.nitro/vite/services/ssr/assets/seo-6P3ODnkm.js                              6.58 kB │ gzip:  2.55 kB
+node_modules/.nitro/vite/services/ssr/assets/concepts-BO5CVxwy.js                         8.33 kB │ gzip:  3.30 kB
+node_modules/.nitro/vite/services/ssr/assets/trips-COUyqPu6.js                           10.42 kB │ gzip:  3.10 kB
+node_modules/.nitro/vite/services/ssr/assets/living-map.index-BZ2ptLrJ.js                11.43 kB │ gzip:  3.62 kB
+node_modules/.nitro/vite/services/ssr/assets/content-vPIKZM1t.js                         12.27 kB │ gzip:  4.63 kB
+node_modules/.nitro/vite/services/ssr/assets/boarding-pass-CR4G7WON.js                   15.66 kB │ gzip:  4.23 kB
+node_modules/.nitro/vite/services/ssr/assets/_tanstack-start-manifest_v-CHpRu6ml.js      16.00 kB │ gzip:  2.26 kB
+node_modules/.nitro/vite/services/ssr/assets/site-content-yUaTlPpH.js                    17.58 kB │ gzip:  6.23 kB
+node_modules/.nitro/vite/services/ssr/assets/packages-UQAeGK5W.js                        20.27 kB │ gzip:  5.21 kB
+node_modules/.nitro/vite/services/ssr/assets/pages-CmlLcIE0.js                           24.47 kB │ gzip:  6.76 kB
+node_modules/.nitro/vite/services/ssr/assets/pages-u-meNmlF.js                           36.27 kB │ gzip:  9.00 kB
+node_modules/.nitro/vite/services/ssr/assets/routes-C63feHX4.js                          38.07 kB │ gzip:  9.65 kB
+node_modules/.nitro/vite/services/ssr/assets/layout-EdDdzDdR.js                          39.58 kB │ gzip: 11.53 kB
+node_modules/.nitro/vite/services/ssr/assets/router-DnNCmlQ3.js                          39.88 kB │ gzip:  6.50 kB
+node_modules/.nitro/vite/services/ssr/assets/packages-CWA5_1cR.js                        53.41 kB │ gzip: 12.49 kB
+node_modules/.nitro/vite/services/ssr/assets/server-BIdCUOI3.js                          66.34 kB │ gzip: 16.95 kB
+node_modules/.nitro/vite/services/ssr/assets/rates-CkwaSxIu.js                          106.10 kB │ gzip: 29.01 kB
+node_modules/.nitro/vite/services/ssr/assets/pages-CG5iAFYE.js                          142.36 kB │ gzip: 31.86 kB
+node_modules/.nitro/vite/services/ssr/assets/studio-B34s_Bkj.js                         168.93 kB │ gzip: 41.23 kB
+node_modules/.nitro/vite/services/ssr/assets/pages-gCxBDWDa.js                          175.16 kB │ gzip: 44.77 kB
+
+[PLUGIN_TIMINGS] Your build spent significant time in plugins. Here is a breakdown:
+  - tanstack-start-core:import-protection (54%)
+  - vite-tsconfig-paths (17%)
+  - tanstack-start-core:import-protection-transform-cache (11%)
+  - vite:asset (5%)
+  - vite:css-post (4%)
+See https://rolldown.rs/reference/InputOptions.checks#plugintimings for more details.
+
+✓ built in 6.56s
+[nitro] o Building [Nitro] (preset: node-server, compatibility: 2026-11-06)
+[nitro] √ Generated public .output/public
+vite v8.1.5 building nitro environment for production...
+[2K
+transforming...✓ 2097 modules transformed.
+i Tracing dependencies:
+- tslib (2.8.1)
+√ Traced 1 dependencies (4 files) in 198ms.
+i Ensure your production environment matches the builder OS and architecture (win32-x64) to avoid native module issues.
+rendering chunks...
+computing gzip size...
+.output/server/_ssr/resort-5-D3Re82ti.mjs                         0.17 kB │ gzip:   0.15 kB
+.output/server/_ssr/capetown-2-B4x-4OZD.mjs                       0.18 kB │ gzip:   0.15 kB
+.output/server/_ssr/atlas.book-2GpDeD1C.mjs                       0.21 kB │ gzip:   0.17 kB
+.output/server/_ssr/atlas.about-TF2JVHi7.mjs                      0.21 kB │ gzip:   0.18 kB
+.output/server/_ssr/atlas.index-epvH7Lm7.mjs                      0.21 kB │ gzip:   0.17 kB
+.output/server/_ssr/living-map.book-CRUAxF4f.mjs                  0.22 kB │ gzip:   0.17 kB
+.output/server/_ssr/enterprise.about-Bway2_LR.mjs                 0.22 kB │ gzip:   0.18 kB
+.output/server/_ssr/living-map.about-g7Ni55lm.mjs                 0.22 kB │ gzip:   0.18 kB
+.output/server/_ssr/atlas.contact-dwnp-ejU.mjs                    0.22 kB │ gzip:   0.17 kB
+.output/server/_ssr/atlas.privacy-BSkqRKJT.mjs                    0.22 kB │ gzip:   0.18 kB
+.output/server/_ssr/window-seat.about-BpFhVg3s.mjs                0.22 kB │ gzip:   0.18 kB
+.output/server/_ssr/window-seat.quote-Dln4_yV0.mjs                0.22 kB │ gzip:   0.18 kB
+.output/server/_ssr/enterprise.news.post-BEF44qfo.mjs             0.22 kB │ gzip:   0.18 kB
+.output/server/_ssr/enterprise.news.index-DFNc8gqT.mjs            0.22 kB │ gzip:   0.18 kB
+.output/server/_ssr/empty-plugin-adapters-D9UWiqvJ.mjs            0.23 kB │ gzip:   0.16 kB
+.output/server/_ssr/enterprise.contact-CD_hC-ee.mjs               0.23 kB │ gzip:   0.18 kB
+.output/server/_ssr/enterprise.gallery-BkzpMgAA.mjs               0.23 kB │ gzip:   0.18 kB
+.output/server/_ssr/enterprise.privacy-DMx_pP7r.mjs               0.23 kB │ gzip:   0.18 kB
+.output/server/_ssr/living-map.contact-B2PaFtNx.mjs               0.23 kB │ gzip:   0.18 kB
+.output/server/_ssr/living-map.privacy-C64ucOrA.mjs               0.23 kB │ gzip:   0.18 kB
+.output/server/_ssr/living-map.reviews-CRLMAHtU.mjs               0.23 kB │ gzip:   0.18 kB
+.output/server/_ssr/atlas.dashboard-DTFl3GZE.mjs                  0.23 kB │ gzip:   0.18 kB
+.output/server/_ssr/atlas.suppliers-DtJ3Hm3K.mjs                  0.23 kB │ gzip:   0.18 kB
+.output/server/_ssr/window-seat.contact-MORhdbnd.mjs              0.23 kB │ gzip:   0.18 kB
+.output/server/_ssr/window-seat.privacy-kolmhmgQ.mjs              0.23 kB │ gzip:   0.18 kB
+.output/server/_ssr/living-map.specials-C0ROXuun.mjs              0.23 kB │ gzip:   0.18 kB
+.output/server/_ssr/atlas.automation-BfPJnEbL.mjs                 0.23 kB │ gzip:   0.18 kB
+.output/server/_ssr/enterprise.index-DkifkHEk.mjs                 0.23 kB │ gzip:   0.17 kB
+.output/server/_ssr/living-map.departures-Dghf4dLY.mjs            0.23 kB │ gzip:   0.18 kB
+.output/server/_ssr/atlas.destinations.index-lt_RGOog.mjs         0.24 kB │ gzip:   0.18 kB
+.output/server/_ssr/window-seat.destinations-CQGOxYQg.mjs         0.24 kB │ gzip:   0.19 kB
+.output/server/_ssr/enterprise.destinations.index-BiU1BAfS.mjs    0.25 kB │ gzip:   0.19 kB
+.output/server/_ssr/living-map.destinations.index-BvWoU_Zl.mjs    0.25 kB │ gzip:   0.18 kB
+.output/server/_ssr/capetown-1-BvKXVtug.mjs                       0.27 kB │ gzip:   0.18 kB
+.output/server/_ssr/studio-2n0v3_NL.mjs                           0.41 kB │ gzip:   0.26 kB
+.output/server/_ssr/maison-BlTKW03S.mjs                           0.42 kB │ gzip:   0.27 kB
+.output/server/_ssr/vector-DNZZ9Szl.mjs                           0.42 kB │ gzip:   0.28 kB
+.output/server/_ssr/altitude-B8YrJ018.mjs                         0.42 kB │ gzip:   0.28 kB
+.output/server/_ssr/meridian-BaCemlzh.mjs                         0.42 kB │ gzip:   0.27 kB
+.output/server/_ssr/nocturne-CVG5-bIi.mjs                         0.42 kB │ gzip:   0.28 kB
+.output/server/_ssr/postcard-BioyjI8c.mjs                         0.42 kB │ gzip:   0.28 kB
+.output/server/_ssr/offscript-BzLZxHU0.mjs                        0.42 kB │ gzip:   0.28 kB
+.output/server/_ssr/sidequest-CXrc1oTM.mjs                        0.42 kB │ gzip:   0.28 kB
+.output/server/_ssr/wildlings-lY3oC0dm.mjs                        0.42 kB │ gzip:   0.28 kB
+.output/server/_ssr/little-big-B5w_CwJw.mjs                       0.43 kB │ gzip:   0.28 kB
+.output/server/_ssr/enterprise.news._slug-Cd2M9GwR.mjs            0.54 kB │ gzip:   0.33 kB
+.output/server/_libs/clsx.mjs                                     0.55 kB │ gzip:   0.31 kB
+.output/server/_ssr/atlas.destinations._slug-BRNyue-O.mjs         0.56 kB │ gzip:   0.33 kB
+.output/server/_ssr/enterprise.destinations._slug-GzW73bXQ.mjs    0.57 kB │ gzip:   0.33 kB
+.output/server/_ssr/living-map.destinations._slug-vocS6eJW.mjs    0.57 kB │ gzip:   0.33 kB
+.output/server/_chunks/ssr-renderer.mjs                           0.60 kB │ gzip:   0.36 kB
+.output/server/_ssr/window-seat-5i17E0e5.mjs                      0.64 kB │ gzip:   0.35 kB
+.output/server/_ssr/atlas-C4dEqJOP.mjs                            0.65 kB │ gzip:   0.35 kB
+.output/server/_ssr/enterprise-D-a4XATE.mjs                       0.66 kB │ gzip:   0.35 kB
+.output/server/_ssr/living-map-CmCbMMdU.mjs                       0.66 kB │ gzip:   0.35 kB
+.output/server/_ssr/thompsons-CO0h_MOD.mjs                        0.83 kB │ gzip:   0.51 kB
+.output/server/_ssr/trips._slug-CUw-n8p4.mjs                      0.84 kB │ gzip:   0.46 kB
+.output/server/_ssr/enterprise.news._slug-ewz-8VOf.mjs            0.90 kB │ gzip:   0.52 kB
+.output/server/_ssr/atlas.destinations._slug-BB_3I86j.mjs         0.91 kB │ gzip:   0.52 kB
+.output/server/_ssr/destinations._slug-Cap87f1L.mjs               0.92 kB │ gzip:   0.47 kB
+.output/server/_ssr/enterprise.destinations._slug-BcMOO7li.mjs    0.93 kB │ gzip:   0.52 kB
+.output/server/_ssr/living-map.destinations._slug-gK6WG5rc.mjs    0.93 kB │ gzip:   0.52 kB
+.output/server/_ssr/packages-Db3XpOGC.mjs                         1.18 kB │ gzip:   0.69 kB
+.output/server/_runtime.mjs                                       1.31 kB │ gzip:   0.65 kB
+.output/server/_ssr/trips._slug-B-k5OYpj.mjs                      1.42 kB │ gzip:   0.70 kB
+.output/server/_ssr/start-RKGGYzjZ.mjs                            1.53 kB │ gzip:   0.70 kB
+.output/server/_ssr/destinations._slug-C63hidJ6.mjs               1.56 kB │ gzip:   0.74 kB
+.output/server/_ssr/theme-CVsRp0UD.mjs                            1.62 kB │ gzip:   0.81 kB
+.output/server/_libs/tanstack__react-query.mjs                    1.68 kB │ gzip:   0.77 kB
+.output/server/_ssr/routes-C1uCPr_b.mjs                           1.76 kB │ gzip:   0.79 kB
+.output/server/_libs/radix-ui__primitive.mjs                      1.83 kB │ gzip:   0.72 kB
+.output/server/_ssr/theme-BSDrmXFo.mjs                            2.16 kB │ gzip:   1.08 kB
+.output/server/_libs/ufo.mjs                                      2.21 kB │ gzip:   0.72 kB
+.output/server/_ssr/theme-D-owiW4j.mjs                            2.54 kB │ gzip:   1.22 kB
+.output/server/_ssr/agency-extras-pJE13lmG.mjs                    2.67 kB │ gzip:   1.42 kB
+.output/server/_ssr/theme-Dv4V0MC8.mjs                            2.69 kB │ gzip:   1.30 kB
+.output/server/_ssr/theme-DZZEbe4M.mjs                            3.10 kB │ gzip:   1.50 kB
+.output/server/_ssr/createCsrfMiddleware-B2To0gPJ.mjs             3.11 kB │ gzip:   1.01 kB
+.output/server/_ssr/shared-M4BSFo8v.mjs                           3.20 kB │ gzip:   1.48 kB
+.output/server/_ssr/chat-BhVSbFBe.mjs                             3.79 kB │ gzip:   1.72 kB
+.output/server/_ssr/ssr.mjs                                       4.55 kB │ gzip:   1.92 kB
+.output/server/_ssr/flight-path-C-h1XAYV.mjs                      4.59 kB │ gzip:   1.85 kB
+.output/server/_ssr/design-bar-DI5yHobG.mjs                       5.08 kB │ gzip:   2.02 kB
+.output/server/_libs/radix-ui__react-context+react.mjs            5.74 kB │ gzip:   1.68 kB
+.output/server/_ssr/seo-6P3ODnkm.mjs                              6.56 kB │ gzip:   2.56 kB
+.output/server/_ssr/concepts-BO5CVxwy.mjs                         8.37 kB │ gzip:   3.33 kB
+.output/server/_ssr/content-vPIKZM1t.mjs                         11.48 kB │ gzip:   4.59 kB
+.output/server/_ssr/trips-COUyqPu6.mjs                           12.10 kB │ gzip:   3.20 kB
+.output/server/_libs/tanstack__history.mjs                       12.50 kB │ gzip:   3.70 kB
+.output/server/_ssr/living-map.index-BZ2ptLrJ.mjs                13.35 kB │ gzip:   3.70 kB
+.output/server/_tanstack-start-manifest_v-CHpRu6ml.mjs           16.05 kB │ gzip:   2.30 kB
+.output/server/_ssr/site-content-yUaTlPpH.mjs                    17.40 kB │ gzip:   6.23 kB
+.output/server/_libs/@radix-ui/react-compose-refs+[...].mjs      17.61 kB │ gzip:   4.83 kB
+.output/server/_ssr/boarding-pass-CR4G7WON.mjs                   17.94 kB │ gzip:   4.39 kB
+.output/server/_ssr/packages-UQAeGK5W.mjs                        23.09 kB │ gzip:   5.38 kB
+.output/server/_ssr/pages-CmlLcIE0.mjs                           28.29 kB │ gzip:   6.92 kB
+.output/server/_libs/h3+rou3+srvx.mjs                            28.46 kB │ gzip:   7.41 kB
+.output/server/_libs/@tanstack/router-core+[...].mjs             29.71 kB │ gzip:   7.98 kB
+.output/server/_libs/lucide-react.mjs                            35.21 kB │ gzip:   6.92 kB
+.output/server/_ssr/router-DnNCmlQ3.mjs                          37.65 kB │ gzip:   6.37 kB
+.output/server/_libs/h3-v2+rou3+srvx.mjs                         41.61 kB │ gzip:  11.25 kB
+.output/server/_ssr/pages-u-meNmlF.mjs                           42.43 kB │ gzip:   9.26 kB
+.output/server/_ssr/routes-C63feHX4.mjs                          43.53 kB │ gzip:   9.86 kB
+.output/server/_ssr/layout-EdDdzDdR.mjs                          44.64 kB │ gzip:  11.77 kB
+.output/server/index.mjs                                         50.61 kB │ gzip:  12.69 kB
+.output/server/_ssr/packages-CWA5_1cR.mjs                        60.01 kB │ gzip:  12.72 kB
+.output/server/_ssr/server-BIdCUOI3.mjs                          64.74 kB │ gzip:  16.81 kB
+.output/server/_libs/tailwind-merge.mjs                          88.92 kB │ gzip:  15.71 kB
+.output/server/_libs/@radix-ui/react-dialog+[...].mjs            89.76 kB │ gzip:  21.02 kB
+.output/server/_libs/tanstack__query-core.mjs                   113.21 kB │ gzip:  26.68 kB
+.output/server/_ssr/rates-CkwaSxIu.mjs                          118.69 kB │ gzip:  29.51 kB
+.output/server/_ssr/pages-CG5iAFYE.mjs                          164.52 kB │ gzip:  32.89 kB
+.output/server/_ssr/studio-B34s_Bkj.mjs                         195.79 kB │ gzip:  42.45 kB
+.output/server/_ssr/pages-gCxBDWDa.mjs                          196.12 kB │ gzip:  45.84 kB
+.output/server/_libs/@tanstack/react-router+[...].mjs           802.79 kB │ gzip: 171.04 kB
+
+✓ built in 8.38s
+i Generated .output/nitro.json
+[nitro] √ You can preview this build using npx vite preview
+➜ Listening on: http://127.0.0.1:4173/
+snapshot: /designs/studio -> .output\public\designs\studio\index.html (57160 bytes)
+snapshot: /designs/vector -> .output\public\designs\vector\index.html (30567 bytes)
+snapshot: /designs/altitude -> .output\public\designs\altitude\index.html (28377 bytes)
+snapshot: /designs/little-big -> .output\public\designs\little-big\index.html (30873 bytes)
+snapshot: /designs/wildlings -> .output\public\designs\wildlings\index.html (37478 bytes)
+snapshot: /designs/maison -> .output\public\designs\maison\index.html (34492 bytes)
+snapshot: /designs/nocturne -> .output\public\designs\nocturne\index.html (27997 bytes)
+snapshot: /designs/offscript -> .output\public\designs\offscript\index.html (35484 bytes)
+snapshot: /designs/sidequest -> .output\public\designs\sidequest\index.html (27734 bytes)
+snapshot: /designs/meridian -> .output\public\designs\meridian\index.html (35115 bytes)
+snapshot: /designs/postcard -> .output\public\designs\postcard\index.html (27484 bytes)
+snapshot: / -> .output\public\index.html (89814 bytes)
+snapshot: /packages -> .output\public\packages\index.html (112428 bytes)
+snapshot: /designs/window-seat/destinations -> .output\public\designs\window-seat\destinations\index.html (71550 bytes)
+snapshot: /designs/window-seat/about -> .output\public\designs\window-seat\about\index.html (41357 bytes)
+snapshot: /designs/window-seat/quote -> .output\public\designs\window-seat\quote\index.html (45106 bytes)
+snapshot: /designs/window-seat/contact -> .output\public\designs\window-seat\contact\index.html (40796 bytes)
+snapshot: /designs/window-seat/privacy -> .output\public\designs\window-seat\privacy\index.html (32961 bytes)
+snapshot: /designs/living-map -> .output\public\designs\living-map\index.html (173232 bytes)
+snapshot: /designs/living-map/destinations -> .output\public\designs\living-map\destinations\index.html (112682 bytes)
+snapshot: /designs/living-map/destinations/mauritius -> .output\public\designs\living-map\destinations\mauritius\index.html (90667 bytes)
+snapshot: /designs/living-map/destinations/zanzibar -> .output\public\designs\living-map\destinations\zanzibar\index.html (88514 bytes)
+snapshot: /designs/living-map/destinations/victoria-falls -> .output\public\designs\living-map\destinations\victoria-falls\index.html (87500 bytes)
+snapshot: /designs/living-map/destinations/kruger -> .output\public\designs\living-map\destinations\kruger\index.html (89627 bytes)
+snapshot: /designs/living-map/destinations/cape-town -> .output\public\designs\living-map\destinations\cape-town\index.html (90697 bytes)
+snapshot: /designs/living-map/destinations/santorini -> .output\public\designs\living-map\destinations\santorini\index.html (80165 bytes)
+snapshot: /designs/living-map/departures -> .output\public\designs\living-map\departures\index.html (109107 bytes)
+snapshot: /designs/living-map/book -> .output\public\designs\living-map\book\index.html (84455 bytes)
+snapshot: /designs/living-map/specials -> .output\public\designs\living-map\specials\index.html (64057 bytes)
+snapshot: /designs/living-map/about -> .output\public\designs\living-map\about\index.html (69841 bytes)
+snapshot: /designs/living-map/reviews -> .output\public\designs\living-map\reviews\index.html (132881 bytes)
+snapshot: /designs/living-map/contact -> .output\public\designs\living-map\contact\index.html (71555 bytes)
+snapshot: /designs/living-map/privacy -> .output\public\designs\living-map\privacy\index.html (64659 bytes)
+snapshot: /designs/atlas -> .output\public\designs\atlas\index.html (77274 bytes)
+snapshot: /designs/atlas/destinations -> .output\public\designs\atlas\destinations\index.html (42792 bytes)
+snapshot: /designs/atlas/destinations/mauritius -> .output\public\designs\atlas\destinations\mauritius\index.html (44364 bytes)
+snapshot: /designs/atlas/destinations/zanzibar -> .output\public\designs\atlas\destinations\zanzibar\index.html (42678 bytes)
+snapshot: /designs/atlas/destinations/victoria-falls -> .output\public\designs\atlas\destinations\victoria-falls\index.html (40442 bytes)
+snapshot: /designs/atlas/destinations/kruger -> .output\public\designs\atlas\destinations\kruger\index.html (40437 bytes)
+snapshot: /designs/atlas/destinations/cape-town -> .output\public\designs\atlas\destinations\cape-town\index.html (40459 bytes)
+snapshot: /designs/atlas/destinations/santorini -> .output\public\designs\atlas\destinations\santorini\index.html (42802 bytes)
+snapshot: /designs/atlas/book -> .output\public\designs\atlas\book\index.html (44090 bytes)
+snapshot: /designs/atlas/suppliers -> .output\public\designs\atlas\suppliers\index.html (35209 bytes)
+snapshot: /designs/atlas/automation -> .output\public\designs\atlas\automation\index.html (38655 bytes)
+snapshot: /designs/atlas/dashboard -> .output\public\designs\atlas\dashboard\index.html (54805 bytes)
+snapshot: /designs/atlas/about -> .output\public\designs\atlas\about\index.html (26684 bytes)
+snapshot: /designs/atlas/contact -> .output\public\designs\atlas\contact\index.html (31810 bytes)
+snapshot: /designs/atlas/privacy -> .output\public\designs\atlas\privacy\index.html (24120 bytes)
+snapshot: /designs/enterprise -> .output\public\designs\enterprise\index.html (85337 bytes)
+snapshot: /designs/enterprise/destinations -> .output\public\designs\enterprise\destinations\index.html (32310 bytes)
+snapshot: /designs/enterprise/destinations/mauritius -> .output\public\designs\enterprise\destinations\mauritius\index.html (37716 bytes)
+snapshot: /designs/enterprise/destinations/zanzibar -> .output\public\designs\enterprise\destinations\zanzibar\index.html (36324 bytes)
+snapshot: /designs/enterprise/destinations/victoria-falls -> .output\public\designs\enterprise\destinations\victoria-falls\index.html (36380 bytes)
+snapshot: /designs/enterprise/destinations/kruger -> .output\public\designs\enterprise\destinations\kruger\index.html (36431 bytes)
+snapshot: /designs/enterprise/destinations/cape-town -> .output\public\designs\enterprise\destinations\cape-town\index.html (36450 bytes)
+snapshot: /designs/enterprise/destinations/santorini -> .output\public\designs\enterprise\destinations\santorini\index.html (36506 bytes)
+snapshot: /designs/enterprise/gallery -> .output\public\designs\enterprise\gallery\index.html (29900 bytes)
+snapshot: /designs/enterprise/about -> .output\public\designs\enterprise\about\index.html (24498 bytes)
+snapshot: /designs/enterprise/news -> .output\public\designs\enterprise\news\index.html (23297 bytes)
+snapshot: /designs/enterprise/news/post -> .output\public\designs\enterprise\news\post\index.html (19567 bytes)
+snapshot: /designs/enterprise/news/mauritius-in-winter -> .output\public\designs\enterprise\news\mauritius-in-winter\index.html (25046 bytes)
+snapshot: /designs/enterprise/news/first-safari -> .output\public\designs\enterprise\news\first-safari\index.html (24918 bytes)
+snapshot: /designs/enterprise/news/greek-islands-on-a-cruise -> .output\public\designs\enterprise\news\greek-islands-on-a-cruise\index.html (24819 bytes)
+snapshot: /designs/enterprise/contact -> .output\public\designs\enterprise\contact\index.html (26490 bytes)
+snapshot: /designs/enterprise/privacy -> .output\public\designs\enterprise\privacy\index.html (22975 bytes)
+snapshot: /__not-found__ -> .output\public\404.html (3236 bytes)
+snapshot: sitemap.xml and robots.txt for https://travelsite.aifundi.io

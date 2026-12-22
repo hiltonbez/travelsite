@@ -15,7 +15,7 @@ import { useEnquiry } from "@/lib/enquiry";
 import { listPackages, rand, type Package } from "@/lib/packages";
 import { getHoliday, listHolidays, type Holiday, type HolidayFull } from "@/lib/thompsons";
 import { BotTrap, FormStatus, media } from "@/designs/shared";
-import { Consent, Eyebrow, LiveDot, Mask, SwipeHint } from "@/designs/enterprise/parts";
+import { Consent, Eyebrow, LiveDot, Mask } from "@/designs/enterprise/parts";
 import { PACKAGE_EVENT, brass, btn, h2, inputBox, label, serif, soft } from "@/designs/enterprise/theme";
 
 /** Beach and resort photos (Unsplash) for Beachcomber hotels that come without a photo of their own. */
@@ -85,12 +85,12 @@ export function LiveSuppliers({ n = "02", initial = "beachcomber", title = ["Liv
   ];
 
   return (
-    <div className="flex min-h-full flex-col gap-[clamp(20px,4vh,40px)] max-[860px]:gap-4">
-      <div className="flex flex-wrap items-end justify-between gap-8 max-[860px]:gap-4">
-        <div className="flex max-w-[640px] flex-col gap-5 max-[860px]:gap-4">
+    <div className="flex min-h-full flex-col gap-[clamp(20px,4vh,40px)]">
+      <div className="flex flex-wrap items-end justify-between gap-8">
+        <div className="flex max-w-[640px] flex-col gap-5">
           <Eyebrow n={n}>Live from our suppliers</Eyebrow>
           <Mask className={h2} lines={title} />
-          <p data-b="" style={{ ["--i" as string]: 2 }} className={`max-w-[52ch] text-[15.5px] leading-relaxed max-[860px]:hidden ${soft}`}>
+          <p data-b="" style={{ ["--i" as string]: 2 }} className={`max-w-[52ch] text-[15.5px] leading-relaxed ${soft}`}>
             Rooms and prices come straight from the suppliers' systems through TribeTravel. Choose your dates, see what is free and confirm in a few steps.
           </p>
         </div>
@@ -111,12 +111,9 @@ export function LiveSuppliers({ n = "02", initial = "beachcomber", title = ["Liv
             ? "Online booking isn't switched on for this site yet. In TribeTravel, turn on Website packages and the Beachcomber rates appear here, live."
             : "Connect the Thompsons Holidays login in TribeTravel and the Thompsons packages appear here, live, with their per-person prices."} />
         ) : (
-          <>
-            <div key={`${tab}-${page}`} className="ent-swipe grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {shown.map((c, i) => <TicketCard key={c.key} c={c} i={i} />)}
-            </div>
-            <SwipeHint />
-          </>
+          <div key={`${tab}-${page}`} className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {shown.map((c, i) => <TicketCard key={c.key} c={c} i={i} />)}
+          </div>
         )}
         {cards && cards.length > PER && (
           <div className="flex items-center justify-between gap-4">
@@ -142,9 +139,9 @@ function TicketCard({ c, i }: { c: Card; i: number }) {
   return (
     <button type="button" onClick={c.open} style={{ animationDelay: `${i * 90}ms` }}
       className="d-rise ent-zoom group flex flex-col border border-[#ECE6DA]/12 bg-[#0E131B] text-left transition-colors duration-500 hover:border-[#B8996A]/60">
-      <span className="relative block aspect-[16/11] overflow-hidden max-[860px]:aspect-auto max-[860px]:h-[22svh]">
+      <span className="relative block aspect-[16/11] overflow-hidden">
         <img src={c.image} alt={c.alt} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
-        <span className={`absolute top-3 left-3 flex items-center gap-2 bg-[#080B10]/75 px-2.5 py-1.5 ${label} !text-[9.5px] max-[860px]:!text-[10.5px] text-[#ECE6DA] backdrop-blur`}>
+        <span className={`absolute top-3 left-3 flex items-center gap-2 bg-[#080B10]/75 px-2.5 py-1.5 ${label} !text-[9.5px] text-[#ECE6DA] backdrop-blur`}>
           {c.live && <LiveDot />}{c.tag}
         </span>
       </span>
@@ -163,7 +160,7 @@ function TicketCard({ c, i }: { c: Card; i: number }) {
 
 function CardSkeletons() {
   return (
-    <div className="ent-swipe grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4" aria-label="Loading live packages">
+    <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4" aria-label="Loading live packages">
       {[0, 1, 2, 3].map((i) => <div key={i} className="aspect-[4/5] animate-pulse bg-[#ECE6DA]/[.05]" />)}
     </div>
   );
@@ -208,7 +205,7 @@ function HolidayDialog({ holiday, onClose }: { holiday: Holiday | null; onClose:
               ) : null}
               <form onSubmit={onSubmit} className="grid gap-3 border border-[#ECE6DA]/12 p-5">
                 <b className={`${serif} text-2xl`}>Ask about this holiday</b>
-                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <div className="grid gap-3 sm:grid-cols-2">
                   <label className="grid gap-1 text-[13px] font-semibold">Name<input name="name" required autoComplete="name" className={inputBox} /></label>
                   <label className="grid gap-1 text-[13px] font-semibold">Email<input type="email" name="email" required autoComplete="email" className={inputBox} /></label>
                 </div>

@@ -23,7 +23,7 @@ export function Hero({ enquire }: { enquire: string }) {
       <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(0deg,rgba(8,11,16,.9)_0%,transparent_45%)]" />
 
       <div className="relative flex h-full flex-col justify-end gap-[clamp(20px,4vh,40px)] px-[clamp(20px,5vw,88px)] pt-28 pb-[clamp(24px,6vh,64px)]">
-        <div className="grid grid-cols-1 items-end gap-10 lg:grid-cols-[1.25fr_.75fr]">
+        <div className="grid items-end gap-10 lg:grid-cols-[1.25fr_.75fr]">
           <div className="flex flex-col gap-6">
             <Eyebrow>{BRAND.name} · Johannesburg</Eyebrow>
             <Mask as="h1" className={h1} lines={["The world,", <em key="e" className="text-[#D6C09A]">privately arranged.</em>]} />
@@ -143,28 +143,28 @@ export function RouteMap({ n = "01" }: { n?: string }) {
   const pick = DESTINATIONS.find((d) => d.slug === on);
 
   return (
-    <div className="grid grid-cols-1 min-h-full items-center gap-[clamp(24px,4vw,72px)] lg:grid-cols-[.9fr_1.1fr]">
-      <div className="flex flex-col gap-6 [@media(max-height:760px)]:gap-4 max-[860px]:gap-4">
+    <div className="grid min-h-full items-center gap-[clamp(24px,4vw,72px)] lg:grid-cols-[.9fr_1.1fr]">
+      <div className="flex flex-col gap-6 [@media(max-height:760px)]:gap-4">
         <Eyebrow n={n}>Where we go</Eyebrow>
         <Mask className={h2} lines={["Six places,", <em key="e" className="text-[#D6C09A]">known by heart.</em>]} />
-        <p data-b="" style={{ ["--i" as string]: 2 }} className={`max-w-[44ch] text-[15px] leading-relaxed [@media(max-height:760px)]:text-[14px] max-[860px]:hidden ${soft}`}>
+        <p data-b="" style={{ ["--i" as string]: 2 }} className={`max-w-[44ch] text-[15px] leading-relaxed [@media(max-height:760px)]:text-[14px] ${soft}`}>
           From a long weekend in the bush to the Greek islands. Every route starts in Johannesburg, and every hotel on it has been stayed in by someone in the office.
         </p>
-        <ul className="ent-routes flex flex-col" onMouseLeave={() => setOn(null)}>
+        <ul className="flex flex-col" onMouseLeave={() => setOn(null)}>
           {DESTINATIONS.map((d, i) => (
             <li key={d.slug} data-b="" style={{ ["--i" as string]: 3 + i * 0.5 }}>
               <a href={`${BASE}/destinations/${d.slug}`} onMouseEnter={() => setOn(d.slug)} onFocus={() => setOn(d.slug)}
-                className={`group grid grid-cols-[52px_1fr_auto] items-baseline gap-3 border-t border-[#ECE6DA]/10 py-[clamp(7px,1.3vh,12px)] max-[860px]:min-h-11 max-[860px]:items-center transition-colors duration-500 ${on === d.slug ? "text-[#D6C09A]" : ""}`}>
+                className={`group grid grid-cols-[52px_1fr_auto] items-baseline gap-3 border-t border-[#ECE6DA]/10 py-[clamp(7px,1.3vh,12px)] transition-colors duration-500 ${on === d.slug ? "text-[#D6C09A]" : ""}`}>
                 <span className={`text-[11px] font-semibold tracking-[0.18em] ${on === d.slug ? brass : soft}`}>{d.code}</span>
                 <span className={`${serif} text-[clamp(20px,1.7vw,26px)] leading-none`}>{d.name}</span>
-                <span className={`ent-sp-hide text-[12px] tabular-nums ${soft}`}>{d.flight.replace(" from JNB", "")}</span>
+                <span className={`text-[12px] tabular-nums ${soft}`}>{d.flight.replace(" from JNB", "")}</span>
               </a>
             </li>
           ))}
         </ul>
       </div>
 
-      <div data-b="" style={{ ["--i" as string]: 2 }} className="relative mx-auto w-full max-w-[min(700px,calc(100svh-250px))] max-[860px]:max-w-[23svh]">
+      <div data-b="" style={{ ["--i" as string]: 2 }} className="relative mx-auto w-full max-w-[min(700px,calc(100svh-250px))]">
         <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="A map of our routes from Johannesburg" className="h-auto w-full">
           <g fill="#ECE6DA" fillOpacity=".16">
             {dots.map(([lon, lat], i) => {
@@ -231,21 +231,21 @@ export function Figures({ items, note }: { items: [number, (n: number) => string
 // ------------------------------------------------------------------ the enquiry
 
 /** The enquiry every page ends on. On a destination page `place` fills in "Where to". */
-export function Enquire({ n, place, children }: { n?: string | undefined; place?: string | undefined; children?: ReactNode }) {
+export function Enquire({ n, place, children }: { n?: string; place?: string; children?: ReactNode }) {
   const { status, onSubmit, sending } = useEnquiry((fd) => ({ travel_dates: monthWords(String(fd.get("travel_dates") ?? "")) }));
   const field = "flex min-w-0 flex-col gap-1";
   const fieldLabel = `text-[10.5px] font-semibold uppercase tracking-[0.22em] ${soft}`;
 
   return (
-    <div className="flex min-h-full flex-col gap-8 max-[860px]:gap-3">
-      <div className="grid grid-cols-1 flex-1 items-center gap-[clamp(28px,6vw,110px)] lg:grid-cols-[.9fr_1.1fr] max-[860px]:gap-[18px]">
-        <div className="flex flex-col gap-6 max-[860px]:gap-4">
+    <div className="flex min-h-full flex-col gap-8">
+      <div className="grid flex-1 items-center gap-[clamp(28px,6vw,110px)] lg:grid-cols-[.9fr_1.1fr]">
+        <div className="flex flex-col gap-6">
           <Eyebrow n={n}>Plan a journey</Eyebrow>
           <Mask className={h2} lines={place ? [`Plan ${place}`, <em key="e" className="text-[#D6C09A]">with us.</em>] : ["Begin with", <em key="e" className="text-[#D6C09A]">a conversation.</em>]} />
-          <p data-b="" style={{ ["--i" as string]: 2 }} className={`max-w-[44ch] text-[15px] leading-relaxed max-[860px]:hidden ${soft}`}>
+          <p data-b="" style={{ ["--i" as string]: 2 }} className={`max-w-[44ch] text-[15px] leading-relaxed ${soft}`}>
             Tell us roughly where and when. A consultant prices the trip by hand and replies within a working day. Free, and without obligation.
           </p>
-          <div data-b="" style={{ ["--i" as string]: 3 }} className="flex flex-col gap-2 text-[14px] max-[860px]:hidden">
+          <div data-b="" style={{ ["--i" as string]: 3 }} className="flex flex-col gap-2 text-[14px]">
             <a href={tel} className="hover:text-[#D6C09A]">{contact.phoneDisplay}</a>
             <a href={mailto} className="hover:text-[#D6C09A]">{contact.email}</a>
             <a href={contact.whatsapp} target="_blank" rel="noreferrer" className="flex items-center gap-2 hover:text-[#D6C09A]"><WhatsAppIcon className="h-4 w-4" /> WhatsApp</a>
@@ -253,7 +253,7 @@ export function Enquire({ n, place, children }: { n?: string | undefined; place?
         </div>
         <div data-b="" style={{ ["--i" as string]: 3 }}>
           {status.kind === "sent" ? <WhatHappensNow /> : (
-            <form onSubmit={onSubmit} className="ent-enquire grid grid-cols-1 gap-x-8 gap-y-5 [@media(max-height:820px)]:gap-y-3 border border-[#ECE6DA]/12 bg-[#0E131B]/80 p-[clamp(20px,3vw,40px)] backdrop-blur sm:grid-cols-2 max-[860px]:grid-cols-2 max-[860px]:gap-x-3 max-[860px]:gap-y-2.5 max-[860px]:p-4">
+            <form onSubmit={onSubmit} className="grid gap-x-8 gap-y-5 [@media(max-height:820px)]:gap-y-3 border border-[#ECE6DA]/12 bg-[#0E131B]/80 p-[clamp(20px,3vw,40px)] backdrop-blur sm:grid-cols-2">
               <label className={field}>
                 <span className={fieldLabel}>Where to</span>
                 <select name="destination" className={input} defaultValue={place ?? ""}>
@@ -286,12 +286,12 @@ export function Enquire({ n, place, children }: { n?: string | undefined; place?
                 <span className={fieldLabel}>Phone (optional)</span>
                 <input type="tel" name="phone" autoComplete="tel" className={input} />
               </label>
-              <div className="flex flex-col gap-4 sm:col-span-2 max-[860px]:col-span-2 max-[860px]:gap-3">
+              <div className="flex flex-col gap-4 sm:col-span-2">
                 <Consent />
                 <BotTrap />
                 <div className="flex flex-wrap items-center gap-5">
                   <button type="submit" disabled={sending} className={btn}>{sending ? "Sending…" : "Send my request"} <ArrowRight className="h-4 w-4" strokeWidth={1.5} /></button>
-                  <span className={`text-[12.5px] max-[860px]:hidden ${soft}`}>A person prices every quote.</span>
+                  <span className={`text-[12.5px] ${soft}`}>A person prices every quote.</span>
                 </div>
                 <FormStatus status={status} className={brass} />
               </div>
@@ -299,7 +299,7 @@ export function Enquire({ n, place, children }: { n?: string | undefined; place?
           )}
         </div>
       </div>
-      <div className="ent-sp-hide contents">{children}</div>
+      {children}
     </div>
   );
 }
@@ -310,7 +310,7 @@ function WhatHappensNow() {
     <div role="status" className="d-slide flex flex-col gap-5 border border-[#ECE6DA]/12 bg-[#0E131B]/80 p-[clamp(20px,3vw,40px)]">
       <span className={`${label} ${brass}`}>Received · what happens now</span>
       <p className={`${serif} text-[30px] leading-tight`}>Thank you. Your consultant prices the trip today, and you will hear from us like this:</p>
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+      <div className="grid gap-4 md:grid-cols-2">
         <div className="flex flex-col gap-2 border-l border-[#B8996A] bg-[#ECE6DA]/[.04] p-4 text-[13.5px]">
           <span className={`flex items-center gap-2 text-[11px] ${soft}`}><MessageCircle className="h-3.5 w-3.5" /> WhatsApp · example</span>
           <p>Hello, it's Thandi from {BRAND.name}. Your Mauritius quote <b>Q-1042</b> is ready: 7 nights, half board, flights and transfers. Tap to view and accept.</p>

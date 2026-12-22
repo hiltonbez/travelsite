@@ -6,7 +6,7 @@ import { BRAND } from "@/designs/shared";
 import { brass, brassOnLight, label, soft, softOnLight } from "@/designs/enterprise/theme";
 
 /** "01 — Live booking": the label each slide opens with, with a brass rule. */
-export function Eyebrow({ n, children, light = false }: { n?: string | undefined; children: ReactNode; light?: boolean }) {
+export function Eyebrow({ n, children, light = false }: { n?: string; children: ReactNode; light?: boolean }) {
   return (
     <span data-b="" style={{ ["--i" as string]: 0 }} className={`flex items-center gap-4 ${label} ${light ? brassOnLight : brass}`}>
       {n && <span className="tabular-nums">{n}</span>}
@@ -85,10 +85,5 @@ export function Consent({ light = false }: { light?: boolean }) {
 
 /** "Example data" — every illustrative figure on the site says so. */
 export function Example({ light = false, children = "Example data" }: { light?: boolean; children?: ReactNode }) {
-  return <span className={`border px-2.5 py-1 ${label} !text-[9.5px] max-[860px]:!text-[10.5px] ${light ? "border-[#161B22]/20 text-[#5D6068]" : "border-[#ECE6DA]/20 text-[#A39F95]"}`}>{children}</span>;
-}
-
-/** Phones only: the hint under a row of cards that scrolls sideways (see .ent-swipe in enterprise.css). */
-export function SwipeHint({ light = false }: { light?: boolean }) {
-  return <p aria-hidden="true" className={`hidden text-[11px] font-semibold uppercase tracking-[0.2em] max-[860px]:block ${light ? "text-[#5D6068]" : "text-[#A39F95]"}`}>Swipe for more →</p>;
+  return <span className={`border px-2.5 py-1 ${label} !text-[9.5px] ${light ? "border-[#161B22]/20 text-[#5D6068]" : "border-[#ECE6DA]/20 text-[#A39F95]"}`}>{children}</span>;
 }

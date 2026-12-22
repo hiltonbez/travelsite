@@ -6,7 +6,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { ArrowUpRight, Building2, Download, RefreshCw, UserRound } from "lucide-react";
 import { BY_DESTINATION, BY_SOURCE, CLIENTS, FUNNEL, KPIS, MONTHLY, SUPPLIERS, WEEKLY, type Client } from "@/designs/atlas/content";
-import { CountUp, ExampleTag, LiveDot, SwipeHint } from "@/designs/atlas/parts";
+import { CountUp, ExampleTag, LiveDot} from "@/designs/atlas/parts";
 import { reducedMotion, useOnStage } from "@/designs/atlas/hooks";
 import { card, display, label, mono, muted } from "@/designs/atlas/theme";
 
@@ -16,7 +16,7 @@ function Build({ title, note, children, className = "" }: { title: string; note?
   const [armed, setArmed] = useState(false);
   useEffect(() => setArmed(true), []);
   return (
-    <div data-armed={armed} data-built={on} className={`atlas-build atl-pad-sp flex min-w-0 flex-col gap-4 p-5 ${card} ${className}`}>
+    <div data-armed={armed} data-built={on} className={`atlas-build flex min-w-0 flex-col gap-4 p-5 ${card} ${className}`}>
       <div className="flex items-baseline justify-between gap-3 border-b border-[#0C1B2A]/8 pb-3">
         <b className="text-[14px] font-semibold">{title}</b>
         {note && <span className={`${mono} text-[11px] ${muted}`}>{note}</span>}
@@ -30,10 +30,10 @@ export function Kpis() {
   return (
     <div className="grid grid-cols-2 gap-px bg-[#0C1B2A]/10 lg:grid-cols-4">
       {KPIS.map((k) => (
-        <div key={k.name} className="atl-kpi flex flex-col gap-2 bg-white p-5">
+        <div key={k.name} className="flex flex-col gap-2 bg-white p-5">
           <span className={`${label} ${muted}`}>{k.name}</span>
           <b className={`${display} text-[clamp(30px,3.6vw,50px)] leading-none`}><CountUp value={k.value} prefix={k.prefix} suffix={k.suffix} decimals={k.decimals} /></b>
-          <span className="atl-sp-hide text-xs font-semibold text-[#2E7D79]">{k.change}</span>
+          <span className="text-xs font-semibold text-[#2E7D79]">{k.change}</span>
         </div>
       ))}
     </div>
@@ -47,7 +47,7 @@ function WeeklyLine() {
   const line = pts.map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`).join(" ");
   const last = pts[pts.length - 1]!;
   return (
-    <svg viewBox={`0 0 ${w} ${h + 4}`} role="img" aria-label={`Enquiries per week, last 12 weeks: ${WEEKLY.join(", ")}`} className="atl-chart h-32 w-full overflow-visible">
+    <svg viewBox={`0 0 ${w} ${h + 4}`} role="img" aria-label={`Enquiries per week, last 12 weeks: ${WEEKLY.join(", ")}`} className="h-32 w-full overflow-visible">
       <defs>
         <linearGradient id="atlas-area" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#1F4E79" stopOpacity=".18" /><stop offset="1" stopColor="#1F4E79" stopOpacity="0" /></linearGradient>
       </defs>
@@ -63,7 +63,7 @@ function WeeklyLine() {
 function MonthlyBars() {
   const max = Math.max(...MONTHLY.map(([, v]) => v));
   return (
-    <div className="atl-chart flex h-36 items-end gap-3" role="img" aria-label={`Booked value by month: ${MONTHLY.map(([m, v]) => `${m} R${v}m`).join(", ")}`}>
+    <div className="flex h-36 items-end gap-3" role="img" aria-label={`Booked value by month: ${MONTHLY.map(([m, v]) => `${m} R${v}m`).join(", ")}`}>
       {MONTHLY.map(([m, v], i) => (
         <div key={m} className="flex h-full flex-1 flex-col items-center justify-end gap-1.5">
           <span className={`${mono} text-[11px] ${muted}`}>R{v}m</span>
@@ -106,7 +106,7 @@ function Donut() {
   const total = BY_DESTINATION.reduce((s, [, v]) => s + v, 0);
   let start = 0;
   return (
-    <div className="atl-donut grid grid-cols-1 items-center gap-5 sm:grid-cols-[130px_1fr]">
+    <div className="grid items-center gap-5 sm:grid-cols-[130px_1fr]">
       <svg viewBox="0 0 42 42" className="atlas-spin-in mx-auto h-[130px] w-[130px] -rotate-90" aria-hidden="true">
         <circle cx="21" cy="21" r="15.9" fill="none" stroke="#F4F1EA" strokeWidth="6" />
         {BY_DESTINATION.map(([name, v, colour]) => {
@@ -149,12 +149,9 @@ function SourceBars() {
 /** The trend charts: enquiries per week and booked value by month. */
 export function Trends() {
   return (
-    <div className="flex flex-col gap-2">
-      <div className="atl-swipe atl-swipe-in grid grid-cols-1 gap-4 lg:grid-cols-2">
-        <Build title="Enquiries per week" note="last 12 weeks"><WeeklyLine /></Build>
-        <Build title="Booked value by month" note="R millions"><MonthlyBars /></Build>
-      </div>
-      <SwipeHint />
+    <div className="grid gap-4 lg:grid-cols-2">
+      <Build title="Enquiries per week" note="last 12 weeks"><WeeklyLine /></Build>
+      <Build title="Booked value by month" note="R millions"><MonthlyBars /></Build>
     </div>
   );
 }
@@ -162,8 +159,7 @@ export function Trends() {
 /** Where the business comes from: the funnel, value by destination, enquiry sources and the scheduled reports. */
 export function Reports() {
   return (
-    <>
-    <div className="atl-swipe grid grid-cols-1 gap-4 lg:grid-cols-2 xl:grid-cols-4">
+    <div className="grid gap-4 lg:grid-cols-2">
       <Build title="Conversion funnel" note="November"><Funnel /></Build>
       <Build title="Booked value by destination" note="this year"><Donut /></Build>
       <Build title="Where enquiries come from" note="November"><SourceBars /></Build>
@@ -178,8 +174,6 @@ export function Reports() {
         <span className={`text-xs ${muted}`}>Every chart filters by consultant, supplier, destination and date, and exports to Excel.</span>
       </div>
     </div>
-    <SwipeHint />
-    </>
   );
 }
 
@@ -228,7 +222,7 @@ export function ClientList() {
   // Rows keep their place in the DOM (sorted by name) and slide to their new position, so the list reorders smoothly.
   const order = new Map(rows.map((c, i) => [c.name, i]));
   return (
-    <div className={`atl-pad-sp flex min-w-0 flex-col gap-2 p-4 sm:p-5 ${card}`}>
+    <div className={`flex min-w-0 flex-col gap-2 p-4 sm:p-5 ${card}`}>
       <div className="flex items-center justify-between gap-3">
         <b className="flex items-center gap-2 text-[14px] font-semibold"><UserRound className="h-4 w-4 text-[#1F4E79]" strokeWidth={1.6} /> Clients · by latest activity</b>
         <span className={`flex items-center gap-1.5 ${mono} text-[11px] ${muted}`}><LiveDot /> Live</span>
@@ -295,7 +289,7 @@ export function DashboardFrame({ children }: { children: ReactNode }) {
         <span className={`flex min-w-0 flex-1 items-center gap-2 truncate ${mono} text-xs ${muted}`}>tribetravel.io/app/dashboard <ArrowUpRight className="h-3 w-3" /></span>
         <span className="text-[#8A6428]"><ExampleTag /></span>
       </div>
-      <div className="atl-gap-s flex flex-col gap-4 p-3 sm:p-4">{children}</div>
+      <div className="flex flex-col gap-4 p-3 sm:p-4">{children}</div>
     </div>
   );
 }

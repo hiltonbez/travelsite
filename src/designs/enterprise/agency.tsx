@@ -27,13 +27,13 @@ const card = "border border-[#ECE6DA]/10 bg-[#0A0E14] p-4";
 export function BehindTheScenes({ n = "09" }: { n?: string }) {
   const [tab, setTab] = useState<Tab>("dashboard");
   return (
-    <div className="flex min-h-full flex-col gap-[clamp(18px,3.4vh,36px)] lg:h-full lg:min-h-0 max-[860px]:min-h-0 max-[860px]:flex-1 max-[860px]:gap-4">
+    <div className="flex min-h-full flex-col gap-[clamp(18px,3.4vh,36px)] lg:h-full lg:min-h-0">
       <div className="flex flex-wrap items-end justify-between gap-6">
         <div className="flex max-w-[760px] flex-col gap-5">
           <Eyebrow n={n}>Behind the scenes · the agency's side</Eyebrow>
           <Mask className={h2} lines={["Clients see the trip.", <em key="e" className="text-[#D6C09A]">You see everything.</em>]} />
         </div>
-        <p data-b="" style={{ ["--i" as string]: 2 }} className={`max-w-[44ch] text-[14.5px] leading-relaxed max-[860px]:hidden ${soft}`}>
+        <p data-b="" style={{ ["--i" as string]: 2 }} className={`max-w-[44ch] text-[14.5px] leading-relaxed ${soft}`}>
           Every click on this site lands in TribeTravel: dashboards, reports, reminders, the journal and newsletter, client and supplier records, synced to your CRM.
         </p>
       </div>
@@ -44,8 +44,8 @@ export function BehindTheScenes({ n = "09" }: { n?: string }) {
           <span className={`flex-1 truncate px-3 text-[11.5px] tracking-[0.04em] ${soft}`}>tribetravel.io/app · Sun-Set Travel</span>
           <Example />
         </div>
-        <div className="grid grid-cols-1 min-h-0 flex-1 lg:grid-cols-[236px_1fr] max-[860px]:grid-rows-[auto_minmax(0,1fr)]">
-          <div role="tablist" aria-label="Agency screens" className="flex gap-1 overflow-x-auto border-b border-[#ECE6DA]/10 p-2 lg:flex-col lg:border-r lg:border-b-0 max-[860px]:[scrollbar-width:none]">
+        <div className="grid min-h-0 flex-1 lg:grid-cols-[236px_1fr]">
+          <div role="tablist" aria-label="Agency screens" className="flex gap-1 overflow-x-auto border-b border-[#ECE6DA]/10 p-2 lg:flex-col lg:border-r lg:border-b-0">
             {TABS.map(({ key, icon: Icon, name, line }) => (
               <button key={key} type="button" role="tab" aria-selected={tab === key} onClick={() => setTab(key)}
                 className={`flex flex-none items-start gap-3 px-3 py-2.5 text-left transition-colors duration-300 ${tab === key ? "bg-[#ECE6DA] text-[#0C1016]" : "hover:bg-[#ECE6DA]/[.05]"}`}>

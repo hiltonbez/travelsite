@@ -14,7 +14,7 @@ const WHO = ["2 adults", "A family", "Just me", "A group (6+)"];
 const STEPS = ["Where to", "When and who", "Your details"];
 
 const pill = (on: boolean) =>
-  `atl-pill flex min-h-11 items-center gap-2 border px-4 text-[14px] font-semibold transition-colors ${on ? "border-[#0C1B2A] bg-[#0C1B2A] text-white" : "border-[#0C1B2A]/15 bg-white hover:border-[#0C1B2A]/50"}`;
+  `flex min-h-11 items-center gap-2 border px-4 text-[14px] font-semibold transition-colors ${on ? "border-[#0C1B2A] bg-[#0C1B2A] text-white" : "border-[#0C1B2A]/15 bg-white hover:border-[#0C1B2A]/50"}`;
 
 export function QuoteForm({ place }: { place?: string | undefined }) {
   const [step, setStep] = useState(place ? 1 : 0);
@@ -36,7 +36,7 @@ export function QuoteForm({ place }: { place?: string | undefined }) {
   if (status.kind === "sent") return <WhatHappensNow where={where === ELSEWHERE ? "trip" : where} />;
 
   return (
-    <form id="quote" ref={formRef} noValidate onSubmit={submit} className="atl-quote flex flex-col gap-6 border border-[#0C1B2A]/10 bg-white p-6 sm:p-8">
+    <form id="quote" ref={formRef} noValidate onSubmit={submit} className="flex flex-col gap-6 border border-[#0C1B2A]/10 bg-white p-6 sm:p-8">
       <ol className="grid grid-cols-3 gap-2" aria-label="Steps">
         {STEPS.map((s, i) => (
           <li key={s} aria-current={i === step ? "step" : undefined} className="flex flex-col gap-2">
@@ -50,8 +50,8 @@ export function QuoteForm({ place }: { place?: string | undefined }) {
 
       {/* Step 1: where */}
       <fieldset hidden={step !== 0} className="flex flex-col gap-4">
-        <legend className={`atl-legend ${display} mb-4 text-[26px] leading-tight`}>Where would you like to go?</legend>
-        <div className="atl-pills flex flex-wrap gap-2">
+        <legend className={`${display} mb-4 text-[26px] leading-tight`}>Where would you like to go?</legend>
+        <div className="flex flex-wrap gap-2">
           {[...DESTINATIONS.map((d) => d.name), ELSEWHERE].map((n) => (
             <button key={n} type="button" aria-pressed={where === n} onClick={() => setWhere(n)} className={pill(where === n)}>{n}</button>
           ))}
@@ -61,11 +61,11 @@ export function QuoteForm({ place }: { place?: string | undefined }) {
 
       {/* Step 2: when and who */}
       <fieldset hidden={step !== 1} className="flex flex-col gap-5">
-        <legend className={`atl-legend ${display} mb-4 text-[26px] leading-tight`}>When, and who's going?</legend>
+        <legend className={`${display} mb-4 text-[26px] leading-tight`}>When, and who's going?</legend>
         <label className="flex flex-col gap-1"><span className={`${label} ${muted}`}>Month</span><input type="month" name="travel_dates" className={input} /></label>
         <div className="flex flex-col gap-2">
           <span className={`${label} ${muted}`}>Travellers</span>
-          <div className="atl-pills flex flex-wrap gap-2" role="group" aria-label="Who's going">
+          <div className="flex flex-wrap gap-2" role="group" aria-label="Who's going">
             {WHO.map((w) => <button key={w} type="button" aria-pressed={who === w} onClick={() => setWho(w)} className={pill(who === w)}>{w}</button>)}
           </div>
         </div>
@@ -73,8 +73,8 @@ export function QuoteForm({ place }: { place?: string | undefined }) {
 
       {/* Step 3: details */}
       <fieldset hidden={step !== 2} className="flex flex-col gap-4">
-        <legend className={`atl-legend ${display} mb-4 text-[26px] leading-tight`}>Where should we send your quote?</legend>
-        <div className="atl-two grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <legend className={`${display} mb-4 text-[26px] leading-tight`}>Where should we send your quote?</legend>
+        <div className="grid gap-4 sm:grid-cols-2">
           <label className="flex flex-col gap-1"><span className={`${label} ${muted}`}>Your name</span><input name="name" required autoComplete="name" className={input} /></label>
           <label className="flex flex-col gap-1"><span className={`${label} ${muted}`}>Email</span><input name="email" type="email" required autoComplete="email" className={input} /></label>
           <label className="flex flex-col gap-1"><span className={`${label} ${muted}`}>Mobile (optional)</span><input name="phone" type="tel" autoComplete="tel" className={input} /></label>
@@ -93,7 +93,7 @@ export function QuoteForm({ place }: { place?: string | undefined }) {
         <button type="submit" disabled={sending} className={`${btn} min-h-12 px-7`}>
           {step < 2 ? <>Next: {STEPS[step + 1]!.toLowerCase()} <ArrowRight className="h-4 w-4" /></> : sending ? "Sending…" : <>Send my request <ArrowRight className="h-4 w-4" /></>}
         </button>
-        <span className={`atl-sp-hide text-[13px] ${muted}`}>{step < 2 ? `${where}${step > 0 ? ` · ${who}` : ""}` : "Free, no obligation. A real person prices every quote."}</span>
+        <span className={`text-[13px] ${muted}`}>{step < 2 ? `${where}${step > 0 ? ` · ${who}` : ""}` : "Free, no obligation. A real person prices every quote."}</span>
       </div>
       <FormStatus status={status} className="font-semibold text-[#9B2C2C]" />
     </form>
@@ -107,7 +107,7 @@ function WhatHappensNow({ where }: { where: string }) {
       <span className="flex h-12 w-12 items-center justify-center bg-[#0C1B2A] text-white"><Check className="h-5 w-5" /></span>
       <b className={`${display} text-[30px] leading-tight`}>Your request is with a consultant.</b>
       <p className={muted}>Here's what arrives next (examples of the messages our system sends):</p>
-      <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+      <div className="grid gap-3 md:grid-cols-2">
         <div className="flex flex-col gap-2 border-l-2 border-[#3C9A96] bg-[#F4F1EA] p-4 text-sm">
           <span className={`flex items-center gap-2 ${mono} text-[11px] ${muted}`}><MessageCircle className="h-4 w-4" /> WhatsApp · example</span>
           <p>Hi! It's Thandi from {BRAND.name}. Your {where} quote is ready: flights, transfers and a day-by-day plan. Tap to view and accept.</p>

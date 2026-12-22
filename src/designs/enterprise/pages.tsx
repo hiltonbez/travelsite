@@ -16,7 +16,7 @@ import { ARTICLES, DESTINATIONS, GALLERY, article, destination, type Article, ty
 import { Enquire, Figures, Hero, RouteMap } from "@/designs/enterprise/home-parts";
 import { Colophon, EnterpriseDeck, Newsletter } from "@/designs/enterprise/layout";
 import { LiveSuppliers } from "@/designs/enterprise/live";
-import { Example, Eyebrow, Mask, SwipeHint } from "@/designs/enterprise/parts";
+import { Example, Eyebrow, Mask } from "@/designs/enterprise/parts";
 import { AcceptAndPay } from "@/designs/enterprise/pay";
 import {
   BASE, brass, brassOnLight, btn, btnOnLight, ghost, h1, h2, h3, label, pad, serif, soft, softOnLight,
@@ -94,7 +94,7 @@ export function EnterpriseHome() {
       <Slide name="Accept and pay" id="pay" tone="light"><Frame light><AcceptAndPay /></Frame></Slide>
       <Slide name="Client accounts" id="account"><Frame><YourAccount /></Frame></Slide>
       <Slide name="The app" id="app"><Frame className="bg-[#080B10]"><InstallApp /></Frame></Slide>
-      <Slide name="The agency's side" id="agency"><Frame className="lg:h-full max-[860px]:h-full"><BehindTheScenes /></Frame></Slide>
+      <Slide name="The agency's side" id="agency"><Frame className="lg:h-full"><BehindTheScenes /></Frame></Slide>
       <Slide name="The journal" id="journal"><Frame className="bg-[#080B10]"><JournalPreview /></Frame></Slide>
       {enquireSlide(BASE, "11")}
     </EnterpriseDeck>
@@ -109,27 +109,27 @@ function ConciergeSlide() {
         <img src={privatePool} alt="" className="ent-kb absolute inset-0 h-full w-full object-cover opacity-45" />
         <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(90deg,#080B10,rgba(8,11,16,.3)_40%,rgba(8,11,16,.6))]" />
       </div>
-      <div className={`relative grid min-h-full items-center gap-[clamp(28px,5vw,96px)] ${pad} lg:grid-cols-[.95fr_1.05fr] max-[860px]:gap-5`}>
-        <div className="flex flex-col gap-6 max-[860px]:gap-4">
+      <div className={`relative grid min-h-full items-center gap-[clamp(28px,5vw,96px)] ${pad} lg:grid-cols-[.95fr_1.05fr]`}>
+        <div className="flex flex-col gap-6">
           <Eyebrow n="03">AI concierge</Eyebrow>
           <Mask className={h2} lines={["Midnight questions,", <em key="e" className="text-[#D6C09A]">answered properly.</em>]} />
-          <p data-b="" style={{ ["--i" as string]: 2 }} className={`max-w-[46ch] text-[15.5px] leading-relaxed max-[860px]:hidden ${soft}`}>
+          <p data-b="" style={{ ["--i" as string]: 2 }} className={`max-w-[46ch] text-[15.5px] leading-relaxed ${soft}`}>
             The concierge knows the office's trips and specials, shows live packages with today's prices, books a call with a consultant, or hands over to a person on WhatsApp.
           </p>
-          <ul data-b="" style={{ ["--i" as string]: 3 }} className="ent-concierge-list flex flex-col">
+          <ul data-b="" style={{ ["--i" as string]: 3 }} className="flex flex-col">
             {["Live packages and prices, inside the chat", "Books a call, or hands over on WhatsApp", "Says it is an AI, and asks before saving details (POPIA)"].map((x, i) => (
-              <li key={x} className="grid grid-cols-[40px_1fr] gap-3 border-t border-[#ECE6DA]/10 py-3 text-[14px] max-[860px]:py-2">
+              <li key={x} className="grid grid-cols-[40px_1fr] gap-3 border-t border-[#ECE6DA]/10 py-3 text-[14px]">
                 <span className={`text-[11px] font-semibold tabular-nums tracking-[0.18em] ${brass}`}>{String(i + 1).padStart(2, "0")}</span>{x}
               </li>
             ))}
           </ul>
         </div>
-        <div data-b="" style={{ ["--i" as string]: 3 }} className="ent-chat-box h-[min(560px,64vh)] min-h-[420px] max-[860px]:h-[38svh] max-[860px]:min-h-0">
+        <div data-b="" style={{ ["--i" as string]: 3 }} className="h-[min(560px,64vh)] min-h-[420px]">
           {on ? <ChatWindow className="h-full" /> : (
             <button type="button" onClick={() => setOn(true)}
               className="group flex h-full w-full flex-col items-start justify-end gap-4 border border-[#ECE6DA]/14 bg-[#0C1016]/60 p-[clamp(24px,3vw,44px)] text-left backdrop-blur-md transition-colors duration-500 hover:border-[#D6C09A]/60">
               <span className={`${label} ${brass}`}>The concierge is available</span>
-              <span className={`${serif} text-[clamp(34px,3.4vw,54px)] leading-[1.02] max-[860px]:text-[28px]`}>“Good evening. Where would you like to go?”</span>
+              <span className={`${serif} text-[clamp(34px,3.4vw,54px)] leading-[1.02]`}>“Good evening. Where would you like to go?”</span>
               <span className="mt-2 flex items-center gap-3 text-[12px] font-semibold uppercase tracking-[0.18em]">
                 Start a conversation <ArrowRight className="h-4 w-4 transition-transform duration-500 group-hover:translate-x-1.5" strokeWidth={1.5} />
               </span>
@@ -163,12 +163,12 @@ function useNews() {
 
 function ArticleCard({ a, i = 0 }: { a: NewsCard; i?: number }) {
   return (
-    <a href={a.href} data-b="" style={{ ["--i" as string]: 3 + i }} className="ent-zoom group flex flex-col gap-4 max-[860px]:gap-3">
-      <span className="relative block aspect-[16/10] overflow-hidden md:aspect-auto md:h-[clamp(96px,17vh,210px)] [@media(max-height:820px)]:md:h-[14vh] max-[860px]:aspect-auto max-[860px]:h-[18svh] ent-card-img"><img src={a.image} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" /></span>
+    <a href={a.href} data-b="" style={{ ["--i" as string]: 3 + i }} className="ent-zoom group flex flex-col gap-4">
+      <span className="relative block aspect-[16/10] overflow-hidden md:aspect-auto md:h-[clamp(96px,19vh,230px)] [@media(max-height:820px)]:md:h-[14vh]"><img src={a.image} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" /></span>
       <span className="flex flex-col gap-2">
         <span className={`text-[10.5px] font-semibold uppercase tracking-[0.22em] ${brass}`}>{a.tag} · {a.minutes} min</span>
         <span className={`${serif} text-[clamp(22px,1.9vw,30px)] leading-[1.08] transition-colors duration-500 group-hover:text-[#D6C09A]`}>{a.title}</span>
-        <span className={`line-clamp-2 text-[13.5px] leading-relaxed [@media(max-height:820px)]:hidden max-[860px]:hidden ${soft}`}>{a.summary}</span>
+        <span className={`line-clamp-2 text-[13.5px] leading-relaxed [@media(max-height:820px)]:hidden ${soft}`}>{a.summary}</span>
       </span>
     </a>
   );
@@ -177,22 +177,19 @@ function ArticleCard({ a, i = 0 }: { a: NewsCard; i?: number }) {
 function JournalPreview() {
   const news = useNews();
   return (
-    <div className="flex min-h-full flex-col gap-[clamp(20px,4vh,40px)] max-[860px]:gap-4">
-      <div className="flex flex-wrap items-end justify-between gap-6 max-[860px]:gap-3">
-        <div className="flex flex-col gap-5 max-[860px]:gap-4">
+    <div className="flex min-h-full flex-col gap-[clamp(20px,4vh,40px)]">
+      <div className="flex flex-wrap items-end justify-between gap-6">
+        <div className="flex flex-col gap-5">
           <Eyebrow n="10">The journal</Eyebrow>
           <Mask className={h2} lines={["Notes from", <em key="e" className="text-[#D6C09A]">the road.</em>]} />
         </div>
         <a data-b="" style={{ ["--i" as string]: 2 }} href={`${BASE}/news`} className={ghost}>All articles <ArrowRight className="h-4 w-4" strokeWidth={1.5} /></a>
       </div>
-      <div className="flex flex-col gap-3">
-        <div className="ent-swipe grid grid-cols-1 gap-8 md:grid-cols-3">{news.slice(0, 3).map((a, i) => <ArticleCard key={a.href} a={a} i={i} />)}</div>
-        <SwipeHint />
-      </div>
-      <div data-b="" style={{ ["--i" as string]: 6 }} className="ent-sp-hide mt-auto grid items-start gap-6 border-t border-[#ECE6DA]/12 pt-6 lg:grid-cols-[.8fr_1.2fr] max-[860px]:gap-3 max-[860px]:pt-4">
+      <div className="grid gap-8 md:grid-cols-3">{news.slice(0, 3).map((a, i) => <ArticleCard key={a.href} a={a} i={i} />)}</div>
+      <div data-b="" style={{ ["--i" as string]: 6 }} className="mt-auto grid items-start gap-6 border-t border-[#ECE6DA]/12 pt-6 lg:grid-cols-[.8fr_1.2fr]">
         <div className="flex flex-col gap-1">
           <span className={`${label} ${brass}`}>The monthly letter</span>
-          <span className={`${serif} text-[28px] leading-tight [@media(max-height:820px)]:text-[20px] max-[860px]:hidden`}>Ideas, late availability and news, once a month.</span>
+          <span className={`${serif} text-[28px] leading-tight [@media(max-height:820px)]:text-[20px]`}>Ideas, late availability and news, once a month.</span>
         </div>
         <Newsletter id="home-newsletter" compact />
       </div>
@@ -233,10 +230,9 @@ export function DestinationsPage() {
               <Eyebrow n="01">The collection</Eyebrow>
               <p data-b="" style={{ ["--i" as string]: 1 }} className={`text-[13px] ${soft}`}>Choose a place for its itinerary, seasons and live rates.</p>
             </div>
-            <div className="ent-swipe grid grid-cols-1 flex-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 lg:grid-rows-2">
+            <div className="grid flex-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 lg:grid-rows-2">
               {DESTINATIONS.map((d, i) => <PlaceCard key={d.slug} d={d} i={i} />)}
             </div>
-            <SwipeHint />
           </div>
         </Frame>
       </Slide>
@@ -270,20 +266,20 @@ export function DestinationPage({ slug }: { slug: string }) {
 
       <Slide name="The place">
         <Frame>
-          <div className="grid grid-cols-1 flex-1 items-center gap-[clamp(28px,5vw,96px)] lg:grid-cols-[1fr_1fr] max-[860px]:gap-5">
-            <div className="flex flex-col gap-6 max-[860px]:gap-4">
+          <div className="grid flex-1 items-center gap-[clamp(28px,5vw,96px)] lg:grid-cols-[1fr_1fr]">
+            <div className="flex flex-col gap-6">
               <Eyebrow n="01">The place</Eyebrow>
-              <p data-b="" style={{ ["--i" as string]: 1 }} className={`${serif} text-[clamp(26px,2.5vw,40px)] leading-[1.15] max-[860px]:text-[22px]`}>{d.intro}</p>
-              <div data-b="" style={{ ["--i" as string]: 2 }} className="flex flex-col gap-3 border-t border-[#ECE6DA]/12 pt-5 max-[860px]:gap-2 max-[860px]:pt-3">
+              <p data-b="" style={{ ["--i" as string]: 1 }} className={`${serif} text-[clamp(26px,2.5vw,40px)] leading-[1.15]`}>{d.intro}</p>
+              <div data-b="" style={{ ["--i" as string]: 2 }} className="flex flex-col gap-3 border-t border-[#ECE6DA]/12 pt-5">
                 <span className={`${label} ${brass}`}>When to go</span>
-                <p className={`text-[15px] max-[860px]:text-[14px] ${soft}`}>{d.bestTime}</p>
+                <p className={`text-[15px] ${soft}`}>{d.bestTime}</p>
               </div>
-              <div data-b="" style={{ ["--i" as string]: 3 }} className="flex flex-col gap-3 max-[860px]:gap-2">
+              <div data-b="" style={{ ["--i" as string]: 3 }} className="flex flex-col gap-3">
                 <span className={`${label} ${brass}`}>Good for</span>
-                <p className="text-[15px] max-[860px]:text-[14px]">{d.goodFor.join(" · ")}</p>
+                <p className="text-[15px]">{d.goodFor.join(" · ")}</p>
               </div>
             </div>
-            <div className="ent-place-pics grid h-[min(620px,66vh)] grid-cols-[1.2fr_1fr] gap-3 max-[860px]:h-[22svh]">
+            <div className="grid h-[min(620px,66vh)] grid-cols-[1.2fr_1fr] gap-3">
               <div data-b="" style={{ ["--i" as string]: 2 }} className="relative overflow-hidden"><img src={d.photos[1]} alt="" loading="lazy" className="ent-kb absolute inset-0 h-full w-full object-cover" /></div>
               <div data-b="" style={{ ["--i" as string]: 3 }} className="relative mt-[12%] overflow-hidden"><img src={d.photos[2]} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" /></div>
             </div>
@@ -293,16 +289,15 @@ export function DestinationPage({ slug }: { slug: string }) {
 
       <Slide name="A sample itinerary" tone="light">
         <Frame light>
-          <div className="flex flex-1 flex-col justify-center gap-[clamp(28px,6vh,64px)] max-[860px]:gap-5">
+          <div className="flex flex-1 flex-col justify-center gap-[clamp(28px,6vh,64px)]">
             <div className="flex flex-wrap items-end justify-between gap-6">
-              <div className="flex flex-col gap-5 max-[860px]:gap-4">
+              <div className="flex flex-col gap-5">
                 <Eyebrow n="02" light>A sample itinerary</Eyebrow>
                 <Mask className={h2} lines={[`${d.days.length} days in ${d.name.split(" ")[0]}`, <em key="e" className="text-[#7E6440]">to start from.</em>]} />
               </div>
-              <p data-b="" style={{ ["--i" as string]: 2 }} className={`max-w-[38ch] text-[14.5px] leading-relaxed max-[860px]:hidden ${softOnLight}`}>Every trip is tailor-made: the days, the hotels and the pace change to suit you.</p>
+              <p data-b="" style={{ ["--i" as string]: 2 }} className={`max-w-[38ch] text-[14.5px] leading-relaxed ${softOnLight}`}>Every trip is tailor-made: the days, the hotels and the pace change to suit you.</p>
             </div>
-            <div className="flex flex-col gap-3">
-            <ol className="ent-swipe grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-5">
+            <ol className="grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
               {d.days.map(([title, text], i) => (
                 <li key={title} data-b="" style={{ ["--i" as string]: 3 + i * 0.6 }} className="flex flex-col gap-3 border-t border-[#161B22]/20 pt-4">
                   <span className={`text-[11px] font-semibold uppercase tabular-nums tracking-[0.22em] ${brassOnLight}`}>Day {String(i + 1).padStart(2, "0")}</span>
@@ -311,8 +306,6 @@ export function DestinationPage({ slug }: { slug: string }) {
                 </li>
               ))}
             </ol>
-            <SwipeHint light />
-            </div>
             <a data-b="" style={{ ["--i" as string]: 7 }} href="#enquire" className={`${btnOnLight} self-start`}>Plan my {d.name.split(" ")[0]} trip <ArrowRight className="h-4 w-4" strokeWidth={1.5} /></a>
           </div>
         </Frame>
@@ -334,8 +327,7 @@ export function DestinationPage({ slug }: { slug: string }) {
               </div>
               <a data-b="" style={{ ["--i" as string]: 1 }} href={`${BASE}/destinations`} className={ghost}>All destinations</a>
             </div>
-            <div className="ent-swipe grid grid-cols-1 flex-1 gap-3 md:grid-cols-3">{others.map((x, i) => <PlaceCard key={x.slug} d={x} i={i} tall />)}</div>
-            <SwipeHint />
+            <div className="grid flex-1 gap-3 md:grid-cols-3">{others.map((x, i) => <PlaceCard key={x.slug} d={x} i={i} tall />)}</div>
           </div>
         </Frame>
       </Slide>
@@ -373,24 +365,24 @@ export function GalleryPage() {
         </div>
       </Slide>
       <Slide name="The collection">
-        <Frame className="lg:h-full max-[860px]:h-full">
-          <div className="grid grid-cols-1 flex-1 gap-6 lg:min-h-0 lg:grid-cols-[1.5fr_1fr] max-[860px]:min-h-0 max-[860px]:grid-rows-[minmax(0,1fr)_auto] max-[860px]:gap-4">
-            <figure data-b="" style={{ ["--i" as string]: 1 }} className="relative min-h-[320px] overflow-hidden lg:min-h-0 max-[860px]:min-h-0">
+        <Frame className="lg:h-full">
+          <div className="grid flex-1 gap-6 lg:min-h-0 lg:grid-cols-[1.5fr_1fr]">
+            <figure data-b="" style={{ ["--i" as string]: 1 }} className="relative min-h-[320px] overflow-hidden lg:min-h-0">
               <img key={big.src} src={big.src} alt={big.place} className="d-rise absolute inset-0 h-full w-full object-cover" />
               <figcaption className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 bg-[linear-gradient(0deg,rgba(8,11,16,.85),transparent)] p-5 pt-16">
                 <span className={`${serif} text-[clamp(26px,2.6vw,40px)] leading-none`}>{big.place}</span>
                 <a href={`${BASE}/destinations/${big.slug}`} className="flex items-center gap-2 text-[11.5px] font-semibold uppercase tracking-[0.18em] hover:text-[#D6C09A]">Go there <ArrowUpRight className="h-4 w-4" strokeWidth={1.4} /></a>
               </figcaption>
             </figure>
-            <div className="flex min-h-0 flex-col gap-5 max-[860px]:gap-3">
+            <div className="flex min-h-0 flex-col gap-5">
               <Eyebrow n="01">The collection</Eyebrow>
-              <div data-b="" style={{ ["--i" as string]: 1 }} role="group" aria-label="Filter by place" className="flex flex-wrap gap-x-5 gap-y-1 max-[860px]:gap-x-4 max-[860px]:gap-y-0">
+              <div data-b="" style={{ ["--i" as string]: 1 }} role="group" aria-label="Filter by place" className="flex flex-wrap gap-x-5 gap-y-1">
                 {["All", ...DESTINATIONS.map((x) => x.name)].map((p) => (
                   <button key={p} type="button" aria-pressed={place === p} onClick={() => setPlace(p)}
-                    className={`min-h-9 text-[13px] transition-colors max-[860px]:min-h-11 ${place === p ? "text-[#D6C09A] underline decoration-[#B8996A] underline-offset-[6px]" : `${soft} hover:text-[#ECE6DA]`}`}>{p}</button>
+                    className={`min-h-9 text-[13px] transition-colors ${place === p ? "text-[#D6C09A] underline decoration-[#B8996A] underline-offset-[6px]" : `${soft} hover:text-[#ECE6DA]`}`}>{p}</button>
                 ))}
               </div>
-              <div data-b="" style={{ ["--i" as string]: 2 }} className="ent-scroll ent-swipe ent-swipe-sm grid min-h-0 grid-cols-3 content-start gap-2 overflow-y-auto">
+              <div data-b="" style={{ ["--i" as string]: 2 }} className="ent-scroll grid min-h-0 grid-cols-3 content-start gap-2 overflow-y-auto">
                 {shown.map((g, i) => (
                   <button key={g.src} type="button" onClick={() => setAt(i)} aria-label={`Show ${g.place}`} aria-pressed={i === at}
                     className={`relative aspect-[4/3] overflow-hidden transition-opacity duration-500 ${i === at ? "opacity-100 outline outline-1 outline-offset-2 outline-[#D6C09A]" : "opacity-55 hover:opacity-100"}`}>
@@ -398,8 +390,7 @@ export function GalleryPage() {
                   </button>
                 ))}
               </div>
-              <SwipeHint />
-              <p className={`text-[11px] max-[860px]:hidden ${soft}`}>Photographs: Unsplash.</p>
+              <p className={`text-[11px] ${soft}`}>Photographs: Unsplash.</p>
             </div>
           </div>
         </Frame>
@@ -427,12 +418,12 @@ export function AboutPage() {
       <Slide name="In figures">
         <Frame>
           <div className="flex flex-1 flex-col justify-center gap-[clamp(32px,7vh,80px)]">
-            <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-[1fr_1fr]">
+            <div className="grid items-end gap-8 lg:grid-cols-[1fr_1fr]">
               <div className="flex flex-col gap-5">
                 <Eyebrow n="01">In figures</Eyebrow>
                 <Mask className={h2} lines={["Small office.", <em key="e" className="text-[#D6C09A]">Long memory.</em>]} />
               </div>
-              <p data-b="" style={{ ["--i" as string]: 2 }} className={`ent-sp-hide max-w-[48ch] text-[15.5px] leading-relaxed ${soft}`}>
+              <p data-b="" style={{ ["--i" as string]: 2 }} className={`max-w-[48ch] text-[15.5px] leading-relaxed ${soft}`}>
                 We would rather know six places properly than sell a hundred from a brochure. The numbers below are what that looks like in a year.
               </p>
             </div>
@@ -447,12 +438,12 @@ export function AboutPage() {
       </Slide>
       <Slide name="The consultants">
         <Frame className="bg-[#080B10]">
-          <div className="flex flex-1 flex-col justify-center gap-[clamp(28px,6vh,64px)] max-[860px]:gap-5">
-            <div className="flex flex-col gap-5 max-[860px]:gap-4">
+          <div className="flex flex-1 flex-col justify-center gap-[clamp(28px,6vh,64px)]">
+            <div className="flex flex-col gap-5">
               <Eyebrow n="02">The consultants</Eyebrow>
               <Mask className={h2} lines={["Three people.", <em key="e" className="text-[#D6C09A]">One standard.</em>]} />
             </div>
-            <div className="ent-swipe grid grid-cols-1 gap-8 md:grid-cols-3">
+            <div className="grid gap-8 md:grid-cols-3">
               {TEAM.map(([name, role, line], i) => (
                 <div key={name} data-b="" style={{ ["--i" as string]: 2 + i }} className="flex flex-col gap-4 border-t border-[#ECE6DA]/14 pt-6">
                   <span aria-hidden="true" className={`flex h-16 w-16 items-center justify-center border border-[#B8996A]/60 ${serif} text-[26px] ${brass}`}>
@@ -464,23 +455,22 @@ export function AboutPage() {
                 </div>
               ))}
             </div>
-            <SwipeHint />
             <p className={`text-[11px] ${soft}`}>Sample consultants for this demonstration site.</p>
           </div>
         </Frame>
       </Slide>
       <Slide name="How we work" tone="light">
         <Frame light>
-          <div className="flex flex-1 flex-col justify-center gap-[clamp(28px,6vh,64px)] max-[860px]:gap-5">
-            <div className="flex flex-col gap-5 max-[860px]:gap-4">
+          <div className="flex flex-1 flex-col justify-center gap-[clamp(28px,6vh,64px)]">
+            <div className="flex flex-col gap-5">
               <Eyebrow n="03" light>How we work</Eyebrow>
               <Mask className={h2} lines={["Three promises,", <em key="e" className="text-[#7E6440]">kept quietly.</em>]} />
             </div>
-            <div className="ent-promises grid grid-cols-1 gap-10 md:grid-cols-3 max-[860px]:gap-5">
+            <div className="grid gap-10 md:grid-cols-3">
               {[["Accredited", "The agency's ASATA and IATA numbers go here, on every page and every invoice."], ["Protected", "Client payments go through a registered trust account, never into a general one."], ["Always on", "A real person on WhatsApp for the length of the trip, whatever the time zone."]].map(([t, x], i) => (
                 <div key={t} data-b="" style={{ ["--i" as string]: 2 + i }} className="flex flex-col gap-3 border-t border-[#161B22]/20 pt-5">
                   <span className={`text-[11px] font-semibold tabular-nums tracking-[0.22em] ${brassOnLight}`}>{String(i + 1).padStart(2, "0")}</span>
-                  <b className={`${serif} text-[40px] leading-none font-medium max-[860px]:text-[30px]`}>{t}</b>
+                  <b className={`${serif} text-[40px] leading-none font-medium`}>{t}</b>
                   <p className={`text-[15px] leading-relaxed ${softOnLight}`}>{x}</p>
                 </div>
               ))}
@@ -523,18 +513,17 @@ export function NewsPage() {
         <Frame>
           <div className="flex flex-1 flex-col gap-8">
             <Eyebrow n="01">All articles</Eyebrow>
-            <div className="ent-swipe grid grid-cols-1 gap-x-8 gap-y-10 md:grid-cols-3">{news.map((a, i) => <ArticleCard key={a.href} a={a} i={i} />)}</div>
-            <SwipeHint />
+            <div className="grid gap-x-8 gap-y-10 md:grid-cols-3">{news.map((a, i) => <ArticleCard key={a.href} a={a} i={i} />)}</div>
           </div>
         </Frame>
       </Slide>
       <Slide name="The monthly letter" id="enquire">
         <Frame className="bg-[#080B10]">
-          <div className="grid grid-cols-1 flex-1 items-center gap-[clamp(28px,6vw,110px)] lg:grid-cols-[1fr_1fr] max-[860px]:content-center max-[860px]:gap-6">
-            <div className="flex flex-col gap-6 max-[860px]:gap-4">
+          <div className="grid flex-1 items-center gap-[clamp(28px,6vw,110px)] lg:grid-cols-[1fr_1fr]">
+            <div className="flex flex-col gap-6">
               <Eyebrow n="02">The monthly letter</Eyebrow>
               <Mask className={h2} lines={["One letter", <em key="e" className="text-[#D6C09A]">a month.</em>]} />
-              <p data-b="" style={{ ["--i" as string]: 2 }} className={`max-w-[44ch] text-[15.5px] leading-relaxed max-[860px]:hidden ${soft}`}>New articles, late availability and the occasional rate we can't advertise. Unsubscribe whenever you like.</p>
+              <p data-b="" style={{ ["--i" as string]: 2 }} className={`max-w-[44ch] text-[15.5px] leading-relaxed ${soft}`}>New articles, late availability and the occasional rate we can't advertise. Unsubscribe whenever you like.</p>
             </div>
             <div data-b="" style={{ ["--i" as string]: 3 }}><Newsletter id="news-newsletter" /></div>
           </div>
@@ -565,27 +554,26 @@ export function ArticlePage({ slug }: { slug: string }) {
         </div>
       </Slide>
       <Slide name="The article" tone="light">
-        <Frame light className="ent-article-frame">
-          <article className="ent-article mx-auto grid w-full max-w-[1200px] gap-[clamp(24px,4vw,72px)] lg:grid-cols-[.8fr_1.2fr]">
-            <p data-b="" style={{ ["--i" as string]: 0 }} className={`${serif} text-[clamp(26px,2.4vw,38px)] leading-[1.2] max-[860px]:hidden`}>{a.summary}</p>
-            <div data-b="" style={{ ["--i" as string]: 1 }} className="ent-article-body flex flex-col gap-5 md:columns-2 md:block md:gap-10 max-[860px]:gap-0">
-              {a.body.map((p, i) => <p key={i} className={`mb-5 break-inside-avoid text-[15.5px] leading-[1.75] max-[860px]:mb-3 max-[860px]:text-[14.5px] max-[860px]:leading-[1.6] ${softOnLight} ${i === 0 ? "first-letter:float-left first-letter:mr-2 first-letter:font-['Cormorant_Garamond',serif] first-letter:text-[64px] first-letter:leading-[.8] first-letter:text-[#161B22]" : ""}`}>{p}</p>)}
+        <Frame light>
+          <article className="mx-auto grid w-full max-w-[1200px] gap-[clamp(24px,4vw,72px)] lg:grid-cols-[.8fr_1.2fr]">
+            <p data-b="" style={{ ["--i" as string]: 0 }} className={`${serif} text-[clamp(26px,2.4vw,38px)] leading-[1.2]`}>{a.summary}</p>
+            <div data-b="" style={{ ["--i" as string]: 1 }} className="flex flex-col gap-5 md:columns-2 md:block md:gap-10">
+              {a.body.map((p, i) => <p key={i} className={`mb-5 break-inside-avoid text-[15.5px] leading-[1.75] ${softOnLight} ${i === 0 ? "first-letter:float-left first-letter:mr-2 first-letter:font-['Cormorant_Garamond',serif] first-letter:text-[64px] first-letter:leading-[.8] first-letter:text-[#161B22]" : ""}`}>{p}</p>)}
             </div>
           </article>
         </Frame>
       </Slide>
       <Slide name="Keep reading" id="enquire">
         <Frame className="bg-[#080B10]">
-          <div className="flex flex-1 flex-col gap-8 max-[860px]:gap-4">
-            <div className="flex flex-wrap items-end justify-between gap-6 max-[860px]:gap-4">
-              <div className="flex flex-col gap-5 max-[860px]:gap-4">
+          <div className="flex flex-1 flex-col gap-8">
+            <div className="flex flex-wrap items-end justify-between gap-6">
+              <div className="flex flex-col gap-5">
                 <Eyebrow n="02">Keep reading</Eyebrow>
                 <Mask className={h3} lines={["Want to go? We'll plan it."]} />
               </div>
               <a data-b="" style={{ ["--i" as string]: 1 }} href={`${BASE}#enquire`} className={btn}>Plan a journey <ArrowRight className="h-4 w-4" strokeWidth={1.5} /></a>
             </div>
-            <div className="ent-swipe grid grid-cols-1 gap-8 md:grid-cols-2">{ARTICLES.filter((x) => x.slug !== a.slug).map((x, i) => <ArticleCard key={x.slug} a={fromArticle(x)} i={i} />)}</div>
-            <SwipeHint />
+            <div className="grid gap-8 md:grid-cols-2">{ARTICLES.filter((x) => x.slug !== a.slug).map((x, i) => <ArticleCard key={x.slug} a={fromArticle(x)} i={i} />)}</div>
           </div>
           <Colophon current={current} />
         </Frame>
@@ -708,12 +696,12 @@ export function PrivacyPage() {
       </Slide>
       <Slide name="The policy" tone="light">
         <Frame light>
-          <div className="flex flex-1 flex-col gap-8 max-[860px]:gap-4">
+          <div className="flex flex-1 flex-col gap-8">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <Eyebrow n="01" light>The policy</Eyebrow>
               <Example light>Template wording for this sample site</Example>
             </div>
-            <div className="ent-swipe grid grid-cols-1 gap-x-12 gap-y-8 md:grid-cols-2 lg:grid-cols-3">
+            <div className="grid gap-x-12 gap-y-8 md:grid-cols-2 lg:grid-cols-3">
               {sections.map(([t, x], i) => (
                 <div key={t} data-b="" style={{ ["--i" as string]: 1 + i * 0.5 }} className="flex flex-col gap-3 border-t border-[#161B22]/20 pt-4">
                   <h2 className={`${serif} text-[28px] leading-none`}>{t}</h2>
@@ -721,8 +709,7 @@ export function PrivacyPage() {
                 </div>
               ))}
             </div>
-            <SwipeHint light />
-            <p className={`text-[12.5px] max-[860px]:hidden ${softOnLight}`}>Each agency's privacy page is checked against its own processes before going live.</p>
+            <p className={`text-[12.5px] ${softOnLight}`}>Each agency's privacy page is checked against its own processes before going live.</p>
           </div>
         </Frame>
       </Slide>

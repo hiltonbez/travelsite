@@ -156,9 +156,8 @@
 .vx-panel:focus-visible { outline: 2px solid var(--sun); outline-offset: 3px; }
 
 /* 05 Network */
-.vx-net { height: 100%; display: grid; grid-template-columns: minmax(360px, .72fr) 1.5fr; grid-template-rows: 1fr auto; gap: 18px clamp(20px, 3vw, 56px); padding: var(--top) var(--gut) clamp(20px, 3vh, 34px); background: radial-gradient(ellipse at 70% 40%, #1b3b33 0%, var(--ink) 65%); }
-.vx-net-copy { align-self: center; min-width: 0; }
-.vx-net-copy h2 { font-size: clamp(32px, min(3.9vw, 7.4vh), 64px); }
+.vx-net { height: 100%; display: grid; grid-template-columns: minmax(300px, .62fr) 1.6fr; grid-template-rows: 1fr auto; gap: 18px clamp(20px, 3vw, 56px); padding: var(--top) var(--gut) clamp(20px, 3vh, 34px); background: radial-gradient(ellipse at 70% 40%, #1b3b33 0%, var(--ink) 65%); }
+.vx-net-copy { align-self: center; }
 .vx-net-map { align-self: center; position: relative; color: #e9e7df; }
 .vx-net-note { position: absolute; right: 0; bottom: -6px; opacity: .45; font-size: 10px; }
 .vx-net-times { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(7, 1fr); border-top: 1px solid #e9e7df2e; }

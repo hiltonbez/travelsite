@@ -14,8 +14,7 @@ import { contact } from "@/lib/contact";
 import { BotTrap, FormStatus } from "@/designs/shared";
 import safari from "@/assets/safari.jpg";
 
-/** Unsplash photos stored locally in public/images/nocturne/ (credits in MEDIA.md). */
-const U = (id: string, _w?: number) => `/images/nocturne/${id}.webp`;
+const U = (id: string, w = 2000) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=80`;
 const still = () => typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
 const SCENES = [

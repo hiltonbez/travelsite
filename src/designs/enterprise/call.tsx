@@ -20,7 +20,7 @@ function OfficeClock() {
   const open = h >= 8 && h < 17;
   return (
     <div className="flex items-center gap-6">
-      <svg viewBox="0 0 200 200" aria-hidden="true" className="h-[clamp(110px,16vh,150px)] w-auto max-[860px]:h-[76px]">
+      <svg viewBox="0 0 200 200" aria-hidden="true" className="h-[clamp(110px,16vh,150px)] w-auto">
         <circle cx="100" cy="100" r="96" fill="none" stroke="#ECE6DA" strokeOpacity=".16" />
         <circle cx="100" cy="100" r="84" fill="none" stroke="#B8996A" strokeOpacity=".35" strokeDasharray="1 5.2" />
         {Array.from({ length: 12 }, (_, i) => (
@@ -35,7 +35,7 @@ function OfficeClock() {
       </svg>
       <div className="flex flex-col gap-1">
         <span className={`${label} ${soft}`}>Johannesburg</span>
-        <span className={`${serif} text-4xl tabular-nums max-[860px]:text-[28px]`}>{now ? `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}` : "--:--"}</span>
+        <span className={`${serif} text-4xl tabular-nums`}>{now ? `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}` : "--:--"}</span>
         <span className={`text-[12.5px] ${open ? brass : soft}`}>{now ? (open ? "The office is open" : "Closed now · book a time for tomorrow") : ""}</span>
       </div>
     </div>
@@ -92,14 +92,14 @@ export function BookCall({ n = "04" }: { n?: string }) {
   const on = "border-[#ECE6DA] bg-[#ECE6DA] text-[#0C1016]";
   const off = "border-[#ECE6DA]/16 hover:border-[#D6C09A]";
   return (
-    <div className="grid grid-cols-1 min-h-full items-center gap-[clamp(28px,5vw,96px)] lg:grid-cols-[.85fr_1.15fr] max-[860px]:gap-5">
-      <div className="flex flex-col gap-6 max-[860px]:gap-4">
+    <div className="grid min-h-full items-center gap-[clamp(28px,5vw,96px)] lg:grid-cols-[.85fr_1.15fr]">
+      <div className="flex flex-col gap-6">
         <Eyebrow n={n}>A call with a consultant</Eyebrow>
         <Mask className={h2} lines={["Your time,", <em key="e" className="text-[#D6C09A]">not ours.</em>]} />
-        <p data-b="" style={{ ["--i" as string]: 2 }} className={`max-w-[46ch] text-[15.5px] leading-relaxed max-[860px]:hidden ${soft}`}>
+        <p data-b="" style={{ ["--i" as string]: 2 }} className={`max-w-[46ch] text-[15.5px] leading-relaxed ${soft}`}>
           Choose a time and a consultant calls you to plan the trip. Times are live: when one is taken, the next free one is offered.
         </p>
-        <div data-b="" style={{ ["--i" as string]: 3 }} className="pt-2 max-[860px]:pt-0"><OfficeClock /></div>
+        <div data-b="" style={{ ["--i" as string]: 3 }} className="pt-2"><OfficeClock /></div>
       </div>
       <div data-b="" style={{ ["--i" as string]: 3 }} className="min-w-0 border border-[#ECE6DA]/12 bg-[#0E131B]/85 p-[clamp(20px,3vw,36px)] backdrop-blur">
         {booked ? (
@@ -117,14 +117,14 @@ export function BookCall({ n = "04" }: { n?: string }) {
             <a href={tel} className={`font-semibold ${brass}`}>{contact.phoneDisplay}</a>.
           </p>
         ) : (
-          <div className="flex flex-col gap-5 max-[860px]:gap-3">
+          <div className="flex flex-col gap-5">
             <span className={`${label} ${soft}`}>Choose a day</span>
             <div className="grid grid-cols-4 gap-2 sm:grid-cols-7" role="tablist" aria-label="Day">
               {days.slice(0, 14).map((d, i) => {
                 const full = d.slots.every((s) => s.left === 0);
                 return (
                   <button key={d.date} type="button" role="tab" aria-selected={i === day} onClick={() => { setDay(i); setPick(null); }}
-                    className={`flex min-h-14 flex-col items-center justify-center border text-[13px] transition-colors duration-300 ${i === day ? on : off} ${full && i !== day ? "opacity-40" : ""} max-[860px]:[&:nth-child(n+9)]:hidden`}>
+                    className={`flex min-h-14 flex-col items-center justify-center border text-[13px] transition-colors duration-300 ${i === day ? on : off} ${full && i !== day ? "opacity-40" : ""}`}>
                     <b className="font-semibold">{d.label.split(" ")[0]}</b>
                     <span className="text-[11px] tabular-nums opacity-75">{d.label.split(" ").slice(1).join(" ")}</span>
                   </button>
@@ -150,7 +150,7 @@ export function BookCall({ n = "04" }: { n?: string }) {
             {pick && (
               <form onSubmit={onSubmit} className="d-slide grid gap-3 border-t border-[#ECE6DA]/10 pt-5">
                 <p className={`text-[13.5px] ${soft}`}>Your call: <b className="text-[#ECE6DA]">{today?.label} at {pick.slice(11)}</b> ({typeof slots === "object" ? slots.minutes : 30} minutes)</p>
-                <div className="grid grid-cols-1 gap-x-6 gap-y-2 sm:grid-cols-2 max-[860px]:grid-cols-2 max-[860px]:gap-x-3">
+                <div className="grid gap-x-6 gap-y-2 sm:grid-cols-2">
                   <input name="name" required autoComplete="name" placeholder="Your name" aria-label="Your name" className={input} />
                   <input name="phone" type="tel" required autoComplete="tel" placeholder="Mobile number" aria-label="Mobile number" className={input} />
                   <input name="email" type="email" required autoComplete="email" placeholder="Email" aria-label="Email" className={input} />

@@ -13,8 +13,7 @@ import { contact } from "@/designs/shared";
 import { Count, CorporateEnquiry, goToSlide, M, RouteMap, Still, type Hub, type TravelBrief } from "./kit";
 import { VectorDesk } from "./desk";
 
-/** Unsplash photos stored locally in public/images/vector/ (credits in MEDIA.md). */
-const U = (id: string, _w?: number) => `/images/vector/${id}.webp`;
+const U = (id: string, w = 2000) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=80`;
 const IMG = {
   hero: "/images/studio/vector-editorial.webp",
   towers: U("1486406146926-c627a92ad1ab"),

@@ -287,8 +287,8 @@
 
 /* 10 End */
 .lb-end { min-height: 100%; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-.lb-end-pic { min-height: 100%; position: relative; overflow: hidden; }
-.lb-end-pic .lb-pic { position: absolute; inset: 0; height: 100%; }
+.lb-end-pic { min-height: 100%; }
+.lb-end-pic .lb-pic { height: 100%; }
 .lb-end-text { padding: var(--top) var(--pad) 40px; display: grid; align-content: center; gap: 4px; }
 .lb-logo-big { font-size: clamp(54px, 6vw, 96px); margin: 0; line-height: 1; }
 .lb-contact { display: flex; flex-wrap: wrap; gap: 8px 26px; margin-top: 26px; font-size: 16px; font-weight: 500; }
@@ -363,7 +363,6 @@
   .lb-grid { grid-template-columns: 1fr; }
   .lb-live-feed .plan-fields { grid-template-columns: 1fr 1fr; }
   .lb-end-pic { height: 34vh; min-height: 0; }
-  .lb-end-pic .lb-pic { position: relative; }
   .lb-end-text { padding-top: 32px; }
   .lb-news .tk-news form { grid-template-columns: 1fr; }
   .lb .tk-consent { bottom: 76px; }

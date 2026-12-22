@@ -8,7 +8,6 @@ import { Bell, Building2, CheckCircle2, FileText, Inbox, Mail, MessageCircle, Me
 import { BRAND } from "@/designs/shared";
 import { reducedMotion, useOnStage } from "@/designs/atlas/hooks";
 import { display, label, mono } from "@/designs/atlas/theme";
-import { SwipeHint } from "@/designs/atlas/parts";
 
 export const STEPS = [
   { icon: Inbox, title: "Lead arrives", text: "Quote form: Zanzibar, 2 adults, June", time: "09:14" },
@@ -42,7 +41,7 @@ export function useSteps() {
 export function FlowDiagram({ step, dark = false }: { step: number; dark?: boolean }) {
   const litBg = dark ? "#D6B97F" : "#0C1B2A", litFg = dark ? "#0C1B2A" : "#FFFFFF";
   return (
-    <ol className="atl-flow flex flex-col min-[1100px]:flex-row min-[1100px]:items-stretch">
+    <ol className="flex flex-col min-[1100px]:flex-row min-[1100px]:items-stretch">
       {STEPS.map((s, i) => {
         const Icon = s.icon, lit = i <= step, active = i === step;
         return (
@@ -53,8 +52,8 @@ export function FlowDiagram({ step, dark = false }: { step: number; dark?: boole
                 {active && <span className="pulse" style={{ background: litBg }} />}
               </span>
             )}
-            <div className={`atl-flow-step flex flex-1 items-start gap-3.5 py-1.5 transition-opacity duration-700 min-[1100px]:flex-col min-[1100px]:items-start min-[1100px]:gap-4 min-[1100px]:py-0 ${lit ? "opacity-100" : "opacity-45"}`}>
-              <span className={`atl-flow-ic relative flex h-11 w-11 flex-none items-center justify-center border transition-colors duration-700 ${"branch" in s ? "border-dashed" : ""}`}
+            <div className={`flex flex-1 items-start gap-3.5 py-1.5 transition-opacity duration-700 min-[1100px]:flex-col min-[1100px]:items-start min-[1100px]:gap-4 min-[1100px]:py-0 ${lit ? "opacity-100" : "opacity-45"}`}>
+              <span className={`relative flex h-11 w-11 flex-none items-center justify-center border transition-colors duration-700 ${"branch" in s ? "border-dashed" : ""}`}
                 style={{ background: lit ? litBg : "transparent", color: lit ? litFg : "currentColor", borderColor: lit ? litBg : dark ? "rgb(255 255 255 / .25)" : "rgb(12 27 42 / .2)" }}>
                 <Icon className="h-[18px] w-[18px]" strokeWidth={1.6} />
                 {active && <span className="atlas-ring absolute inset-0" style={{ color: litBg }} />}
@@ -62,7 +61,7 @@ export function FlowDiagram({ step, dark = false }: { step: number; dark?: boole
               <span className="flex min-w-0 flex-col gap-1 min-[1100px]:pr-2">
                 <span className={`${mono} text-[11px] opacity-60`}>{s.time}{"branch" in s ? " · only if quiet" : ""}</span>
                 <b className="text-[15px] leading-tight font-semibold">{s.title}</b>
-                <span className="atl-ph-hide text-[13px] leading-snug opacity-70">{s.text}</span>
+                <span className="text-[13px] leading-snug opacity-70">{s.text}</span>
               </span>
             </div>
           </li>
@@ -76,8 +75,7 @@ export function FlowDiagram({ step, dark = false }: { step: number; dark?: boole
 export function SentMessages({ step }: { step: number }) {
   const sent = (i: number) => step >= i;
   return (
-    <>
-    <div className="atl-swipe atl-swipe-sent grid grid-cols-1 gap-4 md:grid-cols-2" aria-label="What the flow sent">
+    <div className="grid gap-4 md:grid-cols-2" aria-label="What the flow sent">
       <Sent on={sent(3)} icon={MessageCircle} channel="WhatsApp to Naledi · 11:02" colour="#3C9A96">
         Hi Naledi, it's Thandi from {BRAND.name}. Your Zanzibar quote <b>Q-1061</b> is ready: 8 nights, flights and transfers. Tap to view and accept.
       </Sent>
@@ -91,8 +89,6 @@ export function SentMessages({ step }: { step: number }) {
         <b>New booking:</b> Zanzibar & Stone Town, 3 July 2027, 2 adults. Names and passport details attached.
       </Sent>
     </div>
-    <SwipeHint />
-    </>
   );
 }
 
@@ -117,8 +113,8 @@ export function Rules() {
   return (
     <ul className="flex flex-col border-t border-white/12">
       {rules.map(([when, then], i) => (
-        <li key={when} data-b="" style={{ ["--i" as string]: 3 + i }} className="atl-rule grid grid-cols-1 gap-1 border-b border-white/12 py-4 md:grid-cols-[3rem_1fr_1.1fr] md:items-baseline md:gap-6">
-          <span className={`atl-ph-hide ${label} text-[#D6B97F]`}>0{i + 1}</span>
+        <li key={when} data-b="" style={{ ["--i" as string]: 3 + i }} className="grid gap-1 border-b border-white/12 py-4 md:grid-cols-[3rem_1fr_1.1fr] md:items-baseline md:gap-6">
+          <span className={`${label} text-[#D6B97F]`}>0{i + 1}</span>
           <b className={`${display} text-[21px] leading-snug`}>{when}</b>
           <span className="text-[15px] text-white/70">→ {then}</span>
         </li>

@@ -28,5 +28,4 @@ export const LOOKS: { key: Look; name: string; line: string; swatch: [string, st
 export const LOOK_KEY = "tt-tamboti-look";
 
 /** Unsplash CDN image (see MEDIA.md for what each one shows). */
-/** Unsplash photos stored locally in public/images/living-map/ (credits in MEDIA.md). */
-export const img = (id: string, _w?: number) => `/images/living-map/${id}.webp`;
+export const img = (id: string, w = 2000) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=78`;

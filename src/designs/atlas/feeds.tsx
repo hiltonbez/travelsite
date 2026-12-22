@@ -16,7 +16,7 @@ import { listPackages, rand, type Package } from "@/lib/packages";
 import { getHoliday, listHolidays, type Holiday, type HolidayFull } from "@/lib/thompsons";
 import { BotTrap, FormStatus, media } from "@/designs/shared";
 import { EXAMPLE_PACKAGES, type ExamplePackage } from "@/designs/atlas/content";
-import { Consent, ExampleTag, LiveDot, SwipeHint } from "@/designs/atlas/parts";
+import { Consent, ExampleTag, LiveDot } from "@/designs/atlas/parts";
 import { reducedMotion, useOnStage } from "@/designs/atlas/hooks";
 import { FEEDS, btn, card, display, input, label, mono, muted, type FeedKey } from "@/designs/atlas/theme";
 
@@ -173,11 +173,11 @@ export function FeedColumns({ match, height = "min(46svh,420px)" }: { match?: st
   }
   return (
     <>
-      <div className={`grid gap-4 ${shown.length > 1 ? "atl-swipe atl-swipe-wide" : ""} ${shown.length > 2 ? "lg:grid-cols-3" : shown.length === 2 ? "lg:grid-cols-2" : ""}`}>
+      <div className={`grid gap-4 ${shown.length > 2 ? "lg:grid-cols-3" : shown.length === 2 ? "lg:grid-cols-2" : ""}`}>
         {shown.map((f, n) => {
           const s = state[f.key], list = items[f.key].filter(fits);
           return (
-            <section key={f.key} data-b="" aria-label={f.name} className={`atl-pad-sp flex min-w-0 flex-col gap-3 p-4 ${card}`} style={{ "--feed": f.colour, ["--i" as string]: 3 + n } as CSSProperties}>
+            <section key={f.key} data-b="" aria-label={f.name} className={`flex min-w-0 flex-col gap-3 p-4 ${card}`} style={{ "--feed": f.colour, ["--i" as string]: 3 + n } as CSSProperties}>
               <header className="flex items-center gap-3 border-b border-[#0C1B2A]/8 pb-3">
                 <span aria-hidden="true" className="h-8 w-8 flex-none rounded-full border border-[var(--feed)] p-[5px]"><span className="block h-full w-full rounded-full bg-[var(--feed)]" /></span>
                 <span className="flex min-w-0 flex-1 flex-col">
@@ -190,21 +190,20 @@ export function FeedColumns({ match, height = "min(46svh,420px)" }: { match?: st
                   </span>
                 )}
               </header>
-              <div className="atl-feedlist atlas-scroll -mr-2 flex flex-col gap-2 pr-2" style={{ maxHeight: height }}>
+              <div className="atlas-scroll -mr-2 flex flex-col gap-2 pr-2" style={{ maxHeight: height }}>
                 {s === null ? (
                   [0, 1, 2].map((i) => <div key={i} className="h-[72px] flex-none animate-pulse bg-[#F4F1EA]" aria-hidden="true" />)
                 ) : s === "error" ? <Empty text={UNREACHABLE} /> : list.length === 0 ? <Empty text={EMPTY[f.key]} /> : (
                   list.slice(0, match ? 6 : 24).map((item) => <Row key={item.id} item={item} onOpen={() => open(item)} />)
                 )}
               </div>
-              <p className={`atl-sp-hide mt-auto ${mono} text-[11px] ${muted}`}>
+              <p className={`mt-auto ${mono} text-[11px] ${muted}`}>
                 {f.example ? "Example packages: how a third supplier's feed would look." : s === null ? "Connecting…" : Array.isArray(s) ? `${s.length} packages · straight from ${f.name} through TribeTravel` : "Will retry on your next visit"}
               </p>
             </section>
           );
         })}
       </div>
-      {shown.length > 1 && <SwipeHint />}
       {dialogs}
     </>
   );
@@ -252,7 +251,7 @@ function AskDialog({ ask, onClose }: { ask: Ask | null; onClose: () => void }) {
               {item.feed === "example" && <p className={`text-sm ${muted}`}>An example supplier, to show how a third feed looks. Your question still reaches us: we'll suggest the closest real trip.</p>}
               <form onSubmit={(e: FormEvent<HTMLFormElement>) => onSubmit(e)} className="grid gap-4 bg-[#F4F1EA] p-5">
                 <b className={`${display} text-[22px]`}>Ask about this trip</b>
-                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <div className="grid gap-3 sm:grid-cols-2">
                   <label className="grid gap-1 text-sm font-semibold">Name<input name="name" required autoComplete="name" className={input} /></label>
                   <label className="grid gap-1 text-sm font-semibold">Email<input type="email" name="email" required autoComplete="email" className={input} /></label>
                 </div>

@@ -13,8 +13,7 @@ import { contact } from "@/designs/shared";
 import { Count, CorporateEnquiry, goToSlide, M, RouteMap, Still, type Hub, type TravelBrief } from "@/designs/vector/kit";
 import { AltitudeDesk } from "./desk";
 
-/** Unsplash photos stored locally in public/images/altitude/ (credits in MEDIA.md). */
-const U = (id: string, _w?: number) => `/images/altitude/${id}.webp`;
+const U = (id: string, w = 2000) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=80`;
 const IMG = {
   lounge: "/images/studio/altitude-editorial.webp",
   film: "/videos/studio/altitude-lounge.mp4",

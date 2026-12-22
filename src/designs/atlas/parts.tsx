@@ -12,7 +12,7 @@ export function Frame({ tone = "paper", children, className = "", style, bleed }
   return (
     <div className={`atlas-frame t-${tone} relative flex min-h-full flex-col`} style={style}>
       {bleed}
-      <div className={`atlas-in relative z-[1] mx-auto flex w-full flex-1 max-w-[1520px] flex-col justify-center ${gutter} pt-[88px] pb-8 md:pt-[96px] md:pb-10 ${className}`}>
+      <div className={`relative z-[1] mx-auto flex w-full flex-1 max-w-[1520px] flex-col justify-center ${gutter} pt-[88px] pb-8 md:pt-[96px] md:pb-10 ${className}`}>
         {children}
       </div>
     </div>
@@ -37,12 +37,6 @@ export function Eyebrow({ children, className = "", i = 0 }: { children: ReactNo
       <span aria-hidden="true" className="h-px w-8 bg-current" />{children}
     </span>
   );
-}
-
-/** Under a row of cards that scrolls sideways on phones (atlas.css, .atl-swipe): only shown there. */
-/** With `short`, only on short phones, under a list that becomes a swipe row there (.atl-sp-swipe). */
-export function SwipeHint({ short = false }: { short?: boolean }) {
-  return <p aria-hidden="true" className={`${short ? "atl-hint-sp" : "atl-hint"} ${label} opacity-60`}>Swipe for more →</p>;
 }
 
 export function LiveDot({ colour = "#3FA472" }: { colour?: string }) {

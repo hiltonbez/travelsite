@@ -226,22 +226,11 @@ export function Deck({
         else back();
       }
     };
-    let touch: { x: number; y: number; top: number; left: boolean; right: boolean } | null = null;
-    // A row that scrolls sideways inside a slide (cards on a phone) keeps sideways swipes until it reaches its end.
-    const sideRow = (t: EventTarget | null) => {
-      for (let n = t instanceof Element ? (t as HTMLElement) : null; n && !n.classList.contains("deck-slide"); n = n.parentElement)
-        if (n.scrollWidth > n.clientWidth + 2 && /(auto|scroll)/.test(getComputedStyle(n).overflowX)) return n;
-      return null;
-    };
+    let touch: { x: number; y: number; top: number } | null = null;
     const onStart = (e: TouchEvent) => {
       const t = e.touches[0];
       if (!t) return;
-      const row = sideRow(e.target);
-      touch = {
-        x: t.clientX, y: t.clientY, top: refs.current[atRef.current]?.scrollTop ?? 0,
-        left: !!row && row.scrollLeft > 2,
-        right: !!row && row.scrollLeft + row.clientWidth < row.scrollWidth - 2,
-      };
+      touch = { x: t.clientX, y: t.clientY, top: refs.current[atRef.current]?.scrollTop ?? 0 };
     };
     const onEnd = (e: TouchEvent) => {
       if (!touch || inField(e.target)) return;
@@ -250,8 +239,7 @@ export function Deck({
       const dx = t.clientX - touch.x;
       const dy = t.clientY - touch.y;
       const s = refs.current[atRef.current];
-      const rowMoves = dx < 0 ? touch.right : touch.left;
-      const side = Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.3 && !rowMoves;
+      const side = Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.3;
       const up = s && Math.abs(dy) > 70 && Math.abs(dy) > Math.abs(dx) * 1.3 && Math.abs(s.scrollTop - touch.top) < 2 && !canScroll(s, dy < 0);
       if (side || up) takeOver();
       if (side) dx < 0 ? atRef.current < N - 1 && go(atRef.current + 1) : back();
