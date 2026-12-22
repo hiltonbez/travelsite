@@ -99,7 +99,7 @@ export function Deck({
   const [at, setAt] = useState(0);
   const [prev, setPrev] = useState<number | null>(null);
   const [dir, setDir] = useState<1 | -1>(1);
-  const [built, setBuilt] = useState(0);
+  const [built, setBuilt] = useState(-1);
   const [ready, setReady] = useState(false);
   const [held, setHeld] = useState(!autoplay);
   const [progress, setProgress] = useState(0);
