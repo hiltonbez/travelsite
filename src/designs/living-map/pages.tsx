@@ -165,7 +165,12 @@ export function LivingMapHome() {
                 </div>
                 <B i={9}><Tag>Example figures</Tag></B>
               </div>
-              <B i={2} className="tb-house-photo"><Photo id={PHOTO.lionTree} alt="A male lion standing beside a tree" shade={false} /></B>
+              <B i={2} className="tb-house-photo">
+                <figure className="tb-photo">
+                  <video src="/videos/tamboti-lion.mp4" muted loop playsInline autoPlay preload="auto"
+                    style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+                </figure>
+              </B>
             </div>
           </Slide>
 
