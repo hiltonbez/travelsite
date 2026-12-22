@@ -27,7 +27,7 @@ function HeroVideo({ src, poster }: { src: string; poster?: string }) {
     const el = anchorRef.current;
     if (el) setPortalTarget(el.closest(".deck-root"));
   }, []);
-  useEffect(() => { if (active) ref.current?.play().catch(() => {}); }, [active]);
+  useEffect(() => { if (active && portalTarget) ref.current?.play().catch(() => {}); }, [active, portalTarget]);
   const toggle = () => { if (ref.current) { ref.current.muted = !muted; setMuted(!muted); } };
   return (
     <>
