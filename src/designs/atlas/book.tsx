@@ -1,14 +1,15 @@
 // Bookings with seat limits: group departures with live seat counters (example trips; a request reaches the agency as
 // a real enquiry), and calls with a consultant whose times and seats come live from TribeTravel.
-import { useEffect, useRef, useState, type FormEvent } from "react";
-import { CalendarClock, Check, Loader2, Users } from "lucide-react";
+import { useEffect, useState, type FormEvent } from "react";
+import { ArrowRight, CalendarClock, Check, Loader2, Users } from "lucide-react";
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { bookCall, callIcs, listSlots, type CallBooked, type Slots } from "@/lib/agency-extras";
 import { useEnquiry } from "@/lib/enquiry";
 import { rand } from "@/lib/packages";
 import { BRAND, BotTrap, FormStatus, contact, tel } from "@/designs/shared";
 import { DEPARTURES, type Departure } from "@/designs/atlas/content";
-import { Consent, ExampleTag, LiveDot} from "@/designs/atlas/parts";
-import { useInView } from "@/designs/atlas/hooks";
+import { Consent } from "@/designs/atlas/parts";
+import { reducedMotion, useOnStage } from "@/designs/atlas/hooks";
 import { btn, card, display, input, label, mono, muted } from "@/designs/atlas/theme";
 
 /** A row of seats: taken ones filled, free ones open. */
@@ -16,12 +17,12 @@ function SeatMeter({ d, left }: { d: Departure; left: number }) {
   const taken = d.seats - left;
   return (
     <div className="flex flex-col gap-2">
-      <div className="flex flex-wrap gap-1" aria-hidden="true">
+      <div className="flex flex-wrap gap-[3px]" aria-hidden="true">
         {Array.from({ length: d.seats }, (_, i) => (
-          <span key={i} className={`h-2.5 w-2.5 rounded-[4px] transition-colors duration-700 ${i < taken ? (left <= 3 ? "bg-[#F08C2E]" : "bg-[#1D6FD8]") : "border border-[#0B2340]/20 bg-white"}`} />
+          <span key={i} className={`h-2 w-2 transition-colors duration-700 ${i < taken ? (left <= 3 ? "bg-[#C29A55]" : "bg-[#0C1B2A]") : "border border-[#0C1B2A]/25"}`} />
         ))}
       </div>
-      <span className={`text-sm font-bold ${left === 0 ? "text-[#B42318]" : left <= 3 ? "text-[#8A3F00]" : "text-[#0B2340]"}`}>
+      <span className={`text-[13px] font-semibold ${left === 0 ? "text-[#566676]" : left <= 3 ? "text-[#7A5620]" : "text-[#0C1B2A]"}`}>
         {left === 0 ? "Full · waiting list open" : `${left} of ${d.seats} seats left${left <= 3 ? " · almost full" : ""}`}
       </span>
     </div>
@@ -32,9 +33,9 @@ function SeatMeter({ d, left }: { d: Departure; left: number }) {
 function useSeats() {
   const [left, setLeft] = useState(() => Object.fromEntries(DEPARTURES.map((d) => [d.id, d.left])) as Record<string, number>);
   const [just, setJust] = useState("");
-  const [ref, seen] = useInView<HTMLDivElement>(0.2);
+  const on = useOnStage(1500);
   useEffect(() => {
-    if (!seen || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!on || reducedMotion()) return;
     let n = 0;
     const id = window.setInterval(() => {
       if (document.hidden || n >= 3) return;
@@ -44,54 +45,53 @@ function useSeats() {
       setLeft((l) => ({ ...l, [d.id]: Math.max(4, l[d.id]! - 1) }));
       setJust(d.id);
       window.setTimeout(() => setJust(""), 3000);
-    }, 11000);
+    }, 9000);
     return () => clearInterval(id);
-  }, [seen]);
-  return { ref, left, just };
+  }, [on]);
+  return { left, just };
 }
 
-export function Departures() {
-  const { ref, left, just } = useSeats();
+/** The group departures: `count` of them (all by default), each opening a short seat request in a dialog. */
+export function Departures({ count = DEPARTURES.length }: { count?: number }) {
+  const { left, just } = useSeats();
   const [pick, setPick] = useState<Departure | null>(null);
-  const form = useRef<HTMLDivElement>(null);
-  const choose = (d: Departure) => {
-    setPick(d);
-    requestAnimationFrame(() => form.current?.scrollIntoView({ behavior: "smooth", block: "center" }));
-  };
+  const list = DEPARTURES.slice(0, count);
 
   return (
-    <div ref={ref} className="flex flex-col gap-6">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <span className={`flex items-center gap-2 ${label} ${muted}`}><LiveDot /> Seats update as people book</span>
-        <ExampleTag>Example departures</ExampleTag>
-      </div>
-      <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-        {DEPARTURES.map((d) => {
+    <>
+      <div className={`grid gap-4 sm:grid-cols-2 ${count > 3 ? "xl:grid-cols-3" : "lg:grid-cols-3"}`}>
+        {list.map((d, i) => {
           const l = left[d.id]!;
           return (
-            <article key={d.id} className={`flex flex-col overflow-hidden transition ${card} ${pick?.id === d.id ? "ring-3 ring-[#1D6FD8]" : ""}`}>
-              <div className="relative aspect-[16/10] overflow-hidden">
+            <article key={d.id} data-b="" style={{ ["--i" as string]: 3 + i }} className={`flex min-w-0 overflow-hidden ${card} ${count > 3 ? "flex-row" : "flex-col"}`}>
+              <div className={`atlas-zoom relative flex-none ${count > 3 ? "w-[34%]" : "h-[clamp(110px,22svh,230px)]"}`}>
                 <img src={d.image} alt={d.title} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
-                <span className={`absolute top-3 left-3 rounded-full bg-white/90 px-3 py-1.5 ${label} text-[#0B2340] backdrop-blur`}>{d.when}</span>
-                {just === d.id && <span className="atlas-pop absolute top-3 right-3 rounded-full bg-[#F08C2E] px-3 py-1.5 text-xs font-bold text-[#0B2340]">A seat was just booked</span>}
+                {just === d.id && <span className="atlas-pop absolute inset-x-0 bottom-0 bg-[#0C1B2A]/85 px-3 py-1.5 text-[11px] font-semibold text-white">A seat was just booked</span>}
               </div>
-              <div className="flex flex-1 flex-col gap-3 p-5">
-                <div className="flex flex-col gap-0.5">
-                  <h3 className={`${display} text-[22px] leading-tight`}>{d.title}</h3>
-                  <span className={`text-sm ${muted}`}>{d.nights} nights · {d.host}</span>
+              <div className="flex min-w-0 flex-1 flex-col gap-3 p-4">
+                <div className="flex flex-col gap-1">
+                  <span className={`${label} ${muted}`}>{d.when}</span>
+                  <h3 className={`${display} text-[21px] leading-tight`}>{d.title}</h3>
+                  <span className={`text-[13px] ${muted}`}>{d.nights} nights · {d.host}</span>
                 </div>
                 <SeatMeter d={d} left={l} />
-                <div className="mt-auto flex items-center justify-between gap-3 pt-2">
-                  <span className={`${mono} text-sm`}>From <b>{rand(d.from_pp)}</b> pp</span>
-                  <button type="button" onClick={() => choose(d)} className={`${btn} min-h-11 px-5 text-sm`}>{l === 0 ? "Join waiting list" : "Request seats"}</button>
+                <div className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-1">
+                  <span className={`${mono} text-[13px]`}>from <b className="font-medium">{rand(d.from_pp)}</b> pp</span>
+                  <button type="button" onClick={() => setPick(d)} className="flex min-h-10 items-center gap-1.5 text-[13px] font-semibold text-[#1F4E79] hover:text-[#0C1B2A]">
+                    {l === 0 ? "Join waiting list" : "Request seats"} <ArrowRight className="h-3.5 w-3.5" />
+                  </button>
                 </div>
               </div>
             </article>
           );
         })}
       </div>
-      <div ref={form}>{pick && <SeatRequest d={pick} left={left[pick.id]!} onClose={() => setPick(null)} />}</div>
-    </div>
+      <Dialog open={!!pick} onOpenChange={(o) => !o && setPick(null)}>
+        <DialogContent className="atlas-dialog max-h-[100svh] max-w-xl overflow-y-auto p-0 sm:max-h-[90vh]">
+          {pick && <SeatRequest key={pick.id} d={pick} left={left[pick.id]!} onClose={() => setPick(null)} />}
+        </DialogContent>
+      </Dialog>
+    </>
   );
 }
 
@@ -105,45 +105,43 @@ function SeatRequest({ d, left, onClose }: { d: Departure; left: number; onClose
   }));
   if (status.kind === "sent") {
     return (
-      <div role="status" className={`atlas-pop flex flex-col items-start gap-3 p-6 ${card}`}>
-        <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#16A34A] text-white"><Check className="h-6 w-6" /></span>
-        <b className={`${display} text-2xl`}>{left === 0 ? "You're on the waiting list." : `We're holding ${seats} ${seats === 1 ? "seat" : "seats"} for you.`}</b>
-        <p className={muted}>Your consultant confirms on WhatsApp and email within a day, with the full itinerary and price.</p>
-        <button type="button" onClick={onClose} className="text-sm font-bold text-[#1D6FD8] underline underline-offset-4">Look at other departures</button>
+      <div role="status" className="flex flex-col items-start gap-4 p-7">
+        <span className="flex h-12 w-12 items-center justify-center bg-[#0C1B2A] text-white"><Check className="h-5 w-5" /></span>
+        <DialogTitle className={`${display} text-[28px] leading-tight`}>{left === 0 ? "You're on the waiting list." : `We're holding ${seats} ${seats === 1 ? "seat" : "seats"} for you.`}</DialogTitle>
+        <DialogDescription className={muted}>Your consultant confirms on WhatsApp and email within a day, with the full itinerary and price.</DialogDescription>
+        <button type="button" onClick={onClose} className={btn}>Back to the departures</button>
       </div>
     );
   }
   const most = Math.max(1, Math.min(left || 6, 8));
   return (
-    <form onSubmit={onSubmit} className={`atlas-pop grid gap-4 p-5 sm:p-7 ${card}`}>
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div className="flex flex-col">
-          <span className={`${label} text-[#1D6FD8]`}>{left === 0 ? "Waiting list" : "Request seats"}</span>
-          <b className={`${display} text-2xl`}>{d.title} · {d.when}</b>
-        </div>
-        <button type="button" onClick={onClose} className={`min-h-11 rounded-full px-4 text-sm font-bold ${muted} hover:bg-[#EEF5FE]`}>Cancel</button>
+    <form onSubmit={onSubmit} className="flex flex-col gap-5 p-6 sm:p-7">
+      <div className="flex flex-col gap-1 pr-8">
+        <span className={`${label} text-[#8A6428]`}>{left === 0 ? "Waiting list" : "Request seats"} · {d.when}</span>
+        <DialogTitle className={`${display} text-[28px] leading-tight`}>{d.title}</DialogTitle>
+        <DialogDescription className={`text-sm ${muted}`}>{d.nights} nights · {d.host} · from {rand(d.from_pp)} pp</DialogDescription>
       </div>
       <fieldset className="flex flex-col gap-2">
-        <legend className="mb-2 text-sm font-semibold">How many seats?</legend>
-        <div className="flex flex-wrap gap-2">
+        <legend className={`${label} mb-2 ${muted}`}>How many seats?</legend>
+        <div className="flex flex-wrap gap-1.5">
           {Array.from({ length: most }, (_, i) => i + 1).map((n) => (
             <button key={n} type="button" aria-pressed={seats === n} onClick={() => setSeats(n)}
-              className={`flex h-11 w-11 items-center justify-center rounded-full border text-sm font-bold transition ${seats === n ? "border-[#1D6FD8] bg-[#1D6FD8] text-white" : "border-[#0B2340]/12 bg-white hover:border-[#1D6FD8]"}`}>{n}</button>
+              className={`flex h-11 w-11 items-center justify-center border text-sm font-semibold transition-colors ${seats === n ? "border-[#0C1B2A] bg-[#0C1B2A] text-white" : "border-[#0C1B2A]/15 hover:border-[#0C1B2A]/50"}`}>{n}</button>
           ))}
         </div>
       </fieldset>
-      <div className="grid gap-3 sm:grid-cols-3">
-        <label className="grid gap-1 text-sm font-semibold">Name<input name="name" required autoComplete="name" className={input} /></label>
-        <label className="grid gap-1 text-sm font-semibold">Email<input name="email" type="email" required autoComplete="email" className={input} /></label>
-        <label className="grid gap-1 text-sm font-semibold">Mobile<input name="phone" type="tel" autoComplete="tel" className={input} /></label>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <label className="flex flex-col gap-1"><span className={`${label} ${muted}`}>Name</span><input name="name" required autoComplete="name" className={input} /></label>
+        <label className="flex flex-col gap-1"><span className={`${label} ${muted}`}>Email</span><input name="email" type="email" required autoComplete="email" className={input} /></label>
+        <label className="flex flex-col gap-1 sm:col-span-2"><span className={`${label} ${muted}`}>Mobile (optional)</span><input name="phone" type="tel" autoComplete="tel" className={input} /></label>
       </div>
       <Consent />
       <BotTrap />
       <div className="flex flex-wrap items-center gap-4">
         <button type="submit" disabled={sending} className={btn}><Users className="h-4 w-4" /> {sending ? "Sending…" : left === 0 ? "Join the waiting list" : `Hold ${seats} ${seats === 1 ? "seat" : "seats"}`}</button>
-        <span className={`text-sm ${muted}`}>{rand(d.from_pp * seats)} for {seats}, from. No payment now.</span>
+        <span className={`text-[13px] ${muted}`}>{rand(d.from_pp * seats)} for {seats}, from. No payment now.</span>
       </div>
-      <FormStatus status={status} className="font-semibold" />
+      <FormStatus status={status} className="font-semibold text-[#9B2C2C]" />
     </form>
   );
 }
@@ -194,13 +192,13 @@ export function CallSlots() {
     return URL.createObjectURL(new Blob([callIcs(c, `Call with ${BRAND.name}`)], { type: "text/calendar" }));
   }
 
-  const on = "border-[#1D6FD8] bg-[#1D6FD8] text-white";
-  const off = "border-[#0B2340]/12 bg-white hover:border-[#1D6FD8]";
+  const on = "border-[#0C1B2A] bg-[#0C1B2A] text-white";
+  const off = "border-[#0C1B2A]/15 bg-white hover:border-[#0C1B2A]/50";
   return (
     <div className={`min-w-0 p-5 sm:p-7 ${card}`}>
       {booked ? (
         <div className="atlas-pop flex flex-col items-start gap-4">
-          <span className="flex h-14 w-14 items-center justify-center rounded-full bg-[#16A34A] text-white"><Check className="h-7 w-7" /></span>
+          <span className="flex h-12 w-12 items-center justify-center bg-[#0C1B2A] text-white"><Check className="h-5 w-5" /></span>
           <h3 className={`${display} text-3xl leading-tight`}>You're booked for {booked.label}.</h3>
           <p className={muted}>A {booked.minutes}-minute call. Your consultant has been told and will call you then.</p>
           <a href={calendarLink(booked)} download="call.ics" className={btn}><CalendarClock className="h-4 w-4" /> Add to my calendar</a>
@@ -210,7 +208,7 @@ export function CallSlots() {
       ) : typeof slots === "string" || days.length === 0 ? (
         <p className={muted}>
           {typeof slots === "string" ? slots : "There are no times open in the next two weeks."} Our number is{" "}
-          <a href={tel} className="font-bold text-[#1D6FD8]">{contact.phoneDisplay}</a>.
+          <a href={tel} className="font-semibold text-[#1F4E79]">{contact.phoneDisplay}</a>.
         </p>
       ) : (
         <div className="flex flex-col gap-6">
@@ -219,7 +217,7 @@ export function CallSlots() {
               const full = d.slots.every((s) => s.left === 0);
               return (
                 <button key={d.date} type="button" role="tab" aria-selected={i === day} onClick={() => { setDay(i); setPick(null); }}
-                  className={`flex min-h-14 flex-none flex-col items-center justify-center rounded-2xl border px-4 text-sm transition ${i === day ? on : off} ${full && i !== day ? "opacity-50" : ""}`}>
+                  className={`flex min-h-14 flex-none flex-col items-center justify-center border px-4 text-sm transition ${i === day ? on : off} ${full && i !== day ? "opacity-50" : ""}`}>
                   <b>{d.label.split(" ")[0]}</b>
                   <span className={`${mono} text-xs`}>{d.label.split(" ").slice(1).join(" ")}</span>
                 </button>
@@ -227,24 +225,24 @@ export function CallSlots() {
             })}
           </div>
           {dayFull && nextFree && (
-            <p className="flex flex-wrap items-center gap-2 rounded-2xl bg-[#FFF3E0] px-4 py-3 text-sm">
+            <p className="flex flex-wrap items-center gap-2 border-l-2 border-[#C29A55] bg-[#F4F1EA] px-4 py-3 text-sm">
               This day is fully booked. Next free time: <b>{nextFree.slice(11)} on {days.find((d) => d.date === nextFree.slice(0, 10))?.label}</b>
-              <button type="button" onClick={() => goTo(nextFree)} className="min-h-11 font-bold text-[#1D6FD8] underline underline-offset-4">Pick it</button>
+              <button type="button" onClick={() => goTo(nextFree)} className="min-h-11 font-semibold text-[#1F4E79] underline underline-offset-4">Pick it</button>
             </p>
           )}
           <div className="grid grid-cols-3 gap-2 sm:grid-cols-4" role="radiogroup" aria-label="Time">
             {today?.slots.map((s) => (
               <button key={s.start} type="button" role="radio" aria-checked={pick === s.start} disabled={s.left === 0} onClick={() => setPick(s.start)}
-                className={`flex min-h-14 flex-col items-center justify-center rounded-2xl border ${mono} text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-40 ${pick === s.start ? on : off}`}>
+                className={`flex min-h-12 flex-col items-center justify-center border ${mono} text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-40 ${pick === s.start ? on : off}`}>
                 {s.time}
                 <span className="text-[10px] font-normal tracking-wide">{s.left === 0 ? "Full" : `${s.left} ${s.left === 1 ? "seat" : "seats"}`}</span>
               </button>
             ))}
           </div>
-          {error && <p role="alert" className="text-sm font-semibold text-[#B42318]">{error}</p>}
+          {error && <p role="alert" className="text-sm font-semibold text-[#9B2C2C]">{error}</p>}
           {pick && (
-            <form onSubmit={onSubmit} className="atlas-pop grid gap-3 border-t border-[#0B2340]/8 pt-6">
-              <p className={`text-sm ${muted}`}>Your call: <b className="text-[#0B2340]">{today?.label} at {pick.slice(11)}</b> ({typeof slots === "object" ? slots.minutes : 30} minutes)</p>
+            <form onSubmit={onSubmit} className="atlas-pop grid gap-3 border-t border-[#0C1B2A]/8 pt-5">
+              <p className={`text-sm ${muted}`}>Your call: <b className="text-[#0C1B2A]">{today?.label} at {pick.slice(11)}</b> ({typeof slots === "object" ? slots.minutes : 30} minutes)</p>
               <div className="grid gap-3 sm:grid-cols-2">
                 <input name="name" required autoComplete="name" placeholder="Your name" aria-label="Your name" className={input} />
                 <input name="phone" type="tel" required autoComplete="tel" placeholder="Mobile number" aria-label="Mobile number" className={input} />

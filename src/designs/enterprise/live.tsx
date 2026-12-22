@@ -1,6 +1,7 @@
-// Stop 1: live supplier packages (Beachcomber, bookable; Thompsons, enquire), straight from TribeTravel.
+// Live supplier packages (Beachcomber: live rates, book online; Thompsons: live packages, enquire), straight from
+// TribeTravel, four at a time on one slide.
 import { useEffect, useState, type ReactNode } from "react";
-import { ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import resort1 from "@/assets/resort-1.jpg";
 import resort2 from "@/assets/resort-2.jpg";
 import resort3 from "@/assets/resort-3.jpg";
@@ -14,8 +15,8 @@ import { useEnquiry } from "@/lib/enquiry";
 import { listPackages, rand, type Package } from "@/lib/packages";
 import { getHoliday, listHolidays, type Holiday, type HolidayFull } from "@/lib/thompsons";
 import { BotTrap, FormStatus, media } from "@/designs/shared";
-import { Consent, LiveDot, StopLabel } from "@/designs/enterprise/parts";
-import { PACKAGE_EVENT, btn, display, ghost, gutter, h2, input, label, mono, orange, panel, soft } from "@/designs/enterprise/theme";
+import { Consent, Eyebrow, LiveDot, Mask } from "@/designs/enterprise/parts";
+import { PACKAGE_EVENT, brass, btn, h2, inputBox, label, serif, soft } from "@/designs/enterprise/theme";
 
 /** Beach and resort photos (Unsplash) for Beachcomber hotels that come without a photo of their own. */
 const RESORTS = [resort1, resort2, resort3, resort4, resort5, resort6, resort7];
@@ -27,14 +28,19 @@ function variedPhotos(images: string[]) {
   return images.map((img, i) => (img && images.indexOf(img) === i ? img : RESORTS[next++ % RESORTS.length]));
 }
 
-export function LiveSuppliers() {
-  const [tab, setTab] = useState<"beachcomber" | "thompsons">("beachcomber");
+type Card = { key: string; open: () => void; image: string | undefined; alt: string; tag: string; live: boolean; where: string; name: string; detail: string; price: string; action: string };
+
+const PER = 4;
+
+export function LiveSuppliers({ n = "02", initial = "beachcomber", title = ["Live rates.", <em key="e" className="text-[#D6C09A]">Confirmed online.</em>] }: { n?: string; initial?: "beachcomber" | "thompsons"; title?: ReactNode[] }) {
+  const [tab, setTab] = useState<"beachcomber" | "thompsons">(initial);
   // null while loading; "error" when TribeTravel couldn't be reached (not the same as nothing to show)
   const [packages, setPackages] = useState<Package[] | "error" | null>(null);
   const [minDays, setMinDays] = useState(10);
   const [holidays, setHolidays] = useState<Holiday[] | "error" | null>(null);
   const [book, setBook] = useState<Package | null>(null);
   const [holiday, setHoliday] = useState<Holiday | null>(null);
+  const [page, setPage] = useState(0);
 
   useEffect(() => {
     listPackages().then((r) => { setPackages(r.packages); setMinDays(r.min_days_ahead || 10); }).catch(() => setPackages("error"));
@@ -55,8 +61,23 @@ export function LiveSuppliers() {
     window.addEventListener(PACKAGE_EVENT, open);
     return () => window.removeEventListener(PACKAGE_EVENT, open);
   }, [packages, holidays]);
+  useEffect(() => setPage(0), [tab]);
+
   const photos = variedPhotos(Array.isArray(packages) ? packages.map((p) => p.image) : []);
-  const unreachable = "We couldn't load live rates just now. Please try again in a moment, or ask our concierge.";
+  const unreachable = "Live rates couldn't be loaded just now. Please try again in a moment, or ask the concierge.";
+  const list = tab === "beachcomber" ? packages : holidays;
+  const cards: Card[] | null = !Array.isArray(list) ? null : tab === "beachcomber"
+    ? (packages as Package[]).map((p, i) => ({
+      key: p.id, open: () => setBook(p), image: photos[i], alt: p.hotel, tag: "Live rate", live: true, where: `${p.star} · ${p.location}`, name: p.hotel,
+      detail: `${p.nights} nights · ${p.board}`, price: `From ${rand(p.from_pp, p.currency)} pp`, action: "Check dates",
+    }))
+    : (holidays as Holiday[]).map((h, i) => ({
+      key: h.id, open: () => setHoliday(h), image: h.image || [media.safari, media.islands, media.cities, media.cruises][i % 4], alt: h.name,
+      tag: h.hot_deal ? "Featured" : "Live package", live: false, where: h.destination, name: h.name, detail: `${h.nights} nights${h.board ? ` · ${h.board}` : ""}`,
+      price: h.from_pp ? `From ${rand(h.from_pp, h.currency)} pp` : "Price on request", action: "Enquire",
+    }));
+  const pages = cards ? Math.max(1, Math.ceil(cards.length / PER)) : 1;
+  const shown = cards ? cards.slice(page * PER, page * PER + PER) : [];
 
   const tabs: [typeof tab, string, string][] = [
     ["beachcomber", "Beachcomber", "Live rates · book online"],
@@ -64,77 +85,73 @@ export function LiveSuppliers() {
   ];
 
   return (
-    <section id="live" data-stop className={`relative z-10 flex scroll-mt-20 flex-col gap-10 ${gutter} py-24 md:py-28`}>
+    <div className="flex min-h-full flex-col gap-[clamp(20px,4vh,40px)]">
       <div className="flex flex-wrap items-end justify-between gap-8">
-        <div className="flex max-w-[680px] flex-col gap-4">
-          <StopLabel><LiveDot /> Stop 1 · Live from our suppliers</StopLabel>
-          <h2 className={h2}>Real rooms. Real prices. <span className={orange}>Right now.</span></h2>
-          <p className={`text-lg leading-relaxed ${soft}`}>
-            Packages come straight from our suppliers' systems through TribeTravel. Check availability for your dates and request your holiday in a few taps.
+        <div className="flex max-w-[640px] flex-col gap-5">
+          <Eyebrow n={n}>Live from our suppliers</Eyebrow>
+          <Mask className={h2} lines={title} />
+          <p data-b="" style={{ ["--i" as string]: 2 }} className={`max-w-[52ch] text-[15.5px] leading-relaxed ${soft}`}>
+            Rooms and prices come straight from the suppliers' systems through TribeTravel. Choose your dates, see what is free and confirm in a few steps.
           </p>
         </div>
-        <div role="tablist" aria-label="Supplier" className="flex flex-wrap gap-2 rounded-[20px] border border-[#EDE6D8]/12 bg-[#0B1424] p-1.5">
+        <div data-b="" style={{ ["--i" as string]: 3 }} role="tablist" aria-label="Supplier" className="flex border border-[#ECE6DA]/14">
           {tabs.map(([key, name, line]) => (
             <button key={key} type="button" role="tab" aria-selected={tab === key} onClick={() => setTab(key)}
-              className={`flex min-h-14 flex-col items-start justify-center rounded-2xl px-5 py-2 text-left transition ${tab === key ? "bg-[#FF6A2E] text-[#0B1424]" : "hover:bg-[#EDE6D8]/8"}`}>
-              <span className="text-sm font-bold">{name}</span>
-              <span className={`${mono} text-[11px] ${tab === key ? "text-[#0B1424]/75" : soft}`}>{line}</span>
+              className={`flex min-h-14 flex-col items-start justify-center px-5 py-2 text-left transition-colors duration-500 ${tab === key ? "bg-[#ECE6DA] text-[#0C1016]" : "hover:bg-[#ECE6DA]/[.05]"}`}>
+              <span className="text-[13px] font-semibold">{name}</span>
+              <span className={`text-[11px] tracking-[0.04em] ${tab === key ? "text-[#0C1016]/65" : soft}`}>{line}</span>
             </button>
           ))}
         </div>
       </div>
 
-      {tab === "beachcomber" && (
-        packages === null ? <CardSkeletons /> : packages === "error" ? <Empty text={unreachable} /> : packages.length === 0 ? (
-          <Empty text="Online booking isn't switched on for this site yet. In TribeTravel, turn on Website packages and your Beachcomber rates appear here, live." />
+      <div data-b="" style={{ ["--i" as string]: 4 }} className="flex flex-1 flex-col gap-5">
+        {list === null ? <CardSkeletons /> : list === "error" ? <Empty text={unreachable} /> : cards && cards.length === 0 ? (
+          <Empty text={tab === "beachcomber"
+            ? "Online booking isn't switched on for this site yet. In TribeTravel, turn on Website packages and the Beachcomber rates appear here, live."
+            : "Connect the Thompsons Holidays login in TribeTravel and the Thompsons packages appear here, live, with their per-person prices."} />
         ) : (
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {packages.map((p, i) => (
-              <TicketCard key={p.id} onClick={() => setBook(p)} image={photos[i]} alt={p.hotel}
-                badge={<><LiveDot /> Live rate</>} where={`${p.star} · ${p.location}`} name={p.hotel} detail={`${p.nights} nights · ${p.board}`}
-                price={`From ${rand(p.from_pp, p.currency)} pp`} action="Check dates" />
-            ))}
+          <div key={`${tab}-${page}`} className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {shown.map((c, i) => <TicketCard key={c.key} c={c} i={i} />)}
           </div>
-        )
-      )}
-
-      {tab === "thompsons" && (
-        holidays === null ? <CardSkeletons /> : holidays === "error" ? <Empty text={unreachable} /> : holidays.length === 0 ? (
-          <Empty text="Connect your Thompsons Holidays login in TribeTravel and your Thompsons packages appear here, live, with their per-person prices." />
-        ) : (
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {holidays.map((h, i) => (
-              <TicketCard key={h.id} onClick={() => setHoliday(h)} image={h.image || [media.safari, media.islands, media.cities, media.cruises][i % 4]} alt={h.name}
-                badge={h.hot_deal ? "Hot deal" : null} where={h.destination} name={h.name} detail={`${h.nights} nights${h.board ? ` · ${h.board}` : ""}`}
-                price={h.from_pp ? `From ${rand(h.from_pp, h.currency)} pp` : "Ask for a price"} action="Ask" />
-            ))}
+        )}
+        {cards && cards.length > PER && (
+          <div className="flex items-center justify-between gap-4">
+            <span className={`text-[12px] tracking-[0.08em] tabular-nums ${soft}`}>{String(page + 1).padStart(2, "0")} / {String(pages).padStart(2, "0")} · {cards.length} packages</span>
+            <div className="flex gap-2">
+              <button type="button" aria-label="Previous packages" disabled={page === 0} onClick={() => setPage((p) => p - 1)}
+                className="flex h-11 w-11 items-center justify-center border border-[#ECE6DA]/25 transition-colors hover:border-[#D6C09A] disabled:opacity-30"><ArrowLeft className="h-4 w-4" strokeWidth={1.5} /></button>
+              <button type="button" aria-label="More packages" disabled={page >= pages - 1} onClick={() => setPage((p) => p + 1)}
+                className="flex h-11 w-11 items-center justify-center border border-[#ECE6DA]/25 transition-colors hover:border-[#D6C09A] disabled:opacity-30"><ArrowRight className="h-4 w-4" strokeWidth={1.5} /></button>
+            </div>
           </div>
-        )
-      )}
+        )}
+      </div>
 
-      <BookingDialog pkg={book} minDays={minDays} onClose={() => setBook(null)} className="d-route-dialog sm:rounded-3xl" />
+      <BookingDialog pkg={book} minDays={minDays} onClose={() => setBook(null)} className="ent-dialog" />
       <HolidayDialog holiday={holiday} onClose={() => setHoliday(null)} />
-    </section>
+    </div>
   );
 }
 
-/** A package as a ticket: the photo on top, the details and price below a perforation. */
-export function TicketCard({ onClick, image, alt, badge, where, name, detail, price, action }: {
-  onClick: () => void; image: string | undefined; alt: string; badge: ReactNode; where: string; name: string; detail: string; price: string; action: string;
-}) {
+/** A package: the photo, then the facts under a hairline. */
+function TicketCard({ c, i }: { c: Card; i: number }) {
   return (
-    <button type="button" onClick={onClick} className={`d-zoom group flex flex-col overflow-hidden text-left transition hover:-translate-y-1 hover:border-[#FF6A2E]/60 ${panel}`}>
-      <span className="relative block aspect-[4/3] overflow-hidden">
-        <img src={image} alt={alt} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
-        {badge && <span className={`absolute top-3 left-3 flex items-center gap-2 rounded-full bg-[#0B1424]/75 px-3 py-1.5 ${label} text-[#EDE6D8] backdrop-blur`}>{badge}</span>}
+    <button type="button" onClick={c.open} style={{ animationDelay: `${i * 90}ms` }}
+      className="d-rise ent-zoom group flex flex-col border border-[#ECE6DA]/12 bg-[#0E131B] text-left transition-colors duration-500 hover:border-[#B8996A]/60">
+      <span className="relative block aspect-[16/11] overflow-hidden">
+        <img src={c.image} alt={c.alt} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+        <span className={`absolute top-3 left-3 flex items-center gap-2 bg-[#080B10]/75 px-2.5 py-1.5 ${label} !text-[9.5px] text-[#ECE6DA] backdrop-blur`}>
+          {c.live && <LiveDot />}{c.tag}
+        </span>
       </span>
-      <span className="flex flex-1 flex-col gap-1.5 border-t-2 border-dashed border-[#EDE6D8]/15 p-5">
-        <span className={`${label} ${orange}`}>{where}</span>
-        <span className="text-xl leading-tight font-semibold">{name}</span>
-        <span className={`text-sm ${soft}`}>{detail}</span>
-        <span className="mt-auto flex items-center justify-between gap-2 pt-3">
-          <span className={`${mono} text-sm font-semibold`}>{price}</span>
-          <span className={`flex items-center gap-1 text-sm font-semibold ${orange}`}>{action} <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" /></span>
+      <span className="flex flex-1 flex-col gap-1.5 p-5">
+        <span className={`text-[11px] tracking-[0.08em] uppercase ${soft}`}>{c.where}</span>
+        <span className={`${serif} text-[24px] leading-[1.05]`}>{c.name}</span>
+        <span className={`text-[13px] ${soft}`}>{c.detail}</span>
+        <span className="mt-auto flex items-center justify-between gap-2 border-t border-[#ECE6DA]/10 pt-3">
+          <span className="text-[13.5px] font-semibold tabular-nums">{c.price}</span>
+          <span className={`flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.16em] uppercase ${brass}`}>{c.action} <ArrowRight className="h-3.5 w-3.5 transition-transform duration-500 group-hover:translate-x-1" /></span>
         </span>
       </span>
     </button>
@@ -144,13 +161,13 @@ export function TicketCard({ onClick, image, alt, badge, where, name, detail, pr
 function CardSkeletons() {
   return (
     <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4" aria-label="Loading live packages">
-      {[0, 1, 2, 3].map((i) => <div key={i} className="aspect-[4/5] animate-pulse rounded-[22px] bg-[#EDE6D8]/8" />)}
+      {[0, 1, 2, 3].map((i) => <div key={i} className="aspect-[4/5] animate-pulse bg-[#ECE6DA]/[.05]" />)}
     </div>
   );
 }
 
 function Empty({ text }: { text: string }) {
-  return <p className={`rounded-[22px] border border-dashed border-[#EDE6D8]/25 bg-[#0B1424] p-8 text-center ${soft}`}>{text}</p>;
+  return <p className={`border border-dashed border-[#ECE6DA]/20 p-8 text-center text-[15px] ${soft}`}>{text}</p>;
 }
 
 /** One Thompsons holiday in full, and "ask about it" straight into Tribe's enquiries. */
@@ -165,34 +182,34 @@ function HolidayDialog({ holiday, onClose }: { holiday: Holiday | null; onClose:
 
   return (
     <Dialog open={!!holiday} onOpenChange={(o) => !o && onClose()}>
-      <DialogContent className="d-route-dialog max-h-[100svh] max-w-2xl overflow-y-auto p-0 sm:max-h-[90vh] sm:rounded-3xl">
+      <DialogContent className="ent-dialog max-h-[100svh] max-w-2xl overflow-y-auto p-0 sm:max-h-[90vh]">
         {holiday && (
           <div>
-            <div className="relative h-48 overflow-hidden">
+            <div className="relative h-52 overflow-hidden">
               <img src={holiday.image || media.safari} alt="" className="absolute inset-0 h-full w-full object-cover" />
-              <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent,rgba(11,20,36,.9))]" />
-              <div className="absolute inset-x-6 bottom-4">
-                <DialogTitle className={`${display} text-3xl leading-none`}>{holiday.name}</DialogTitle>
-                <DialogDescription className={`mt-2 ${label} text-[#EDE6D8]/85`}>{holiday.destination} · {holiday.nights} nights{holiday.from_pp ? ` · from ${rand(holiday.from_pp, holiday.currency)} pp` : ""}</DialogDescription>
+              <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent,rgba(8,11,16,.92))]" />
+              <div className="absolute inset-x-6 bottom-5">
+                <DialogTitle className={`${serif} text-4xl leading-none`}>{holiday.name}</DialogTitle>
+                <DialogDescription className={`mt-2 ${label} text-[#ECE6DA]/80`}>{holiday.destination} · {holiday.nights} nights{holiday.from_pp ? ` · from ${rand(holiday.from_pp, holiday.currency)} pp` : ""}</DialogDescription>
               </div>
             </div>
             <div className="grid gap-5 p-6">
               {holiday.strapline && <p className={`text-[15px] leading-relaxed ${soft}`}>{holiday.strapline}</p>}
-              {holiday.inclusions.length > 0 && <p className={`text-sm ${soft}`}><b className="text-[#EDE6D8]">Includes:</b> {holiday.inclusions.join(" · ")}</p>}
+              {holiday.inclusions.length > 0 && <p className={`text-sm ${soft}`}><b className="text-[#ECE6DA]">Includes:</b> {holiday.inclusions.join(" · ")}</p>}
               {full?.days?.length ? (
-                <ol className="grid gap-2 border-l-2 border-[#FF6A2E] pl-4">
+                <ol className="grid gap-2 border-l border-[#B8996A] pl-4">
                   {full.days.slice(0, 8).map((d, i) => (
-                    <li key={i} className="text-sm"><b className={mono}>Day {i + 1}</b> <span className={soft}>{d.items.join(" · ")}</span></li>
+                    <li key={i} className="text-sm"><b className="tabular-nums">Day {i + 1}</b> <span className={soft}>{d.items.join(" · ")}</span></li>
                   ))}
                 </ol>
               ) : null}
-              <form onSubmit={onSubmit} className="grid gap-3 rounded-2xl border border-[#EDE6D8]/12 bg-[#0B1424] p-5">
-                <b className="text-lg">Ask about this holiday</b>
+              <form onSubmit={onSubmit} className="grid gap-3 border border-[#ECE6DA]/12 p-5">
+                <b className={`${serif} text-2xl`}>Ask about this holiday</b>
                 <div className="grid gap-3 sm:grid-cols-2">
-                  <label className="grid gap-1 text-sm font-semibold">Name<input name="name" required autoComplete="name" className={input} /></label>
-                  <label className="grid gap-1 text-sm font-semibold">Email<input type="email" name="email" required autoComplete="email" className={input} /></label>
+                  <label className="grid gap-1 text-[13px] font-semibold">Name<input name="name" required autoComplete="name" className={inputBox} /></label>
+                  <label className="grid gap-1 text-[13px] font-semibold">Email<input type="email" name="email" required autoComplete="email" className={inputBox} /></label>
                 </div>
-                <label className="grid gap-1 text-sm font-semibold">When would you like to go?<input name="travel_dates" placeholder="April 2027, 2 adults" className={input} /></label>
+                <label className="grid gap-1 text-[13px] font-semibold">When would you like to go?<input name="travel_dates" placeholder="April 2027, 2 adults" className={inputBox} /></label>
                 <Consent />
                 <BotTrap />
                 <button type="submit" disabled={sending} className={btn}>{sending ? "Sending…" : "Send to my consultant"}</button>

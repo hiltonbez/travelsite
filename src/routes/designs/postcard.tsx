@@ -1,21 +1,28 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ConceptPage } from "@/designs/studio";
-import studioCss from "@/designs/studio/studio.css?url";
-import { CONCEPTS } from "@/designs/studio/concepts";
+import { PostcardSite } from "@/designs/postcard";
+import postcardCss from "@/designs/postcard/postcard.css?url";
 
 export const Route = createFileRoute("/designs/postcard")({
   head: () => ({
     meta: [
-      { title: "Postcard — TribeTravel Design Collection" },
-      { name: "description", content: CONCEPTS.find((c) => c.id === "postcard")!.rationale },
+      { title: "Postcard — coastal holidays, personally planned | webdev.aifundi.io sample site" },
+      {
+        name: "description",
+        content:
+          "Postcard is a timeless coastal travel site: coasts by month, featured holidays, live supplier packages, a plan-by-postcard planner and an AI concierge. A webdev.aifundi.io sample design.",
+      },
+      { property: "og:title", content: "Postcard — a webdev.aifundi.io sample travel site" },
     ],
     links: [
-      { rel: "stylesheet", href: studioCss },
+      { rel: "stylesheet", href: postcardCss },
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://images.unsplash.com" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700&family=Bodoni+Moda:ital,wght@0,400;0,500;1,400;1,500&family=Outfit:wght@400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..500;1,6..96,400..500&family=Jost:wght@400;500&family=DM+Mono:wght@400&display=swap",
       },
+      { rel: "preload", as: "image", href: "/images/studio/postcard-editorial.webp" },
     ],
   }),
-  component: () => <ConceptPage id="postcard" />,
+  component: PostcardSite,
 });

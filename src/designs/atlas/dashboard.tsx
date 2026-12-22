@@ -1,24 +1,24 @@
 // "Behind the counter": the agency's custom dashboard and advanced reporting from TribeTravel, shown to the visitor.
-// KPI tiles count up, charts build as they scroll into view, and the client and supplier lists keep moving like the
-// real thing. Every figure is example data and says so; nothing here is read from TribeTravel.
+// KPI tiles count up, charts build when their slide arrives, and the client and supplier lists keep moving like the
+// real thing while they are on screen. Every figure is example data and says so; nothing here is read from TribeTravel.
 // Charts are hand-drawn SVG: the prerendered page shows them complete; once the script runs they are "armed"
-// (collapsed) and build when they come into view (atlas.css, .atlas-build).
+// (collapsed) and build when their slide arrives (atlas.css, .atlas-build).
 import { useEffect, useState, type ReactNode } from "react";
 import { ArrowUpRight, Building2, Download, RefreshCw, UserRound } from "lucide-react";
 import { BY_DESTINATION, BY_SOURCE, CLIENTS, FUNNEL, KPIS, MONTHLY, SUPPLIERS, WEEKLY, type Client } from "@/designs/atlas/content";
 import { CountUp, ExampleTag, LiveDot} from "@/designs/atlas/parts";
-import { useInView } from "@/designs/atlas/hooks";
+import { reducedMotion, useOnStage } from "@/designs/atlas/hooks";
 import { card, display, label, mono, muted } from "@/designs/atlas/theme";
 
-/** A chart's frame, which collapses on load and builds when it scrolls into view. */
+/** A chart's frame, which collapses on load and builds each time its slide arrives. */
 function Build({ title, note, children, className = "" }: { title: string; note?: string; children: ReactNode; className?: string }) {
-  const [ref, seen] = useInView<HTMLDivElement>(0.3);
+  const on = useOnStage(500);
   const [armed, setArmed] = useState(false);
   useEffect(() => setArmed(true), []);
   return (
-    <div ref={ref} data-armed={armed} data-built={seen} className={`atlas-build flex min-w-0 flex-col gap-4 p-5 ${card} ${className}`}>
-      <div className="flex items-baseline justify-between gap-3">
-        <b className="text-[15px]">{title}</b>
+    <div data-armed={armed} data-built={on} className={`atlas-build flex min-w-0 flex-col gap-4 p-5 ${card} ${className}`}>
+      <div className="flex items-baseline justify-between gap-3 border-b border-[#0C1B2A]/8 pb-3">
+        <b className="text-[14px] font-semibold">{title}</b>
         {note && <span className={`${mono} text-[11px] ${muted}`}>{note}</span>}
       </div>
       {children}
@@ -28,13 +28,12 @@ function Build({ title, note, children, className = "" }: { title: string; note?
 
 export function Kpis() {
   return (
-    <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-      {KPIS.map((k, i) => (
-        <div key={k.name} className={`relative flex flex-col gap-1 overflow-hidden p-5 ${card}`}>
-          <span aria-hidden="true" className="absolute -top-10 -right-10 h-28 w-28 rounded-full opacity-25 blur-2xl" style={{ background: ["#1D6FD8", "#0E9FAE", "#6A52E8", "#FFB547"][i] }} />
+    <div className="grid grid-cols-2 gap-px bg-[#0C1B2A]/10 lg:grid-cols-4">
+      {KPIS.map((k) => (
+        <div key={k.name} className="flex flex-col gap-2 bg-white p-5">
           <span className={`${label} ${muted}`}>{k.name}</span>
-          <b className={`${display} text-[clamp(30px,4vw,46px)] leading-none`}><CountUp value={k.value} prefix={k.prefix} suffix={k.suffix} decimals={k.decimals} /></b>
-          <span className="text-xs font-semibold text-[#15803D]">{k.change}</span>
+          <b className={`${display} text-[clamp(30px,3.6vw,50px)] leading-none`}><CountUp value={k.value} prefix={k.prefix} suffix={k.suffix} decimals={k.decimals} /></b>
+          <span className="text-xs font-semibold text-[#2E7D79]">{k.change}</span>
         </div>
       ))}
     </div>
@@ -48,14 +47,14 @@ function WeeklyLine() {
   const line = pts.map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`).join(" ");
   const last = pts[pts.length - 1]!;
   return (
-    <svg viewBox={`0 0 ${w} ${h + 4}`} role="img" aria-label={`Enquiries per week, last 12 weeks: ${WEEKLY.join(", ")}`} className="h-36 w-full overflow-visible">
+    <svg viewBox={`0 0 ${w} ${h + 4}`} role="img" aria-label={`Enquiries per week, last 12 weeks: ${WEEKLY.join(", ")}`} className="h-32 w-full overflow-visible">
       <defs>
-        <linearGradient id="atlas-area" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#1D6FD8" stopOpacity=".25" /><stop offset="1" stopColor="#1D6FD8" stopOpacity="0" /></linearGradient>
+        <linearGradient id="atlas-area" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#1F4E79" stopOpacity=".18" /><stop offset="1" stopColor="#1F4E79" stopOpacity="0" /></linearGradient>
       </defs>
-      {[0.25, 0.5, 0.75].map((f) => <line key={f} x1="0" x2={w} y1={h * f} y2={h * f} stroke="#0B2340" strokeOpacity=".06" />)}
+      {[0.25, 0.5, 0.75].map((f) => <line key={f} x1="0" x2={w} y1={h * f} y2={h * f} stroke="#0C1B2A" strokeOpacity=".06" />)}
       <path className="atlas-fade" d={`${line} L${w} ${h} L0 ${h} Z`} fill="url(#atlas-area)" />
-      <path className="atlas-draw" d={line} pathLength={1} fill="none" stroke="#1D6FD8" strokeWidth="2.5" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
-      <circle className="atlas-fade" cx={last[0]} cy={last[1]} r="5" fill="#FFB547" stroke="#fff" strokeWidth="2" />
+      <path className="atlas-draw" d={line} pathLength={1} fill="none" stroke="#0C1B2A" strokeWidth="1.8" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
+      <circle className="atlas-fade" cx={last[0]} cy={last[1]} r="4.5" fill="#C29A55" stroke="#fff" strokeWidth="2" />
     </svg>
   );
 }
@@ -64,11 +63,11 @@ function WeeklyLine() {
 function MonthlyBars() {
   const max = Math.max(...MONTHLY.map(([, v]) => v));
   return (
-    <div className="flex h-40 items-end gap-3" role="img" aria-label={`Booked value by month: ${MONTHLY.map(([m, v]) => `${m} R${v}m`).join(", ")}`}>
+    <div className="flex h-36 items-end gap-3" role="img" aria-label={`Booked value by month: ${MONTHLY.map(([m, v]) => `${m} R${v}m`).join(", ")}`}>
       {MONTHLY.map(([m, v], i) => (
         <div key={m} className="flex h-full flex-1 flex-col items-center justify-end gap-1.5">
           <span className={`${mono} text-[11px] ${muted}`}>R{v}m</span>
-          <span className="atlas-grow-y w-full rounded-t-xl" style={{ height: `${Math.round((v / max) * 78)}%`, transitionDelay: `${i * 90}ms`, background: i === MONTHLY.length - 1 ? "linear-gradient(180deg,#FFB547,#F08C2E)" : "linear-gradient(180deg,#4BA3F5,#1D6FD8)" }} />
+          <span className="atlas-grow-y w-full" style={{ height: `${Math.round((v / max) * 76)}%`, transitionDelay: `${i * 90}ms`, background: i === MONTHLY.length - 1 ? "#C29A55" : "#1F4E79" }} />
           <span className={`text-xs font-semibold ${muted}`}>{m}</span>
         </div>
       ))}
@@ -80,7 +79,7 @@ function MonthlyBars() {
 function Funnel() {
   const top = FUNNEL[0]![1];
   return (
-    <ol className="flex flex-col gap-2.5">
+    <ol className="flex flex-col gap-2">
       {FUNNEL.map(([name, n], i) => {
         // Visits dwarf the rest, so the bars use a log scale; the figures are exact.
         // Rounded, so the server's and the browser's numbers match when the page hydrates.
@@ -92,8 +91,8 @@ function Funnel() {
               <span className="font-semibold">{name}</span>
               <span className={`${mono} text-xs`}>{n.toLocaleString("en-ZA").replace(/[\s,]/g, " ")}{i ? <span className={muted}> · {Math.round((n / prev) * 100)}%</span> : null}</span>
             </span>
-            <span className="flex h-6 justify-center rounded-lg bg-[#EEF5FE]">
-              <span className="atlas-grow-x h-full rounded-lg" style={{ width: `${width}%`, transformOrigin: "center", transitionDelay: `${i * 120}ms`, background: `linear-gradient(90deg, #1D6FD8, ${["#4BA3F5", "#6A52E8", "#0E9FAE", "#F08C2E", "#15803D"][i]})` }} />
+            <span className="flex h-5 justify-center bg-[#F4F1EA]">
+              <span className="atlas-grow-x h-full" style={{ width: `${width}%`, transformOrigin: "center", transitionDelay: `${i * 120}ms`, background: ["#0C1B2A", "#1F4E79", "#3E6E96", "#7F9BBE", "#C29A55"][i] }} />
             </span>
           </li>
         );
@@ -107,9 +106,9 @@ function Donut() {
   const total = BY_DESTINATION.reduce((s, [, v]) => s + v, 0);
   let start = 0;
   return (
-    <div className="grid items-center gap-5 sm:grid-cols-[150px_1fr]">
-      <svg viewBox="0 0 42 42" className="atlas-spin-in mx-auto h-[150px] w-[150px] -rotate-90" aria-hidden="true">
-        <circle cx="21" cy="21" r="15.9" fill="none" stroke="#EEF5FE" strokeWidth="6" />
+    <div className="grid items-center gap-5 sm:grid-cols-[130px_1fr]">
+      <svg viewBox="0 0 42 42" className="atlas-spin-in mx-auto h-[130px] w-[130px] -rotate-90" aria-hidden="true">
+        <circle cx="21" cy="21" r="15.9" fill="none" stroke="#F4F1EA" strokeWidth="6" />
         {BY_DESTINATION.map(([name, v, colour]) => {
           const len = (v / total) * 100, el = (
             <circle key={name} cx="21" cy="21" r="15.9" fill="none" stroke={colour} strokeWidth="6" pathLength={100} strokeDasharray={`${Math.max(0, len - 0.8)} ${100 - len + 0.8}`} strokeDashoffset={-start} />
@@ -139,7 +138,7 @@ function SourceBars() {
       {BY_SOURCE.map(([name, v], i) => (
         <li key={name} className="grid grid-cols-[120px_1fr_auto] items-center gap-3 text-sm">
           <span className={`truncate ${muted}`}>{name}</span>
-          <span className="h-2.5 overflow-hidden rounded-full bg-[#EEF5FE]"><span className="atlas-grow-x block h-full rounded-full bg-[linear-gradient(90deg,#1D6FD8,#4BA3F5)]" style={{ width: `${Math.round((v / max) * 100)}%`, transitionDelay: `${i * 80}ms` }} /></span>
+          <span className="h-2 overflow-hidden bg-[#F4F1EA]"><span className="atlas-grow-x block h-full bg-[#1F4E79]" style={{ width: `${Math.round((v / max) * 100)}%`, transitionDelay: `${i * 80}ms` }} /></span>
           <span className={`${mono} text-xs`}>{v}</span>
         </li>
       ))}
@@ -147,20 +146,29 @@ function SourceBars() {
   );
 }
 
+/** The trend charts: enquiries per week and booked value by month. */
+export function Trends() {
+  return (
+    <div className="grid gap-4 lg:grid-cols-2">
+      <Build title="Enquiries per week" note="last 12 weeks"><WeeklyLine /></Build>
+      <Build title="Booked value by month" note="R millions"><MonthlyBars /></Build>
+    </div>
+  );
+}
+
+/** Where the business comes from: the funnel, value by destination, enquiry sources and the scheduled reports. */
 export function Reports() {
   return (
-    <div className="grid gap-4 lg:grid-cols-6">
-      <Build title="Enquiries per week" note="last 12 weeks" className="lg:col-span-3"><WeeklyLine /></Build>
-      <Build title="Booked value by month" note="R millions" className="lg:col-span-3"><MonthlyBars /></Build>
-      <Build title="Conversion funnel" note="November" className="lg:col-span-3"><Funnel /></Build>
-      <Build title="Booked value by destination" note="this year" className="lg:col-span-3"><Donut /></Build>
-      <Build title="Where enquiries come from" note="November" className="lg:col-span-3"><SourceBars /></Build>
-      <div className={`flex flex-col gap-3 p-5 lg:col-span-3 ${card}`}>
-        <b className="text-[15px]">Scheduled reports</b>
+    <div className="grid gap-4 lg:grid-cols-2">
+      <Build title="Conversion funnel" note="November"><Funnel /></Build>
+      <Build title="Booked value by destination" note="this year"><Donut /></Build>
+      <Build title="Where enquiries come from" note="November"><SourceBars /></Build>
+      <div className={`flex flex-col gap-2.5 p-5 ${card}`}>
+        <b className="border-b border-[#0C1B2A]/8 pb-3 text-[14px] font-semibold">Scheduled reports</b>
         {[["Monday sales summary", "Every Monday 07:00 · to the owners"], ["Consultant leaderboard", "Every Friday · to the team"], ["Supplier statement check", "Month end · to accounts"]].map(([n, t]) => (
-          <div key={n} className="flex items-center justify-between gap-3 rounded-2xl bg-[#F5F8FC] p-3 text-sm">
-            <span className="flex min-w-0 flex-col"><b className="truncate">{n}</b><span className={`truncate ${muted}`}>{t}</span></span>
-            <Download className="h-4 w-4 flex-none text-[#1D6FD8]" aria-hidden="true" />
+          <div key={n} className="flex items-center justify-between gap-3 bg-[#F4F1EA] px-3 py-2.5 text-sm">
+            <span className="flex min-w-0 flex-col"><b className="truncate font-semibold">{n}</b><span className={`truncate text-xs ${muted}`}>{t}</span></span>
+            <Download className="h-4 w-4 flex-none text-[#1F4E79]" aria-hidden="true" />
           </div>
         ))}
         <span className={`text-xs ${muted}`}>Every chart filters by consultant, supplier, destination and date, and exports to Excel.</span>
@@ -172,11 +180,11 @@ export function Reports() {
 // ---- customer and supplier management
 
 const STATUS: Record<Client["status"], string> = {
-  "New lead": "bg-[#1D6FD8]/10 text-[#1452A3]",
-  Quoted: "bg-[#6A52E8]/10 text-[#4C35C4]",
-  "Quiet 5 days": "bg-[#F08C2E]/15 text-[#8A3F00]",
-  Booked: "bg-[#16A34A]/12 text-[#15803D]",
-  Travelling: "bg-[#0E9FAE]/12 text-[#0B6F7A]",
+  "New lead": "border-[#1F4E79]/40 text-[#1F4E79]",
+  Quoted: "border-[#0C1B2A]/25 text-[#0C1B2A]",
+  "Quiet 5 days": "border-[#C29A55]/70 text-[#7A5620]",
+  Booked: "border-[#2E7D79]/50 text-[#2E7D79]",
+  Travelling: "border-[#7F9BBE]/70 text-[#3E5F86]",
 };
 
 /** What happens next in the client list, one change every few seconds (example activity). */
@@ -189,14 +197,14 @@ const UPDATES: [string, Client["status"], string][] = [
   ["Priya Naidoo", "Booked", "Just now"],
 ];
 
-const ROW = 72;
+const ROW = 58;
 
 export function ClientList() {
   const [rows, setRows] = useState(CLIENTS);
   const [fresh, setFresh] = useState("");
-  const [ref, seen] = useInView<HTMLDivElement>(0.3);
+  const on = useOnStage(900);
   useEffect(() => {
-    if (!seen || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!on || reducedMotion()) return;
     let i = 0;
     const id = window.setInterval(() => {
       if (document.hidden) return;
@@ -208,24 +216,24 @@ export function ClientList() {
       });
       setFresh(name);
       if (i % UPDATES.length === 0) window.setTimeout(() => setRows(CLIENTS), 2500);
-    }, 3200);
+    }, 3000);
     return () => clearInterval(id);
-  }, [seen]);
+  }, [on]);
   // Rows keep their place in the DOM (sorted by name) and slide to their new position, so the list reorders smoothly.
   const order = new Map(rows.map((c, i) => [c.name, i]));
   return (
-    <div ref={ref} className={`flex min-w-0 flex-col gap-3 p-4 sm:p-5 ${card}`}>
+    <div className={`flex min-w-0 flex-col gap-2 p-4 sm:p-5 ${card}`}>
       <div className="flex items-center justify-between gap-3">
-        <b className="flex items-center gap-2 text-[15px]"><UserRound className="h-4 w-4 text-[#1D6FD8]" /> Clients · by latest activity</b>
+        <b className="flex items-center gap-2 text-[14px] font-semibold"><UserRound className="h-4 w-4 text-[#1F4E79]" strokeWidth={1.6} /> Clients · by latest activity</b>
         <span className={`flex items-center gap-1.5 ${mono} text-[11px] ${muted}`}><LiveDot /> Live</span>
       </div>
       <ul className="relative" style={{ height: CLIENTS.length * ROW }}>
         {[...CLIENTS].sort((a, b) => a.name.localeCompare(b.name)).map((base) => {
           const c = rows.find((x) => x.name === base.name)!, at = order.get(c.name)!;
           return (
-            <li key={c.name} className={`absolute inset-x-0 flex items-center gap-3 rounded-2xl px-2.5 transition-[transform,background-color] duration-700 ${fresh === c.name && at === 0 ? "bg-[#FFF6E5]" : ""}`}
+            <li key={c.name} className={`absolute inset-x-0 flex items-center gap-3 border-b border-[#0C1B2A]/6 px-2 transition-[transform,background-color] duration-700 ${fresh === c.name && at === 0 ? "bg-[#F4F1EA]" : ""}`}
               style={{ height: ROW - 6, transform: `translateY(${at * ROW}px)` }}>
-              <span aria-hidden="true" className="flex h-10 w-10 flex-none items-center justify-center rounded-full bg-[#EEF5FE] text-sm font-bold text-[#1452A3]">
+              <span aria-hidden="true" className="flex h-9 w-9 flex-none items-center justify-center rounded-full border border-[#0C1B2A]/15 text-[12px] font-semibold text-[#0C1B2A]">
                 {c.name.split(" ").map((w) => w[0]).filter((x) => x && x !== "&").slice(0, 2).join("")}
               </span>
               <span className="flex min-w-0 flex-1 flex-col">
@@ -233,7 +241,7 @@ export function ClientList() {
                 <span className={`truncate text-xs ${muted}`}>{c.trip} · {c.last}</span>
               </span>
               <span className="hidden flex-none text-right sm:block"><span className={`${mono} text-xs`}>{c.value}</span></span>
-              <span className={`flex-none rounded-full px-2.5 py-1 text-[11px] font-bold whitespace-nowrap ${STATUS[c.status]}`}>{c.status}</span>
+              <span className={`flex-none border px-2 py-0.5 text-[11px] font-semibold whitespace-nowrap ${STATUS[c.status]}`}>{c.status}</span>
             </li>
           );
         })}
@@ -250,10 +258,10 @@ export function SupplierList() {
   }, []);
   return (
     <div className={`flex min-w-0 flex-col gap-3 p-4 sm:p-5 ${card}`}>
-      <b className="flex items-center gap-2 text-[15px]"><Building2 className="h-4 w-4 text-[#1D6FD8]" /> Suppliers</b>
+      <b className="flex items-center gap-2 text-[14px] font-semibold"><Building2 className="h-4 w-4 text-[#1F4E79]" strokeWidth={1.6} /> Suppliers</b>
       {SUPPLIERS.map((s, i) => (
-        <div key={s.name} className="flex items-center gap-3 rounded-2xl border border-[#0B2340]/8 p-3 text-sm">
-          <span aria-hidden="true" className="h-9 w-9 flex-none rounded-full border-[3px]" style={{ borderColor: s.colour }} />
+        <div key={s.name} className="flex items-center gap-3 border-b border-[#0C1B2A]/8 py-2.5 text-sm">
+          <span aria-hidden="true" className="h-8 w-8 flex-none rounded-full border-2" style={{ borderColor: s.colour }} />
           <span className="flex min-w-0 flex-1 flex-col">
             <b className="truncate">{s.name}</b>
             <span className={`truncate text-xs ${muted}`}>{s.kind}</span>
@@ -264,7 +272,7 @@ export function SupplierList() {
               {s.status === "Manual" ? s.last : <><RefreshCw className="h-3 w-3" /> {(ago + i * 17) % 60}s ago</>}
             </span>
           </span>
-          <span className={`flex-none rounded-full px-2.5 py-1 text-[11px] font-bold ${s.status === "Live" ? "bg-[#16A34A]/12 text-[#15803D]" : s.status === "Example" ? "bg-[#FFB547]/25 text-[#7A3A00]" : "bg-[#0B2340]/8 text-[#4B6280]"}`}>{s.status}</span>
+          <span className={`flex-none border px-2 py-0.5 text-[11px] font-semibold ${s.status === "Live" ? "border-[#2E7D79]/50 text-[#2E7D79]" : s.status === "Example" ? "border-[#C29A55]/70 text-[#7A5620]" : "border-[#0C1B2A]/20 text-[#566676]"}`}>{s.status}</span>
         </div>
       ))}
       <span className={`text-xs ${muted}`}>Contacts, contracts, commission and statements for each supplier, kept in TribeTravel.</span>
@@ -275,13 +283,13 @@ export function SupplierList() {
 /** The dashboard in a browser frame, as the agency sees it. */
 export function DashboardFrame({ children }: { children: ReactNode }) {
   return (
-    <div className="overflow-hidden rounded-[30px] border border-white/80 bg-[#EEF3F9]/80 shadow-[0_50px_100px_-50px_rgba(11,35,64,.55)] backdrop-blur-xl">
-      <div className="flex items-center gap-3 border-b border-[#0B2340]/8 bg-white/70 px-4 py-3">
-        <span className="flex gap-1.5" aria-hidden="true">{["#FF6159", "#FFBD2E", "#28C941"].map((c) => <span key={c} className="h-2.5 w-2.5 rounded-full" style={{ background: c }} />)}</span>
-        <span className={`flex min-w-0 flex-1 items-center gap-2 truncate rounded-full bg-[#F5F8FC] px-4 py-1.5 ${mono} text-xs ${muted}`}>tribetravel.io/app/dashboard <ArrowUpRight className="h-3 w-3" /></span>
-        <ExampleTag />
+    <div className="overflow-hidden border border-[#0C1B2A]/12 bg-[#ECE8DF] shadow-[0_60px_120px_-60px_rgba(11,26,40,.6)]">
+      <div className="flex items-center gap-3 border-b border-[#0C1B2A]/10 bg-white px-4 py-2.5">
+        <span className="flex gap-1.5" aria-hidden="true">{[0, 1, 2].map((c) => <span key={c} className="h-2 w-2 rounded-full bg-[#0C1B2A]/15" />)}</span>
+        <span className={`flex min-w-0 flex-1 items-center gap-2 truncate ${mono} text-xs ${muted}`}>tribetravel.io/app/dashboard <ArrowUpRight className="h-3 w-3" /></span>
+        <span className="text-[#8A6428]"><ExampleTag /></span>
       </div>
-      <div className="flex flex-col gap-4 p-3 sm:p-5">{children}</div>
+      <div className="flex flex-col gap-4 p-3 sm:p-4">{children}</div>
     </div>
   );
 }

@@ -11,7 +11,7 @@ export function siteUrl(c?: SiteContent): string {
   const v = (env["VITE_SITE_URL"] || "").trim().replace(/\/$/, "");
   if (/^https?:\/\/[^/]+$/.test(v)) return v;
   if (c?.seo.siteUrl) return c.seo.siteUrl;
-  return AGENCY_SLUG === "sunset-travel" ? "https://travelsite.aifundi.io" : "";
+  return AGENCY_SLUG === "sunset-travel" ? "https://webdev.aifundi.io" : "";
 }
 
 /** The title and description Google shows: what TribeTravel's SEO Agent set, else the agency's own name (2 Nov 2026:

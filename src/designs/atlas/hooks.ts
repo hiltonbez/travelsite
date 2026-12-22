@@ -1,20 +1,21 @@
-// Hooks and helpers the Atlas pages share: "has this scrolled into view yet" and opening the floating assistant.
-import { useEffect, useRef, useState } from "react";
+// Hooks and helpers the Atlas pages share: "is this slide on screen" (things count, draw and run only while their
+// slide is showing, and start again each time it arrives) and opening the assistant.
+import { useEffect, useState } from "react";
+import { useSlide } from "@/site-kit/deck";
 import { CHAT_EVENT } from "@/designs/atlas/theme";
 
-/** True once the element has scrolled into view (and stays true). Everything shows at once with reduced motion. */
-export function useInView<T extends Element>(threshold = 0.25) {
-  const ref = useRef<T>(null);
-  const [seen, setSeen] = useState(false);
+export const reducedMotion = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/** True while this element's slide is the one on screen (after a short beat, so it starts as the slide lands). */
+export function useOnStage(delay = 450) {
+  const { active } = useSlide();
+  const [on, setOn] = useState(false);
   useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { setSeen(true); return; }
-    const io = new IntersectionObserver(([e]) => { if (e?.isIntersecting) { setSeen(true); io.disconnect(); } }, { threshold });
-    io.observe(el);
-    return () => io.disconnect();
-  }, [threshold]);
-  return [ref, seen] as const;
+    if (!active) { setOn(false); return; }
+    const t = window.setTimeout(() => setOn(true), reducedMotion() ? 0 : delay);
+    return () => clearTimeout(t);
+  }, [active, delay]);
+  return on;
 }
 
 /** Opens the assistant (chat.tsx) from anywhere on the page. */

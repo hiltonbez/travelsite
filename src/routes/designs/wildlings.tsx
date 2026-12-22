@@ -1,21 +1,26 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ConceptPage } from "@/designs/studio";
-import studioCss from "@/designs/studio/studio.css?url";
-import { CONCEPTS } from "@/designs/studio/concepts";
+import { WildlingsSite } from "@/designs/wildlings";
+import wildlingsCss from "@/designs/wildlings/wildlings.css?url";
+
+const description =
+  "Wildlings: family safaris and wild places. What children love at every age, malaria-free reserves, an expedition-card planner and a sightings log for the explorers.";
 
 export const Route = createFileRoute("/designs/wildlings")({
   head: () => ({
     meta: [
-      { title: "Wildlings — TribeTravel Design Collection" },
-      { name: "description", content: CONCEPTS.find((c) => c.id === "wildlings")!.rationale },
+      { title: "Wildlings — family safaris & wild places · AiFundi web design" },
+      { name: "description", content: description },
+      { property: "og:title", content: "Wildlings — a family safari website by AiFundi" },
+      { property: "og:description", content: description },
     ],
     links: [
-      { rel: "stylesheet", href: studioCss },
+      { rel: "stylesheet", href: wildlingsCss },
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700&family=Bodoni+Moda:ital,wght@0,400;0,500;1,400;1,500&family=Outfit:wght@400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Schibsted+Grotesk:wght@400;500;600&family=Young+Serif&display=swap",
       },
     ],
   }),
-  component: () => <ConceptPage id="wildlings" />,
+  component: WildlingsSite,
 });

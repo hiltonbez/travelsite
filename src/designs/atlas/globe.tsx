@@ -1,9 +1,9 @@
-// The Atlas globe: a sunlit sphere drawn on a 2D canvas in orthographic projection, with a dotted landmass, a soft
-// graticule and atmosphere, and a glowing arc for every trip in progress, each with a pulse travelling along it.
-// With `rings`, the agency's three supplier feeds orbit it as coloured rings, sending packets round.
-// It turns slowly, turns further as the page scrolls, and can be dragged sideways. Decorative: the prerendered page
-// shows a gradient sphere in its place, it pauses off-screen and in a hidden tab, and with reduced motion it is
-// drawn once and holds still. Nothing touches `window` until the effect runs.
+// The Atlas globe: a night-side sphere drawn on a 2D canvas in orthographic projection, with a dotted silver
+// landmass, a fine graticule and a soft atmosphere, and a brass arc for every trip in progress, each with a light
+// travelling along it. With `rings`, the agency's three supplier feeds orbit it as fine coloured rings.
+// It turns slowly, leans towards the pointer, and can be dragged sideways. Its arcs draw in again each time its
+// slide comes on screen. Decorative: the prerendered page shows a gradient sphere in its place, it pauses
+// off-screen and in a hidden tab, and with reduced motion it is drawn once and holds still.
 import { useEffect, useRef } from "react";
 import { landDots } from "@/designs/atlas/land";
 import { CITIES, TRIPS, type CityCode, type Trip } from "@/designs/atlas/content";
@@ -59,7 +59,7 @@ export function Globe({ label, trips = TRIPS, focus, rings = false, className = 
     const arcs = trips.map((t) => ({ trip: t, pts: arcPoints(t.from, t.to), lit: t.to === focus }));
     const size = { w: 0, h: 0, dpr: 1 };
     const view = { lon: focus ? CITIES[focus].lon : 40, lat: focus ? CITIES[focus].lat * 0.6 : 12 };
-    let drag = 0, frame = 0, onScreen = true, elapsed = 0, last = 0, tick = 0;
+    let drag = 0, frame = 0, onScreen = true, elapsed = 0, last = 0, tick = 0, lean = 0, leanTo = 0;
 
     function draw(time: number) {
       const { w, h, dpr } = size;
@@ -68,12 +68,12 @@ export function Globe({ label, trips = TRIPS, focus, rings = false, className = 
       ctx.clearRect(0, 0, w, h);
       const R = (Math.min(w, h) / 2) * (rings ? 0.64 : 0.86), cx = w / 2, cy = h / 2;
 
-      // Where the globe faces: swaying and turning with the scroll, or held on the focus place.
-      const scroll = reduced ? 0 : window.scrollY;
-      const goLon = focus ? CITIES[focus].lon - 8 + (reduced ? 0 : 7 * Math.sin(time * 0.35)) + drag
-        : 42 + (reduced ? 0 : 48 * Math.sin(time * 0.05)) + scroll * 0.05 + drag;
-      const goLat = focus ? Math.max(-35, Math.min(35, CITIES[focus].lat * 0.7)) : 14 - Math.min(scroll * 0.006, 16);
-      const ease = reduced ? 1 : 0.06;
+      // Where the globe faces: a slow drift (and a lean towards the pointer), or held on the focus place.
+      lean += (leanTo - lean) * 0.04;
+      const goLon = focus ? CITIES[focus].lon - 8 + (reduced ? 0 : 5 * Math.sin(time * 0.25)) + drag + lean * 6
+        : 40 + (reduced ? 0 : 30 * Math.sin(time * 0.04)) + drag + lean * 10;
+      const goLat = focus ? Math.max(-35, Math.min(35, CITIES[focus].lat * 0.7)) : 10;
+      const ease = reduced ? 1 : 0.035;
       view.lon += (goLon - view.lon) * ease;
       view.lat += (goLat - view.lat) * ease;
       const cl = Math.cos(view.lon * RAD), sl = Math.sin(view.lon * RAD), cp = Math.cos(view.lat * RAD), sp = Math.sin(view.lat * RAD);
@@ -87,9 +87,9 @@ export function Globe({ label, trips = TRIPS, focus, rings = false, className = 
 
       // Atmosphere
       const glow = ctx.createRadialGradient(cx, cy, R * 0.92, cx, cy, R * 1.32);
-      glow.addColorStop(0, "rgba(120,180,250,.45)");
-      glow.addColorStop(0.45, "rgba(150,200,255,.16)");
-      glow.addColorStop(1, "rgba(150,200,255,0)");
+      glow.addColorStop(0, "rgba(120,160,200,.32)");
+      glow.addColorStop(0.4, "rgba(100,140,190,.10)");
+      glow.addColorStop(1, "rgba(100,140,190,0)");
       ctx.fillStyle = glow;
       ctx.beginPath(); ctx.arc(cx, cy, R * 1.32, 0, Math.PI * 2); ctx.fill();
 
@@ -97,14 +97,14 @@ export function Globe({ label, trips = TRIPS, focus, rings = false, className = 
 
       // The sphere, lit from the upper left
       const sea = ctx.createRadialGradient(cx - R * 0.38, cy - R * 0.42, R * 0.05, cx, cy, R);
-      sea.addColorStop(0, "#FFFFFF");
-      sea.addColorStop(0.45, "#EEF5FE");
-      sea.addColorStop(1, "#C6DBF4");
+      sea.addColorStop(0, "#21405E");
+      sea.addColorStop(0.5, "#132C44");
+      sea.addColorStop(1, "#0A1A29");
       ctx.fillStyle = sea;
       ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fill();
 
       // Graticule every 30°
-      ctx.strokeStyle = "rgba(29,111,216,.13)";
+      ctx.strokeStyle = "rgba(200,215,230,.08)";
       ctx.lineWidth = 1;
       ctx.beginPath();
       const line = (fn: (k: number) => [number, number]) => {
@@ -123,9 +123,9 @@ export function Globe({ label, trips = TRIPS, focus, rings = false, className = 
 
       // Land, in four shades by depth so the edge falls away
       const dot = Math.max(0.8, Math.min(2.1, R / 190));
-      ctx.fillStyle = "#1E4F86";
+      ctx.fillStyle = "#B9CADA";
       for (let band = 0; band < 4; band++) {
-        ctx.globalAlpha = 0.42 + band * 0.19;
+        ctx.globalAlpha = 0.18 + band * 0.2;
         ctx.beginPath();
         for (let i = 0; i < land.length; i += 3) {
           project(land[i]!, land[i + 1]!, land[i + 2]!);
@@ -145,10 +145,10 @@ export function Globe({ label, trips = TRIPS, focus, rings = false, className = 
         const n = pts.length / 3;
         const reveal = reduced ? 1 : Math.min(1, Math.max(0, (time - 0.5 - i * 0.16) / 1.3));
         const upto = Math.floor(reveal * (n - 1));
-        const colour = lit ? "29,111,216" : "240,120,36";
+        const colour = lit ? "236,226,205" : "214,185,127";
         // the route
-        ctx.strokeStyle = `rgba(${colour},${lit ? 0.85 : 0.5})`;
-        ctx.lineWidth = lit ? 2.4 : 1.5;
+        ctx.strokeStyle = `rgba(${colour},${lit ? 0.9 : 0.42})`;
+        ctx.lineWidth = lit ? 2 : 1.1;
         ctx.beginPath();
         let pen = false;
         for (let k = 0; k <= upto; k++) {
@@ -163,8 +163,8 @@ export function Globe({ label, trips = TRIPS, focus, rings = false, className = 
           const head = ((time * 0.24 + i * 0.37) % 1.5);
           if (head <= 1) {
             const a = Math.max(0, Math.floor((head - 0.2) * (n - 1))), b = Math.floor(head * (n - 1));
-            ctx.strokeStyle = lit ? "#1D6FD8" : "#FF7A1A";
-            ctx.lineWidth = lit ? 3.4 : 2.6;
+            ctx.strokeStyle = lit ? "#FFFFFF" : "#E9D3A4";
+            ctx.lineWidth = lit ? 2.6 : 1.8;
             ctx.beginPath();
             pen = false;
             for (let k = a; k <= b; k++) {
@@ -195,12 +195,12 @@ export function Globe({ label, trips = TRIPS, focus, rings = false, className = 
             ctx.lineWidth = 1.5;
             ctx.beginPath(); ctx.arc(x, y, 3 + p * (lit ? 18 : 11), 0, Math.PI * 2); ctx.stroke();
           }
-          ctx.fillStyle = isDest ? `rgb(${colour})` : "#0B2340";
-          ctx.beginPath(); ctx.arc(x, y, isDest ? (lit ? 4.5 : 3.2) : 2.4, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = isDest ? `rgb(${colour})` : "#F4F1EA";
+          ctx.beginPath(); ctx.arc(x, y, isDest ? (lit ? 4 : 2.8) : 1.8, 0, Math.PI * 2); ctx.fill();
           if (!labelled.has(code) && pz > 0.3 && R > 120) {
             labelled.add(code);
-            ctx.font = lit && isDest ? "600 13px 'DM Mono', monospace" : "500 10px 'DM Mono', monospace";
-            ctx.fillStyle = lit && isDest ? "#0B2340" : "rgba(11,35,64,.7)";
+            ctx.font = lit && isDest ? "500 12px 'DM Mono', monospace" : "400 10px 'DM Mono', monospace";
+            ctx.fillStyle = lit && isDest ? "#F4F1EA" : "rgba(220,230,240,.6)";
             ctx.fillText(lit && isDest ? CITIES[code].name.toUpperCase() : code, x + 7, y - 6);
           }
         }
@@ -210,11 +210,11 @@ export function Globe({ label, trips = TRIPS, focus, rings = false, className = 
 
       // Sunlight on the rim
       const rim = ctx.createLinearGradient(cx - R, cy - R, cx + R, cy + R);
-      rim.addColorStop(0, "rgba(255,190,90,.7)");
+      rim.addColorStop(0, "rgba(214,185,127,.55)");
       rim.addColorStop(0.5, "rgba(255,255,255,0)");
       ctx.strokeStyle = rim;
-      ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.arc(cx, cy, R - 1, 0, Math.PI * 2); ctx.stroke();
+      ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.arc(cx, cy, R - 0.5, 0, Math.PI * 2); ctx.stroke();
 
       /** One pass over the orbit rings: the halves behind the globe, or the halves in front of it, with the packets
        *  each feed is sending round. */
@@ -228,8 +228,8 @@ export function Globe({ label, trips = TRIPS, focus, rings = false, className = 
             return [cx + (rx * c - ry * s) * R, cy + (rx * s + ry * c) * R, depth] as const;
           };
           ctx.strokeStyle = ring.colour;
-          ctx.globalAlpha = front ? 0.85 : 0.4;
-          ctx.lineWidth = front ? 2 : 1.5;
+          ctx.globalAlpha = front ? 0.75 : 0.28;
+          ctx.lineWidth = front ? 1.2 : 1;
           ctx.beginPath();
           let pen = false;
           for (let k = 0; k <= 120; k++) {
@@ -242,11 +242,11 @@ export function Globe({ label, trips = TRIPS, focus, rings = false, className = 
           for (let p = 0; p < 3; p++) {
             const [x, y, d] = at(time * ring.speed + (p * Math.PI * 2) / 3);
             if (d > 0 !== front) continue;
-            ctx.globalAlpha = front ? 0.25 : 0.12;
+            ctx.globalAlpha = front ? 0.22 : 0.08;
             ctx.fillStyle = ring.colour;
-            ctx.beginPath(); ctx.arc(x, y, 9, 0, Math.PI * 2); ctx.fill();
-            ctx.globalAlpha = front ? 1 : 0.5;
-            ctx.beginPath(); ctx.arc(x, y, 4, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.arc(x, y, 7, 0, Math.PI * 2); ctx.fill();
+            ctx.globalAlpha = front ? 1 : 0.4;
+            ctx.beginPath(); ctx.arc(x, y, 2.8, 0, Math.PI * 2); ctx.fill();
           }
         }
         ctx.globalAlpha = 1;
@@ -280,7 +280,12 @@ export function Globe({ label, trips = TRIPS, focus, rings = false, className = 
 
     const ro = new ResizeObserver(resize);
     ro.observe(host);
-    const io = new IntersectionObserver(([e]) => { onScreen = !!e?.isIntersecting; sync(); });
+    // Each time it comes on screen (its slide arrives) the trips draw in again.
+    const io = new IntersectionObserver(([e]) => {
+      const now = !!e?.isIntersecting;
+      if (now && !onScreen && !reduced) elapsed = 0;
+      onScreen = now; sync();
+    });
     io.observe(host);
     document.addEventListener("visibilitychange", sync);
     document.fonts?.ready.then(() => draw(reduced ? 4 : elapsed)).catch(() => {});
@@ -295,6 +300,8 @@ export function Globe({ label, trips = TRIPS, focus, rings = false, className = 
       if (reduced) draw(4);
     };
     const up = () => { startX = null; };
+    const point = (e: PointerEvent) => { leanTo = (e.clientX / window.innerWidth - 0.5) * 2; };
+    if (!reduced) window.addEventListener("pointermove", point);
     host.addEventListener("pointerdown", down);
     window.addEventListener("pointermove", move);
     window.addEventListener("pointerup", up);
@@ -308,13 +315,14 @@ export function Globe({ label, trips = TRIPS, focus, rings = false, className = 
       host.removeEventListener("pointerdown", down);
       window.removeEventListener("pointermove", move);
       window.removeEventListener("pointerup", up);
+      window.removeEventListener("pointermove", point);
     };
   }, [trips, focus, rings]);
 
   return (
     <div ref={wrap} role="img" aria-label={label} className={`relative aspect-square touch-pan-y select-none ${className}`}>
       {/* What shows before the script runs (and without it): the same sunlit sphere, without the motion. */}
-      <div aria-hidden="true" className={`absolute rounded-full bg-[radial-gradient(circle_at_31%_29%,#FFFFFF,#EEF5FE_45%,#C6DBF4)] shadow-[0_0_60px_10px_rgba(120,180,250,.35)] ${rings ? "inset-[18%]" : "inset-[7%]"}`} />
+      <div aria-hidden="true" className={`absolute rounded-full bg-[radial-gradient(circle_at_31%_29%,#21405E,#132C44_50%,#0A1A29)] shadow-[0_0_80px_6px_rgba(100,140,190,.22)] ${rings ? "inset-[18%]" : "inset-[7%]"}`} />
       <canvas ref={canvas} aria-hidden="true" className="absolute inset-0 h-full w-full cursor-grab active:cursor-grabbing" />
     </div>
   );

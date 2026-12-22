@@ -1,21 +1,26 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ConceptPage } from "@/designs/studio";
-import studioCss from "@/designs/studio/studio.css?url";
-import { CONCEPTS } from "@/designs/studio/concepts";
+import { SidequestSite } from "@/designs/sidequest";
+import sidequestCss from "@/designs/sidequest/sidequest.css?url";
+
+const description =
+  "Sidequest: first big trips for 18 to 30s. A quest log for every city, a budget receipt you can edit, fold-out routes and small-group crews.";
 
 export const Route = createFileRoute("/designs/sidequest")({
   head: () => ({
     meta: [
-      { title: "Sidequest — TribeTravel Design Collection" },
-      { name: "description", content: CONCEPTS.find((c) => c.id === "sidequest")!.rationale },
+      { title: "Sidequest — first big trips, 18–30 · AiFundi web design" },
+      { name: "description", content: description },
+      { property: "og:title", content: "Sidequest — a youth travel website by AiFundi" },
+      { property: "og:description", content: description },
     ],
     links: [
-      { rel: "stylesheet", href: studioCss },
+      { rel: "stylesheet", href: sidequestCss },
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700&family=Bodoni+Moda:ital,wght@0,400;0,500;1,400;1,500&family=Outfit:wght@400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Fragment+Mono&family=Instrument+Serif:ital@0;1&display=swap",
       },
     ],
   }),
-  component: () => <ConceptPage id="sidequest" />,
+  component: SidequestSite,
 });

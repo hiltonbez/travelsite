@@ -1,12 +1,12 @@
-// The AI web chat: TribeTravel's standard quote chat (lib/chat.ts) in a clean floating assistant panel. It answers
+// The AI web chat: TribeTravel's standard quote chat (lib/chat.ts) in a clean assistant panel. It answers
 // questions and, once the visitor's brief is complete, Tribe creates the client, the enquiry and a draft quote.
 // The panel opens from its floating button or from anything that fires CHAT_EVENT.
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { Check, Loader2, Send, Sparkles, X } from "lucide-react";
+import { Check, Loader2, MessageSquare, Send, X } from "lucide-react";
 import { sendChat, startChat } from "@/lib/chat";
 import { BRAND } from "@/designs/shared";
 import { LiveDot } from "@/designs/atlas/parts";
-import { CHAT_EVENT, input, label, muted } from "@/designs/atlas/theme";
+import { CHAT_EVENT, label, muted } from "@/designs/atlas/theme";
 
 type Msg = { from: "ai" | "me"; text: string };
 
@@ -76,54 +76,55 @@ function ChatPanel({ onClose }: { onClose: () => void }) {
   }
 
   return (
-    <div role="dialog" aria-label={`Chat with the ${BRAND.name} assistant`} className="atlas-pop flex h-[min(580px,calc(100svh-7rem))] flex-col overflow-hidden rounded-[28px] border border-white/80 bg-white/90 shadow-[0_40px_90px_-30px_rgba(11,35,64,.55)] backdrop-blur-2xl">
-      <div className="relative flex items-center gap-3 overflow-hidden bg-[linear-gradient(120deg,#1452A3,#1D6FD8_60%,#2F7FE0)] px-5 py-4 text-white">
-        <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white/20 backdrop-blur"><Sparkles className="h-5 w-5" /></span>
+    <div role="dialog" data-deck-ignore aria-label={`Chat with the ${BRAND.name} assistant`} className="atlas-pop flex h-[min(560px,calc(100svh-10rem))] flex-col overflow-hidden border border-[#0C1B2A]/10 bg-white shadow-[0_40px_90px_-30px_rgba(11,26,40,.6)]">
+      <div className="flex items-center gap-3 bg-[#0B1A28] px-5 py-4 text-[#F4F1EA]">
+        <span className="flex h-10 w-10 items-center justify-center border border-white/20"><MessageSquare className="h-4 w-4" /></span>
         <div className="flex flex-col">
-          <b className="text-[15px]">{BRAND.name} assistant</b>
-          <span className={`flex items-center gap-1.5 ${label} text-white/90`}><LiveDot colour="#FFFFFF" /> AI · a consultant prices every quote</span>
+          <b className="font-['Fraunces',Georgia,serif] text-[18px] font-[400]">{BRAND.name} assistant</b>
+          <span className={`flex items-center gap-1.5 ${label} text-white/70`}><LiveDot colour="#D6B97F" /> AI · a consultant prices every quote</span>
         </div>
-        <button type="button" onClick={onClose} aria-label="Close the chat" className="ml-auto flex h-11 w-11 items-center justify-center rounded-full hover:bg-white/20"><X className="h-5 w-5" /></button>
+        <button type="button" onClick={onClose} aria-label="Close the chat" className="ml-auto flex h-11 w-11 items-center justify-center hover:bg-white/10"><X className="h-5 w-5" /></button>
       </div>
-      <div ref={scroller} className="flex flex-1 flex-col gap-3 overflow-y-auto px-4 py-5" aria-live="polite">
+      <div ref={scroller} className="flex flex-1 flex-col gap-3 overflow-y-auto bg-[#F4F1EA] px-4 py-5" aria-live="polite">
         {chat.msgs.map((m, i) => (
-          <p key={i} className={`atlas-msg max-w-[86%] rounded-[20px] px-4 py-3 text-[15px] leading-relaxed whitespace-pre-line ${m.from === "ai" ? "self-start rounded-tl-md bg-[#EEF5FE] text-[#0B2340]" : "self-end rounded-tr-md bg-[#1D6FD8] text-white"}`}>
+          <p key={i} className={`atlas-msg max-w-[86%] px-4 py-3 text-[15px] leading-relaxed whitespace-pre-line ${m.from === "ai" ? "self-start bg-white text-[#0C1B2A]" : "self-end bg-[#0C1B2A] text-white"}`}>
             {m.text}
           </p>
         ))}
         {chat.busy && (
-          <span className={`flex items-center gap-2 self-start rounded-[20px] bg-[#EEF5FE] px-4 py-3 text-sm ${muted}`}><Loader2 className="h-4 w-4 animate-spin" /> Typing…</span>
+          <span className={`flex items-center gap-2 self-start bg-white px-4 py-3 text-sm ${muted}`}><Loader2 className="h-4 w-4 animate-spin" /> Typing…</span>
         )}
         {chat.done && (
-          <p className="atlas-msg flex items-start gap-3 rounded-[20px] border border-[#16A34A]/30 bg-[#16A34A]/8 px-4 py-3 text-sm text-[#0B2340]">
-            <Check className="mt-0.5 h-4 w-4 flex-none text-[#15803D]" />
+          <p className="atlas-msg flex items-start gap-3 border border-[#3C9A96]/40 bg-white px-4 py-3 text-sm text-[#0C1B2A]">
+            <Check className="mt-0.5 h-4 w-4 flex-none text-[#2E7D79]" />
             Your request is with us: a consultant has your brief and a draft quote, and will be in touch on WhatsApp or email.
           </p>
         )}
-        {chat.error && <p role="alert" className="rounded-[20px] bg-[#FEE4E2] px-4 py-3 text-sm text-[#912018]">{chat.error}</p>}
+        {chat.error && <p role="alert" className="border border-[#9B2C2C]/30 bg-white px-4 py-3 text-sm text-[#7A2323]">{chat.error}</p>}
         {chat.ready && chat.msgs.length === 1 && !chat.busy && (
           <div className="flex flex-wrap gap-2 pt-1">
             {STARTERS.map((s) => (
-              <button key={s} type="button" onClick={() => chat.say(s)} className="min-h-11 rounded-full border border-[#1D6FD8]/30 bg-white px-4 text-sm font-semibold text-[#1D6FD8] transition hover:bg-[#EEF5FE]">{s}</button>
+              <button key={s} type="button" onClick={() => chat.say(s)} className="min-h-11 border border-[#0C1B2A]/15 bg-white px-4 text-[13px] font-semibold text-[#0C1B2A] transition-colors hover:border-[#0C1B2A]">{s}</button>
             ))}
           </div>
         )}
       </div>
-      <form onSubmit={submit} className="flex gap-2 border-t border-[#0B2340]/8 bg-white/70 p-3">
+      <form onSubmit={submit} className="flex gap-2 border-t border-[#0C1B2A]/10 bg-white p-3">
         <label className="sr-only" htmlFor="atlas-chat-text">Your message</label>
         <input ref={field} id="atlas-chat-text" value={text} onChange={(e) => setText(e.target.value)} disabled={!chat.ready || chat.done} maxLength={1000}
           placeholder={chat.done ? "Your request has been sent" : "Ask anything, or describe your trip…"}
-          className={`${input} flex-1 rounded-full px-5`} />
+          className="min-h-12 flex-1 border border-[#0C1B2A]/15 bg-white px-4 text-[15px] text-[#0C1B2A] outline-none placeholder:text-[#566676]/70 focus:border-[#1F4E79]" />
         <button type="submit" aria-label="Send" disabled={!chat.ready || chat.busy || chat.done || !text.trim()}
-          className="flex h-12 w-12 flex-none items-center justify-center rounded-full bg-[#1D6FD8] text-white transition disabled:opacity-40">
-          <Send className="h-5 w-5" />
+          className="flex h-12 w-12 flex-none items-center justify-center bg-[#0C1B2A] text-white transition disabled:opacity-40">
+          <Send className="h-4 w-4" />
         </button>
       </form>
     </div>
   );
 }
 
-/** The floating assistant button and its panel, above the mobile action bar. */
+/** The assistant's panel, opened from the header (or any "Ask our assistant" link), under the header on the right.
+ *  While it is open the deck's autoplay waits (html.chat-open). */
 export function ChatLauncher() {
   const [open, setOpen] = useState(false);
   useEffect(() => {
@@ -131,20 +132,14 @@ export function ChatLauncher() {
     window.addEventListener(CHAT_EVENT, show);
     return () => window.removeEventListener(CHAT_EVENT, show);
   }, []);
+  useEffect(() => {
+    document.documentElement.classList.toggle("chat-open", open);
+    return () => document.documentElement.classList.remove("chat-open");
+  }, [open]);
+  if (!open) return null;
   return (
-    <>
-      {open && (
-        <div className="fixed right-4 bottom-24 z-40 w-[min(400px,calc(100vw-2rem))] md:right-6 md:bottom-6">
-          <ChatPanel onClose={() => setOpen(false)} />
-        </div>
-      )}
-      {!open && (
-        <button type="button" onClick={() => setOpen(true)}
-          className="atlas-pop fixed right-4 bottom-24 z-30 flex min-h-13 items-center gap-2.5 rounded-full bg-[#0B2340] py-2 pr-5 pl-2 font-bold text-white shadow-[0_16px_36px_-12px_rgba(11,35,64,.6)] transition hover:-translate-y-0.5 md:right-6 md:bottom-6">
-          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[linear-gradient(135deg,#4BA3F5,#FFB547)]"><Sparkles className="h-4 w-4" /></span>
-          Ask our assistant
-        </button>
-      )}
-    </>
+    <div className="fixed top-[76px] right-[clamp(12px,4.4vw,80px)] z-[75] w-[min(400px,calc(100vw-24px))]">
+      <ChatPanel onClose={() => setOpen(false)} />
+    </div>
   );
 }

@@ -1,22 +1,31 @@
-// Browse designs (/designs/studio): every sample website on the demo site, in AiFundi's colours, logo and top menu. The
-// ten Design Studio designs are the New Website package's choices; Living Map, Atlas and Enterprise show the bigger
-// packages. Pictures are in public/images/landing/designs/, one per design, named after its path.
-import { useState } from "react";
+// Browse designs (/designs/studio): every sample website as a slide deck in AiFundi's look (landing.css): an index,
+// then one slide per category with its designs as large framed previews, then a call to action. Names and categories
+// come from DESIGNS (src/lib/designs.ts), so a renamed design flows through; prices from the price book.
+// Pictures are in public/images/landing/designs/, one per design, named after its path.
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { AifundiHeader, BROWSE } from "@/landing/header";
+import { Deck, Slide, B } from "@/site-kit/deck";
+import { AifundiHeader, BROWSE, START } from "@/landing/header";
+import { Mask } from "@/landing/page";
 import { DESIGNS, type Design } from "@/lib/designs";
 import { PACKAGES, rand, type Package } from "@/pricing/data";
 
-const head = "font-['Manrope','Segoe_UI',Arial,sans-serif]";
-const body = "font-['DM_Sans','Segoe_UI',Arial,sans-serif]";
-const wrap = "mx-auto w-full max-w-[1240px] px-4 sm:px-6 lg:px-10";
-
 const BIGGER = "Bigger packages";
-const FILTERS = ["All", "Corporate", "Family", "Luxury", "Youth", "Classic", BIGGER];
 
-/** The package a design belongs to: New Website for the ten Studio designs, else the package it shows. */
+type Cat = { key: string; id: string; title: string[]; line: string; tone: "light" | "dark" };
+const CATS: Cat[] = [
+  { key: "Corporate", id: "corporate", title: ["Corporate."], line: "For firms that need to look established on the first click: clear services, proof, and a straight path to a meeting.", tone: "light" },
+  { key: "Luxury", id: "luxury", title: ["Luxury."], line: "Quiet confidence for high-value clients. Film, space and restraint, with the concierge ready when they are.", tone: "dark" },
+  { key: "Family", id: "family", title: ["Family."], line: "Warm and easy to act on. Built for parents planning on a phone between other things.", tone: "light" },
+  { key: "Youth", id: "youth", title: ["Youth."], line: "Loud enough for a younger crowd, and still simple to book and pay for.", tone: "dark" },
+  { key: "Classic", id: "classic", title: ["Classic."], line: "Timeless layouts that suit almost any business, and age well.", tone: "light" },
+  { key: BIGGER, id: "platforms", title: ["Platforms."], line: "When the site has to run part of the business: live rates, bookings, dashboards and client logins.", tone: "dark" },
+];
+
+const inCat = (c: Cat) => DESIGNS.filter((d) => (c.key === BIGGER ? !d.collection : d.collection && d.pkg === c.key));
+
+/** The package a design belongs to: New Website for the Studio designs, else the package it shows. */
 function packageOf(d: Design): Package {
-  return (d.collection ? PACKAGES.find((p) => p.id === "new") : PACKAGES.find((p) => p.href === d.path))!;
+  return (d.collection ? PACKAGES.find((p) => p.id === "new") : PACKAGES.find((p) => p.href === d.path)) ?? PACKAGES[1]!;
 }
 
 /** "Tribe Site Pro (R16,500): a 10-page explorer's map…" → "A 10-page explorer's map…" */
@@ -25,83 +34,98 @@ function about(d: Design) {
   return t.charAt(0).toUpperCase() + t.slice(1) + (t.endsWith(".") ? "" : ".");
 }
 
-function Card({ d }: { d: Design }) {
+function Card({ d, i }: { d: Design; i: number }) {
   const p = packageOf(d);
   const slug = d.path.split("/").pop();
   return (
-    <article className="group flex flex-col overflow-hidden rounded-3xl border border-[#D9E7E9] bg-white transition hover:-translate-y-1 hover:shadow-[0_28px_60px_-30px_rgba(6,44,60,.45)]">
-      <a href={d.path} className="block overflow-hidden bg-[#EFF7F8]" tabIndex={-1} aria-hidden="true">
-        <img src={`/images/landing/designs/${slug}.jpg`} alt="" width={1280} height={800} loading="lazy"
-          className="block aspect-[16/10] w-full object-cover object-top transition duration-500 group-hover:scale-[1.03]" />
+    <B i={i + 2} className="wd-card">
+      <a className="wd-card-view" href={d.path} aria-label={`Open the ${d.name} sample site`}>
+        <img src={`/images/landing/designs/${slug}.jpg`} alt="" width={1280} height={800} loading="lazy" />
       </a>
-      <div className="flex flex-1 flex-col gap-3 p-6">
-        <div className="flex items-center justify-between gap-3">
-          <span className={`${head} rounded-full bg-[#EFF7F8] px-3 py-1 text-[11px] font-extrabold uppercase tracking-[0.1em] text-[#0F6F8B]`}>
-            {d.collection ? d.pkg : "Package design"}
-          </span>
-          <span className="text-[12px] font-semibold text-[#59717C]">{p.pages} pages{p.pages >= 15 ? "+" : ""}</span>
+      <div className="wd-card-meta">
+        <h3>{d.name}</h3>
+        <div className="wd-card-price">
+          <b>{p.from ? "from " : ""}{rand(p.other)}</b>
+          <span className="wd-muted">{p.name} · {rand(p.tribe)} on TribeTravel</span>
         </div>
-        <h2 className={`${head} text-[22px] font-extrabold tracking-[-0.02em] text-[#0A3D52]`}>{d.name}</h2>
-        <p className="text-[15px] leading-relaxed text-[#102E3B]">{about(d)}</p>
-        <p className="mt-auto text-[13px] text-[#59717C]">
-          <b className="text-[#0A3D52]">{p.name}</b> · {p.from ? "from " : ""}{rand(p.tribe)}
-        </p>
-        <div className="flex flex-wrap items-center gap-x-5 gap-y-1 border-t border-[#D9E7E9] pt-3">
-          <a href={d.path} className={`${head} inline-flex min-h-11 items-center gap-1.5 text-[14px] font-bold text-[#0F6F8B] hover:text-[#0A3D52]`}>
-            Open the sample site <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-          </a>
-          <a href="/packages" className={`${head} inline-flex min-h-11 items-center gap-1.5 text-[14px] font-bold text-[#0A3D52] hover:text-[#0F6F8B]`}>
-            Price it <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </a>
-        </div>
+        <p>{about(d)}</p>
       </div>
-    </article>
+      <div className="wd-card-links">
+        <a className="wd-link" href={d.path}>Open the sample <ArrowUpRight aria-hidden="true" /></a>
+        <a className="wd-link" href="/packages">Price it <ArrowRight aria-hidden="true" /></a>
+      </div>
+    </B>
+  );
+}
+
+function Category({ c, n }: { c: Cat; n: number }) {
+  const list = inCat(c);
+  return (
+    <div className={`wd-s wd-cat ${c.tone === "dark" ? "wd-dark" : n % 4 === 0 ? "wd-mist" : "wd-white"}`}>
+      <div className="wd-cat-head">
+        <div>
+          <B as="p" i={0} className="wd-kick"><b>({String(n).padStart(2, "0")})</b> {list.length} {list.length === 1 ? "design" : "designs"}</B>
+          <Mask className="wd-h2" lines={c.title} />
+        </div>
+        <B as="p" i={1} className="wd-lead">{c.line}</B>
+      </div>
+      <div className="wd-cat-grid" style={{ ["--cols" as string]: Math.min(3, list.length) }}>
+        {list.map((d, i) => <Card key={d.path} d={d} i={i} />)}
+      </div>
+    </div>
   );
 }
 
 export function BrowseDesigns() {
-  const [filter, setFilter] = useState("All");
-  const shown = DESIGNS.filter((d) => filter === "All" || (filter === BIGGER ? !d.collection : d.collection && d.pkg === filter));
   return (
-    <div className={`${body} min-h-screen bg-[#EFF7F8] text-[#102E3B] [color-scheme:light]`}>
-      <AifundiHeader current={BROWSE} sticky />
-      <main>
-        <section className="bg-white">
-          <div className={`${wrap} flex flex-col gap-5 py-14 sm:py-20`}>
-            <p className={`${head} flex items-center gap-2 text-[12px] font-extrabold uppercase tracking-[0.16em] text-[#0F6F8B]`}>
-              <span className="h-2 w-2 rounded-full bg-[#FF6B5C]" aria-hidden="true" />Browse designs
-            </p>
-            <h1 className={`${head} max-w-[20ch] text-[clamp(36px,5.5vw,64px)] font-extrabold leading-[1.03] tracking-[-0.04em] text-[#0A3D52] [text-wrap:balance]`}>
-              Every sample website, working and ready to try.
-            </h1>
-            <p className="max-w-[62ch] text-[17px] leading-relaxed text-[#59717C]">
-              Each one is a full site for a made-up agency, with its pages, the AI Concierge, live packages and an enquiry
-              form that lands in Tribe. The ten audience designs are the choices for a New Website; Living Map, Atlas and
-              Enterprise show what the bigger packages add. Moving your own site to Tribe? It gets the same concierge, live
-              pricing and enquiries, in your own look.
-            </p>
+    <Deck autoplay className="wd" theme={{ font: "'Instrument Sans', 'Helvetica Neue', Arial, sans-serif", accent: "#00728F" }}
+      header={<AifundiHeader current={BROWSE} over />} label="Our work">
+      <Slide name="Our work" tone="light">
+        <div className="wd-s wd-mist wd-br-intro">
+          <div style={{ display: "flex", flexDirection: "column", gap: 26 }}>
+            <B as="p" i={0} className="wd-kick">Our work <span aria-hidden="true">·</span> {DESIGNS.length} sample sites</B>
+            <Mask as="h1" className="wd-h1" lines={["Thirteen websites.", "Open any of them."]} />
+            <B as="p" i={3} className="wd-lead">
+              Each is a complete, working site for a fictional company, with its own pages, AI concierge, live packages and
+              an enquiry form. Use them the way your customers would, then pick a starting point for yours.
+            </B>
+            <B i={4} className="wd-actions">
+              <a className="wd-btn" href="#corporate">Start with Corporate <ArrowRight aria-hidden="true" /></a>
+              <a className="wd-btn line" href={START}>Start a project</a>
+            </B>
           </div>
-        </section>
-        <section className={`${wrap} flex flex-col gap-8 py-12 sm:py-16`}>
-          <div role="group" aria-label="Show designs for" className="flex flex-wrap gap-2">
-            {FILTERS.map((f) => (
-              <button key={f} type="button" aria-pressed={filter === f} onClick={() => setFilter(f)}
-                className={`${head} min-h-11 rounded-full px-4 text-[14px] font-bold transition ${filter === f ? "bg-[#0A3D52] text-white" : "border border-[#D9E7E9] bg-white text-[#0A3D52] hover:border-[#0F6F8B]"}`}>
-                {f}
-              </button>
-            ))}
-          </div>
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {shown.map((d) => <Card key={d.path} d={d} />)}
-          </div>
-        </section>
-      </main>
-      <footer className="bg-[#062C3C] text-[#C7DDE2]">
-        <div className={`${wrap} flex flex-col gap-4 py-10 text-[13px] sm:flex-row sm:items-center sm:justify-between`}>
-          <span className="flex items-center gap-3"><img src="/images/landing/mark.svg" alt="" width={28} height={28} />Websites for TribeTravel agencies, built and hosted by AIFUNDI. All prices in rand.</span>
-          <a href="/packages" className={`${head} inline-flex min-h-11 items-center gap-2 rounded-full bg-[#FF6B5C] px-5 font-bold text-white`}>Build my quote <ArrowRight className="h-4 w-4" aria-hidden="true" /></a>
+          <B i={2} className="wd-br-index">
+            <nav aria-label="Categories">
+              {CATS.map((c, i) => (
+                <a key={c.id} href={`#${c.id}`}>
+                  <span>{String(i + 2).padStart(2, "0")}</span>
+                  {c.title[0]!.replace(".", "")}
+                  <small>{inCat(c).length}</small>
+                  <ArrowRight aria-hidden="true" />
+                </a>
+              ))}
+            </nav>
+          </B>
         </div>
-      </footer>
-    </div>
+      </Slide>
+      {CATS.map((c, i) => (
+        <Slide key={c.id} name={c.title[0]!.replace(".", "")} id={c.id} tone={c.tone} dwell={12000}>
+          <Category c={c} n={i + 2} />
+        </Slide>
+      ))}
+      <Slide name="Start a project" id="start" tone="dark">
+        <div className="wd-s wd-dark wd-end">
+          <div className="wd-end-pic" aria-hidden="true"><img className="wd-kb" src="/images/studio/architecture.jpg" alt="" loading="lazy" /></div>
+          <B as="p" i={0} className="wd-kick">Seen one you like?</B>
+          <Mask as="h1" className="wd-h1" lines={["We'll make it yours,", "on your content."]} />
+          <B as="p" i={3} className="wd-lead">Every design is a starting point. We rebuild it around your brand, your words and your pictures, and give you a fixed price before we start.</B>
+          <B i={4} className="wd-actions">
+            <a className="wd-btn" href={START}>Start a project <ArrowRight aria-hidden="true" /></a>
+            <a className="wd-btn line" href="/packages">Build a quote</a>
+            <a className="wd-btn line" href="/">Back to the studio</a>
+          </B>
+        </div>
+      </Slide>
+    </Deck>
   );
 }

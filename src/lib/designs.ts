@@ -14,7 +14,7 @@ export type Design = { path: string; pkg: string; name: string; blurb: string; c
 /** In package order, cheapest first; the bar names each design by its package. Tribe Site (Window Seat) was removed from
  *  the bar on 10 Nov 2026: the demo agency's home page (/) is now the AiFundi websites landing page (src/landing/). */
 export const DESIGNS: Design[] = [
-  { path: "/designs/living-map", pkg: "Tribe Site Pro", name: "Living Map", blurb: "Tribe Site Pro (R16,500): a 10-page explorer's map with bookings and live rates" },
+  { path: "/designs/living-map", pkg: "Tribe Site Pro", name: "Tamboti", blurb: "Tribe Site Pro (R16,500): a 10-page safari house site with small-group departures, live rates and an AI concierge" },
   { path: "/designs/atlas", pkg: "Business Platform", name: "Atlas", blurb: "Business Platform (from R29,500): a turning globe, three supplier feeds and the agency's own machinery" },
   { path: "/designs/enterprise", pkg: "Enterprise", name: "Enterprise", blurb: "Enterprise (R60,000): live booking, AI concierge, automation and an app" },
   { path: "/designs/vector", pkg: "Corporate", name: "Vector", blurb: "Architectural corporate travel", collection: true },

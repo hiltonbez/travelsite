@@ -1,0 +1,72 @@
+/* The slide deck (deck.tsx): aifundi.io's "no scroll" slide show. Slides fill the screen above a progress bar. */
+.deck-root { --bar: 68px; --slow: cubic-bezier(.6, 0, .2, 1); position: relative; }
+html.deck-lock, html.deck-lock body { overflow: hidden; overscroll-behavior: none; height: 100%; }
+
+/* Before hydration (and without JS) the slides simply stack and the page scrolls. */
+.deck-root.is-flow .deck-bar { display: none; }
+.deck-root.is-flow .deck-slide { position: relative; min-height: 100svh; }
+
+.deck-root.is-deck .deck-main { position: relative; height: 100svh; overflow: clip; background: var(--deck-bg); }
+.deck-root.is-deck .deck-slide {
+  position: absolute; inset: 0 0 var(--bar); overflow: hidden auto; overscroll-behavior: contain;
+  scrollbar-width: thin; z-index: 1; visibility: hidden; transform: translateX(101%);
+}
+.deck-root.is-deck .deck-slide.is-on { visibility: visible; transform: none; z-index: 2; }
+.deck-root.is-deck .deck-slide.is-leaving { visibility: visible; z-index: 1; }
+.deck-root.is-deck .deck-slide.enter-right { animation: deck-enter-r 1s var(--slow) both; }
+.deck-root.is-deck .deck-slide.enter-left { animation: deck-enter-l 1s var(--slow) both; }
+.deck-root.is-deck .deck-slide.leave-left { animation: deck-leave-l 1s var(--slow) both; }
+.deck-root.is-deck .deck-slide.leave-right { animation: deck-leave-r 1s var(--slow) both; }
+@keyframes deck-enter-r { from { transform: translateX(100%); } to { transform: none; } }
+@keyframes deck-enter-l { from { transform: translateX(-100%); } to { transform: none; } }
+@keyframes deck-leave-l { from { transform: none; opacity: 1; } to { transform: translateX(-30%); opacity: .2; } }
+@keyframes deck-leave-r { from { transform: none; opacity: 1; } to { transform: translateX(30%); opacity: .2; } }
+
+/* Build-in: words and pictures arrive in order when the slide lands. */
+.deck-root.is-deck [data-b] { opacity: 0; translate: 0 22px; transition: opacity .7s var(--slow), translate .9s var(--slow); transition-delay: calc(var(--i, 0) * 90ms + 250ms); }
+.deck-root.is-deck .is-built [data-b] { opacity: 1; translate: none; }
+
+/* The bar */
+.deck-bar {
+  position: fixed; inset: auto 0 0; height: var(--bar); z-index: 40;
+  display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto 1fr; align-items: center; column-gap: 24px;
+  padding: 0 clamp(20px, 3.6vw, 72px); padding-right: max(clamp(20px, 3.6vw, 72px), 180px);
+  background: var(--deck-bg); color: var(--deck-fg); font-family: var(--deck-font);
+  transition: background-color .8s, color .8s;
+}
+.deck-track { grid-column: 1 / -1; display: flex; gap: 6px; padding-top: 10px; }
+.deck-track button { flex: 1; height: 14px; position: relative; background: none; border: 0; padding: 0; cursor: pointer; color: inherit; }
+.deck-track button::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2px; margin-top: -1px; background: currentColor; opacity: .18; }
+.deck-track b { position: absolute; left: 0; right: 0; top: 50%; height: 2px; margin-top: -1px; display: block; background: currentColor; transform-origin: 0 50%; transform: scaleX(0); }
+.deck-track button[aria-current] b { background: var(--deck-accent); }
+.deck-where { margin: 0; font-size: .9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: .85; letter-spacing: .02em; }
+.deck-where span { font-variant-numeric: tabular-nums; font-weight: 600; }
+.deck-where em { font-style: normal; opacity: .7; margin-left: .6em; }
+.deck-keys { display: flex; align-items: center; gap: 6px; }
+.deck-keys button { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; justify-content: center; background: none; border: 0; color: inherit; cursor: pointer; font: inherit; font-size: .9rem; }
+.deck-hold { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; padding: 0 8px; }
+.deck-keys svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+.deck-prev[disabled] { opacity: .3; cursor: default; }
+.deck-next { width: 52px; height: 44px; background: var(--deck-fg) !important; color: var(--deck-bg) !important; transition: background-color .4s, color .4s; }
+.deck-next:hover { background: var(--deck-accent) !important; color: #fff !important; }
+.deck-next.is-again svg { rotate: 180deg; }
+.deck-keys button:focus-visible, .deck-track button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.deck-foot { position: absolute; inset: auto 0 var(--bar); z-index: 3; }
+
+@media (max-width: 860px) {
+  .deck-root { --bar: 60px; }
+  .deck-bar { column-gap: 12px; padding-right: 84px; }
+  .deck-track { gap: 3px; padding-top: 8px; }
+  .deck-where { font-size: .8rem; }
+  .deck-where em { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .deck-root.is-deck .deck-slide { animation: none !important; }
+  .deck-root.is-deck [data-b] { transition: none; opacity: 1; translate: none; }
+}
+@media print {
+  html.deck-lock, html.deck-lock body { overflow: visible; height: auto; }
+  .deck-bar { display: none; }
+  .deck-root.is-deck .deck-main { height: auto; }
+  .deck-root.is-deck .deck-slide { position: relative; visibility: visible; transform: none; inset: auto; min-height: 100vh; }
+}

@@ -1,65 +1,67 @@
 // Workflow automation as an animated flow: a lead arrives, the AI chat qualifies it, a quote goes out, WhatsApp and
-// email fire, a reminder follows if it goes quiet, the booking is confirmed and the supplier is told. The nodes light
-// up in turn with a pulse running along each connector, and the messages each step sends appear beside it.
-// Example data (one sample enquiry), labelled as such. With reduced motion every step shows lit.
+// email fire, a reminder follows if it goes quiet, the booking is confirmed and the supplier is told. The steps
+// light up in turn while their slide is showing, with a pulse running along each connector, and the messages each
+// step sends appear beside it. Example data (one sample enquiry), labelled as such. With reduced motion every step
+// shows lit.
 import { useEffect, useState, type ReactNode } from "react";
-import { Bell, Building2, CheckCircle2, FileText, Inbox, Mail, MessageCircle, RotateCcw, Sparkles } from "lucide-react";
+import { Bell, Building2, CheckCircle2, FileText, Inbox, Mail, MessageCircle, MessagesSquare, Send } from "lucide-react";
 import { BRAND } from "@/designs/shared";
-import { ExampleTag} from "@/designs/atlas/parts";
-import { useInView } from "@/designs/atlas/hooks";
-import { card, display, label, mono, muted } from "@/designs/atlas/theme";
+import { reducedMotion, useOnStage } from "@/designs/atlas/hooks";
+import { display, label, mono } from "@/designs/atlas/theme";
 
 export const STEPS = [
-  { icon: Inbox, title: "Lead arrives", text: "Website quote form: Zanzibar, 2 adults, June", time: "09:14", colour: "#1D6FD8" },
-  { icon: Sparkles, title: "AI chat qualifies", text: "Budget, dates and who's travelling, in 4 messages", time: "09:16", colour: "#6A52E8" },
-  { icon: FileText, title: "Quote goes out", text: "Q-1061 built from live Thompsons rates, checked by Thandi", time: "11:02", colour: "#0E9FAE" },
-  { icon: MessageCircle, title: "WhatsApp + email", text: "The client gets both, with a link to view and accept", time: "11:02", colour: "#16A34A" },
-  { icon: Bell, title: "Reminder if quiet", text: "Not opened in 3 days? Thandi gets a nudge", time: "Day 3", colour: "#F08C2E", branch: true },
-  { icon: CheckCircle2, title: "Booking confirmed", text: "Accepted online; 2 seats held on the 3 July departure", time: "Day 4", colour: "#15803D" },
-  { icon: Building2, title: "Supplier notified", text: "Thompsons gets the booking and the travellers' names", time: "Day 4", colour: "#C2570C" },
+  { icon: Inbox, title: "Lead arrives", text: "Quote form: Zanzibar, 2 adults, June", time: "09:14" },
+  { icon: MessagesSquare, title: "AI chat qualifies", text: "Budget, dates and travellers, in 4 messages", time: "09:16" },
+  { icon: FileText, title: "Quote goes out", text: "Q-1061 from live Thompsons rates, checked by Thandi", time: "11:02" },
+  { icon: Send, title: "WhatsApp + email", text: "The client gets both, with a link to accept", time: "11:02" },
+  { icon: Bell, title: "Reminder if quiet", text: "Not opened in 3 days? Thandi gets a nudge", time: "Day 3", branch: true },
+  { icon: CheckCircle2, title: "Booking confirmed", text: "Accepted online; 2 seats held on 3 July", time: "Day 4" },
+  { icon: Building2, title: "Supplier notified", text: "Thompsons gets the booking and the names", time: "Day 4" },
 ] as const;
 
-/** Which step the flow has reached: it starts when scrolled into view and loops, pausing on the finished run. */
-function useSteps() {
-  const [ref, seen] = useInView<HTMLDivElement>(0.3);
+/** Which step the flow has reached: it starts when its slide arrives and loops, pausing on the finished run. */
+export function useSteps() {
+  const on = useOnStage(700);
   const [step, setStep] = useState<number>(STEPS.length);           // prerendered and reduced motion: all lit
   useEffect(() => {
-    if (!seen || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!on || reducedMotion()) return;
     let at = 0;
     setStep(0);
     const id = window.setInterval(() => {
       if (document.hidden) return;
       at = at >= STEPS.length + 2 ? 0 : at + 1;           // hold the finished run for two beats, then start again
       setStep(Math.min(at, STEPS.length));
-    }, 1500);
+    }, 1400);
     return () => clearInterval(id);
-  }, [seen]);
-  return [ref, step] as const;
+  }, [on]);
+  return step;
 }
 
-export function FlowDiagram({ step }: { step: number }) {
+/** The flow. On a night slide (`dark`) the lit steps glow brass; on paper they turn ink. */
+export function FlowDiagram({ step, dark = false }: { step: number; dark?: boolean }) {
+  const litBg = dark ? "#D6B97F" : "#0C1B2A", litFg = dark ? "#0C1B2A" : "#FFFFFF";
   return (
-    <ol className="flex flex-col xl:flex-row xl:items-stretch">
+    <ol className="flex flex-col min-[1100px]:flex-row min-[1100px]:items-stretch">
       {STEPS.map((s, i) => {
         const Icon = s.icon, lit = i <= step, active = i === step;
         return (
-          <li key={s.title} className="flex flex-col xl:min-w-0 xl:flex-1 xl:flex-row xl:items-center">
+          <li key={s.title} className="flex flex-col min-[1100px]:min-w-0 min-[1100px]:flex-1 min-[1100px]:flex-row min-[1100px]:items-center">
             {i > 0 && (
               <span aria-hidden="true" data-lit={lit} className="atlas-link">
-                <span className="fill" style={{ background: `linear-gradient(90deg, ${STEPS[i - 1]!.colour}, ${s.colour})` }} />
-                {active && <span className="pulse" style={{ background: s.colour }} />}
+                <span className="fill" style={{ background: litBg }} />
+                {active && <span className="pulse" style={{ background: litBg }} />}
               </span>
             )}
-            <div data-lit={lit} className={`group relative flex flex-1 items-start gap-3.5 rounded-[22px] border p-3.5 transition duration-500 xl:flex-col xl:items-center xl:gap-3 xl:p-3 xl:text-center ${"branch" in s ? "border-dashed" : ""} ${lit ? "border-[#0B2340]/10 bg-white shadow-[0_16px_40px_-28px_rgba(11,35,64,.55)]" : "border-[#0B2340]/8 bg-white/50"}`}>
-              <span className="relative flex h-12 w-12 flex-none items-center justify-center rounded-2xl text-white transition duration-500"
-                style={{ background: lit ? s.colour : "#C9D6E6" }}>
-                <Icon className="h-5 w-5" />
-                {active && <span className="atlas-ring absolute inset-0 rounded-2xl" style={{ color: s.colour }} />}
+            <div className={`flex flex-1 items-start gap-3.5 py-1.5 transition-opacity duration-700 min-[1100px]:flex-col min-[1100px]:items-start min-[1100px]:gap-4 min-[1100px]:py-0 ${lit ? "opacity-100" : "opacity-45"}`}>
+              <span className={`relative flex h-11 w-11 flex-none items-center justify-center border transition-colors duration-700 ${"branch" in s ? "border-dashed" : ""}`}
+                style={{ background: lit ? litBg : "transparent", color: lit ? litFg : "currentColor", borderColor: lit ? litBg : dark ? "rgb(255 255 255 / .25)" : "rgb(12 27 42 / .2)" }}>
+                <Icon className="h-[18px] w-[18px]" strokeWidth={1.6} />
+                {active && <span className="atlas-ring absolute inset-0" style={{ color: litBg }} />}
               </span>
-              <span className="flex min-w-0 flex-col gap-0.5">
-                <span className={`${mono} text-[11px] ${muted}`}>{s.time}{"branch" in s ? " · only if quiet" : ""}</span>
-                <b className="text-[15px] leading-tight">{s.title}</b>
-                <span className={`text-[13px] leading-snug ${muted}`}>{s.text}</span>
+              <span className="flex min-w-0 flex-col gap-1 min-[1100px]:pr-2">
+                <span className={`${mono} text-[11px] opacity-60`}>{s.time}{"branch" in s ? " · only if quiet" : ""}</span>
+                <b className="text-[15px] leading-tight font-semibold">{s.title}</b>
+                <span className="text-[13px] leading-snug opacity-70">{s.text}</span>
               </span>
             </div>
           </li>
@@ -69,60 +71,37 @@ export function FlowDiagram({ step }: { step: number }) {
   );
 }
 
-/** The flow on its own (home teaser), with its label. */
-export function FlowTeaser() {
-  const [ref, step] = useSteps();
-  return (
-    <div ref={ref} className="flex flex-col gap-4">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <span className={`${label} ${muted}`}>One enquiry, start to finish</span>
-        <ExampleTag>Example run</ExampleTag>
-      </div>
-      <FlowDiagram step={step} />
-    </div>
-  );
-}
-
-/** The Automation page's run: the flow, and beside it what each step sent, appearing as the steps light up. */
-export function FlowRun() {
-  const [ref, step] = useSteps();
+/** What the flow sent, appearing as the steps light up (the Automation page's second slide). */
+export function SentMessages({ step }: { step: number }) {
   const sent = (i: number) => step >= i;
   return (
-    <div ref={ref} className="flex flex-col gap-8">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <span className={`flex items-center gap-2 ${label} ${muted}`}><RotateCcw className="h-3.5 w-3.5" /> Runs for every enquiry, every day</span>
-        <ExampleTag>Example run</ExampleTag>
-      </div>
-      <FlowDiagram step={step} />
-      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4" aria-label="What the flow sent">
-        <Sent on={sent(3)} icon={MessageCircle} channel="WhatsApp to Naledi · 11:02" tone="green">
-          Hi Naledi! It's Thandi from {BRAND.name}. Your Zanzibar quote <b>Q-1061</b> is ready: 8 nights, flights and transfers. Tap to view and accept.
-        </Sent>
-        <Sent on={sent(3)} icon={Mail} channel="Email to Naledi · 11:02">
-          <b>Your quote is ready: Zanzibar, July 2027</b><br />Day by day, with prices and photos, and a button to accept.
-        </Sent>
-        <Sent on={sent(4)} icon={Bell} channel="Reminder to Thandi · day 3" tone="warm">
-          Naledi hasn't opened Q-1061 in 3 days. Her last message: “Can we add Stone Town?”
-        </Sent>
-        <Sent on={sent(6)} icon={Building2} channel="Email to Thompsons · day 4">
-          <b>New booking:</b> Zanzibar & Stone Town, 3 July 2027, 2 adults. Names and passport details attached.
-        </Sent>
-      </div>
+    <div className="grid gap-4 md:grid-cols-2" aria-label="What the flow sent">
+      <Sent on={sent(3)} icon={MessageCircle} channel="WhatsApp to Naledi · 11:02" colour="#3C9A96">
+        Hi Naledi, it's Thandi from {BRAND.name}. Your Zanzibar quote <b>Q-1061</b> is ready: 8 nights, flights and transfers. Tap to view and accept.
+      </Sent>
+      <Sent on={sent(3)} icon={Mail} channel="Email to Naledi · 11:02" colour="#7F9BBE">
+        <b>Your quote is ready: Zanzibar, July 2027</b><br />Day by day, with prices and photos, and a button to accept.
+      </Sent>
+      <Sent on={sent(4)} icon={Bell} channel="Reminder to Thandi · day 3" colour="#C29A55">
+        Naledi hasn't opened Q-1061 in 3 days. Her last message: “Can we add Stone Town?”
+      </Sent>
+      <Sent on={sent(6)} icon={Building2} channel="Email to Thompsons · day 4" colour="#0C1B2A">
+        <b>New booking:</b> Zanzibar & Stone Town, 3 July 2027, 2 adults. Names and passport details attached.
+      </Sent>
     </div>
   );
 }
 
-function Sent({ on, icon: Icon, channel, tone, children }: { on: boolean; icon: typeof Bell; channel: string; tone?: "green" | "warm"; children: ReactNode }) {
-  const bg = tone === "green" ? "bg-[#E7F8EE] border-[#16A34A]/20" : tone === "warm" ? "bg-[#FFF3E0] border-[#F08C2E]/30" : "bg-white border-[#0B2340]/8";
+function Sent({ on, icon: Icon, channel, colour, children }: { on: boolean; icon: typeof Bell; channel: string; colour: string; children: ReactNode }) {
   return (
-    <div className={`flex flex-col gap-2 rounded-[22px] border p-4 text-sm leading-relaxed transition duration-700 ${bg} ${on ? "translate-y-0 opacity-100" : "translate-y-3 opacity-35"}`}>
-      <span className={`flex items-center gap-2 ${mono} text-[11px] ${muted}`}><Icon className="h-4 w-4" /> {channel}</span>
+    <div className={`flex flex-col gap-2 border-l-2 bg-white p-5 text-[15px] leading-relaxed shadow-[0_24px_50px_-40px_rgba(11,26,40,.5)] transition-[opacity,translate] duration-700 ${on ? "translate-y-0 opacity-100" : "translate-y-3 opacity-30"}`} style={{ borderColor: colour }}>
+      <span className={`flex items-center gap-2 ${mono} text-[11px] text-[#566676]`}><Icon className="h-4 w-4" strokeWidth={1.6} /> {channel}</span>
       <p>{children}</p>
     </div>
   );
 }
 
-/** The rules behind the flow, as the agency writes them in TribeTravel. Example rules. */
+/** The rules behind the flow, as the agency writes them in TribeTravel. Example rules. For a night slide. */
 export function Rules() {
   const rules: [string, string][] = [
     ["When a quote isn't opened in 3 days", "remind the consultant on WhatsApp, with a suggested follow-up"],
@@ -132,11 +111,12 @@ export function Rules() {
     ["Seven days before departure", "send documents, transfer times and the WhatsApp number for help"],
   ];
   return (
-    <ul className={`flex flex-col divide-y divide-[#0B2340]/8 ${card}`}>
-      {rules.map(([when, then]) => (
-        <li key={when} className="flex flex-col gap-1 px-5 py-4 sm:flex-row sm:items-baseline sm:gap-3">
-          <b className={`${display} flex-none text-[17px] sm:w-[44%]`}>{when}</b>
-          <span className={muted}>→ {then}</span>
+    <ul className="flex flex-col border-t border-white/12">
+      {rules.map(([when, then], i) => (
+        <li key={when} data-b="" style={{ ["--i" as string]: 3 + i }} className="grid gap-1 border-b border-white/12 py-4 md:grid-cols-[3rem_1fr_1.1fr] md:items-baseline md:gap-6">
+          <span className={`${label} text-[#D6B97F]`}>0{i + 1}</span>
+          <b className={`${display} text-[21px] leading-snug`}>{when}</b>
+          <span className="text-[15px] text-white/70">→ {then}</span>
         </li>
       ))}
     </ul>
