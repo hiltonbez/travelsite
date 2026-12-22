@@ -1,8 +1,9 @@
 // Tamboti's ten pages, each a deck of full-screen slides: home, the regions (and one page per region), small-group
 // departures, plan your safari (seats, tailor-made, a call), specials (live Beachcomber rates), guest stories,
 // conservation and guiding, contact and the POPIA privacy notice.
+import { createPortal } from "react-dom";
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
-import { B, Slide } from "@/site-kit/deck";
+import { B, Slide, useSlide } from "@/site-kit/deck";
 import { WhatsAppIcon, contact, mailto, tel } from "@/designs/shared";
 import { DEPARTURES, GUIDES, PHOTO, REGIONS, STORIES, region } from "@/designs/living-map/content";
 import {
@@ -18,16 +19,30 @@ const ix = (i: number) => ({ "--i": i }) as CSSProperties;
 
 function HeroVideo({ src, poster }: { src: string; poster?: string }) {
   const ref = useRef<HTMLVideoElement>(null);
+  const anchorRef = useRef<HTMLElement>(null);
   const [muted, setMuted] = useState(true);
-  useEffect(() => { ref.current?.play().catch(() => {}); }, []);
+  const [portalTarget, setPortalTarget] = useState<Element | null>(null);
+  const { active } = useSlide();
+  useEffect(() => {
+    const el = anchorRef.current;
+    if (el) setPortalTarget(el.closest(".deck-root"));
+  }, []);
+  useEffect(() => { if (active) ref.current?.play().catch(() => {}); }, [active]);
   const toggle = () => { if (ref.current) { ref.current.muted = !muted; setMuted(!muted); } };
   return (
-    <figure className="tb-photo tb-shade">
-      <video ref={ref} src={src} poster={poster} muted loop playsInline preload="auto"
-        style={{ width: "100%", height: "100%", objectFit: "cover" }} />
-      <button onClick={toggle} aria-label={muted ? "Unmute" : "Mute"}
-        className="tb-sound-toggle">{muted ? "\u{1F507}" : "\u{1F50A}"}</button>
-    </figure>
+    <>
+      {portalTarget && createPortal(
+        <div className="tb-hero-video-portal" style={{ display: active ? "block" : "none" }}>
+          <video ref={ref} src={src} poster={poster} muted loop playsInline preload="auto"
+            style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+        </div>,
+        portalTarget
+      )}
+      <figure ref={anchorRef} className="tb-photo tb-shade">
+        <button onClick={toggle} aria-label={muted ? "Unmute" : "Mute"}
+          className="tb-sound-toggle">{muted ? "\u{1F507}" : "\u{1F50A}"}</button>
+      </figure>
+    </>
   );
 }
 
@@ -137,7 +152,7 @@ export function LivingMapHome() {
     <SafariSite current={BASE}>
       {(paper) => (
         <>
-          <Slide name="Welcome" tone="dark">
+          <Slide name="Welcome" tone="dark" className="tb-has-video">
             <Hero photo={PHOTO.elephantsDusk} alt="Two elephants on an open plain at dusk"
               video="/videos/tamboti-hero.mp4"
               eyebrow="Private & small-group safaris · Southern and East Africa"

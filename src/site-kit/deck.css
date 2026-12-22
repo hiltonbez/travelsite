@@ -6,13 +6,13 @@ html.deck-lock, html.deck-lock body { overflow: hidden; overscroll-behavior: non
 .deck-root.is-flow .deck-bar { display: none; }
 .deck-root.is-flow .deck-slide { position: relative; min-height: 100svh; }
 
-.deck-root.is-deck .deck-main { position: relative; height: 100svh; overflow: clip; background: var(--deck-bg); }
+.deck-root.is-deck .deck-main { position: relative; height: 100svh; overflow: clip; }
 .deck-root.is-deck .deck-slide {
   position: absolute; inset: 0 0 var(--bar); overflow: hidden auto; overscroll-behavior: contain;
-  scrollbar-width: thin; z-index: 1; visibility: hidden; opacity: 0; transform: translateX(101%);
+  scrollbar-width: thin; z-index: 1; display: none; background: var(--deck-bg);
 }
-.deck-root.is-deck .deck-slide.is-on { visibility: visible; opacity: 1; transform: none; z-index: 2; }
-.deck-root.is-deck .deck-slide.is-leaving { visibility: visible; opacity: 1; z-index: 1; }
+.deck-root.is-deck .deck-slide.is-on { display: block; visibility: visible; opacity: 1; transform: none; z-index: 2; }
+.deck-root.is-deck .deck-slide.is-leaving { display: block; visibility: visible; opacity: 1; z-index: 1; }
 .deck-root.is-deck .deck-slide.enter-right { animation: deck-enter-r 1s var(--slow) both; }
 .deck-root.is-deck .deck-slide.enter-left { animation: deck-enter-l 1s var(--slow) both; }
 .deck-root.is-deck .deck-slide.leave-left { animation: deck-leave-l 1s var(--slow) both; }
@@ -68,5 +68,5 @@ html.deck-lock, html.deck-lock body { overflow: hidden; overscroll-behavior: non
   html.deck-lock, html.deck-lock body { overflow: visible; height: auto; }
   .deck-bar { display: none; }
   .deck-root.is-deck .deck-main { height: auto; }
-  .deck-root.is-deck .deck-slide { position: relative; visibility: visible; transform: none; inset: auto; min-height: 100vh; }
+  .deck-root.is-deck .deck-slide { display: block; position: relative; visibility: visible; transform: none; inset: auto; min-height: 100vh; }
 }
