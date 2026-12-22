@@ -154,7 +154,7 @@ export function LivingMapHome() {
         <>
           <Slide name="Welcome" tone="dark" className="tb-has-video">
             <Hero photo={PHOTO.elephantsDusk} alt="Two elephants on an open plain at dusk"
-              video="/videos/tamboti-hero.mp4"
+              video="/videos/tamboti-hero.mp4?v=2"
               eyebrow="Private & small-group safaris · Southern and East Africa"
               lines={["Where the wild", "still keeps", <em key="e">its own time.</em>]}
               lede="Six regions, twelve guides and twenty-eight years of knowing which camp, which month and which guide."
