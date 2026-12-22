@@ -16,7 +16,7 @@ function Build({ title, note, children, className = "" }: { title: string; note?
   const [armed, setArmed] = useState(false);
   useEffect(() => setArmed(true), []);
   return (
-    <div data-armed={armed} data-built={on} className={`atlas-build flex min-w-0 flex-col gap-4 p-5 ${card} ${className}`}>
+    <div data-armed={armed} data-built={on} className={`atlas-build atl-pad-sp flex min-w-0 flex-col gap-4 p-5 ${card} ${className}`}>
       <div className="flex items-baseline justify-between gap-3 border-b border-[#0C1B2A]/8 pb-3">
         <b className="text-[14px] font-semibold">{title}</b>
         {note && <span className={`${mono} text-[11px] ${muted}`}>{note}</span>}
@@ -33,7 +33,7 @@ export function Kpis() {
         <div key={k.name} className="atl-kpi flex flex-col gap-2 bg-white p-5">
           <span className={`${label} ${muted}`}>{k.name}</span>
           <b className={`${display} text-[clamp(30px,3.6vw,50px)] leading-none`}><CountUp value={k.value} prefix={k.prefix} suffix={k.suffix} decimals={k.decimals} /></b>
-          <span className="text-xs font-semibold text-[#2E7D79]">{k.change}</span>
+          <span className="atl-sp-hide text-xs font-semibold text-[#2E7D79]">{k.change}</span>
         </div>
       ))}
     </div>
@@ -228,7 +228,7 @@ export function ClientList() {
   // Rows keep their place in the DOM (sorted by name) and slide to their new position, so the list reorders smoothly.
   const order = new Map(rows.map((c, i) => [c.name, i]));
   return (
-    <div className={`flex min-w-0 flex-col gap-2 p-4 sm:p-5 ${card}`}>
+    <div className={`atl-pad-sp flex min-w-0 flex-col gap-2 p-4 sm:p-5 ${card}`}>
       <div className="flex items-center justify-between gap-3">
         <b className="flex items-center gap-2 text-[14px] font-semibold"><UserRound className="h-4 w-4 text-[#1F4E79]" strokeWidth={1.6} /> Clients · by latest activity</b>
         <span className={`flex items-center gap-1.5 ${mono} text-[11px] ${muted}`}><LiveDot /> Live</span>

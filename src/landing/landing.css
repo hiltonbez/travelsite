@@ -438,3 +438,24 @@
   .deck-root.is-deck .wd-mask > span > span { transform: none; }
   .wd-msg, .wd-lead-card, .wd-typing { opacity: 1; translate: none; transform: none; }
 }
+
+/* Short phones (iPhone SE and similar, about 667px tall): tighten the Work page so each slide fits. */
+@media (max-width: 860px) and (max-height: 740px) {
+  .wd-br-intro .wd-h1 { font-size: 2.125rem; }
+  .wd-br-intro .wd-actions { display: none; }
+  .wd-br-index a { padding: 6px 0; }
+  .wd-br-name small { display: none; }
+  .wd-starter .wd-h2, .wd-cat .wd-h2, .wd-big .wd-h2 { font-size: 1.875rem; }
+  .wd-plan { padding-top: 12px; padding-bottom: 12px; }
+  .wd-cat .wd-cat-head .wd-lead { display: none; }
+  .wd-cat .wd-card-view { max-height: 30svh; }
+  .wd-big-sample .wd-card-view { max-height: 15svh; }
+  .wd-big .wd-price p.wd-muted { font-size: .8125rem; }
+  .wd-big-adds > p.wd-muted { display: none; }
+  .wd-big-adds ul { gap: 2px; }
+  .wd-big-adds li { padding-top: 2px; padding-bottom: 2px; }
+  .wd-big-sample .wd-card-view { max-height: 13svh; }
+  .wd-starter .wd-plan .wd-price p.wd-muted { display: none; }
+  .wd-starter .wd-styles-pics { max-height: 8svh; }
+  .wd-starter-grid { gap: 10px; }
+}

@@ -177,7 +177,7 @@ export function FeedColumns({ match, height = "min(46svh,420px)" }: { match?: st
         {shown.map((f, n) => {
           const s = state[f.key], list = items[f.key].filter(fits);
           return (
-            <section key={f.key} data-b="" aria-label={f.name} className={`flex min-w-0 flex-col gap-3 p-4 ${card}`} style={{ "--feed": f.colour, ["--i" as string]: 3 + n } as CSSProperties}>
+            <section key={f.key} data-b="" aria-label={f.name} className={`atl-pad-sp flex min-w-0 flex-col gap-3 p-4 ${card}`} style={{ "--feed": f.colour, ["--i" as string]: 3 + n } as CSSProperties}>
               <header className="flex items-center gap-3 border-b border-[#0C1B2A]/8 pb-3">
                 <span aria-hidden="true" className="h-8 w-8 flex-none rounded-full border border-[var(--feed)] p-[5px]"><span className="block h-full w-full rounded-full bg-[var(--feed)]" /></span>
                 <span className="flex min-w-0 flex-1 flex-col">
@@ -197,7 +197,7 @@ export function FeedColumns({ match, height = "min(46svh,420px)" }: { match?: st
                   list.slice(0, match ? 6 : 24).map((item) => <Row key={item.id} item={item} onOpen={() => open(item)} />)
                 )}
               </div>
-              <p className={`mt-auto ${mono} text-[11px] ${muted}`}>
+              <p className={`atl-sp-hide mt-auto ${mono} text-[11px] ${muted}`}>
                 {f.example ? "Example packages: how a third supplier's feed would look." : s === null ? "Connecting…" : Array.isArray(s) ? `${s.length} packages · straight from ${f.name} through TribeTravel` : "Will retry on your next visit"}
               </p>
             </section>

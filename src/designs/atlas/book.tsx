@@ -64,7 +64,7 @@ export function Departures({ count = DEPARTURES.length }: { count?: number }) {
           const l = left[d.id]!;
           return (
             <article key={d.id} data-b="" style={{ ["--i" as string]: 3 + i }} className={`flex min-w-0 overflow-hidden ${card} ${count > 3 ? "flex-row" : "flex-col"}`}>
-              <div className={`atlas-zoom relative flex-none ${count > 3 ? "w-[34%]" : "h-[clamp(110px,22svh,230px)]"}`}>
+              <div className={`atlas-zoom relative flex-none ${count > 3 ? "w-[34%]" : "atl-dep-img h-[clamp(110px,22svh,230px)]"}`}>
                 <img src={d.image} alt={d.title} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
                 {just === d.id && <span className="atlas-pop absolute inset-x-0 bottom-0 bg-[#0C1B2A]/85 px-3 py-1.5 text-[11px] font-semibold text-white">A seat was just booked</span>}
               </div>

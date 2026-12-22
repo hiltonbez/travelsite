@@ -45,7 +45,7 @@ function Header({ current }: { current: string }) {
   const here = (href: string) => href === current || (href !== BASE && current.startsWith(href));
   return (
     <>
-      <header className="atlas-head fixed inset-x-0 top-0 z-30 flex items-center justify-between gap-6 px-[clamp(20px,4.4vw,80px)] py-4">
+      <header className="atlas-head atl-headbar fixed inset-x-0 top-0 z-30 flex items-center justify-between gap-6 px-[clamp(20px,4.4vw,80px)] py-4">
         <Logo />
         <nav aria-label="Main" className="hidden items-center gap-6 xl:flex">
           {MENU.slice(0, 6).map(([href, text]) => (
@@ -144,7 +144,7 @@ export function FooterRow() {
         <a href={contact.whatsapp} target="_blank" rel="noreferrer" className={`${link} gap-2`}><WhatsAppIcon className="h-4 w-4" /> WhatsApp</a>
         <a href={`${BASE}/privacy`} className={link}>Privacy (POPIA)</a>
       </div>
-      <span className={`${label} text-white/45`}>{BRAND.name} · a TribeTravel website</span>
+      <span className={`atl-sp-hide ${label} text-white/45`}>{BRAND.name} · a TribeTravel website</span>
     </div>
   );
 }

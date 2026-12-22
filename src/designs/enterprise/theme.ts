@@ -28,7 +28,7 @@ export const brassOnLight = "text-[#7E6440]";
 export const soft = "text-[#A39F95]";
 export const softOnLight = "text-[#5D6068]";
 export const h1 = `${serif} text-[clamp(44px,6.4vw,108px)] leading-[0.95]`;
-export const h2 = `${serif} text-[clamp(36px,4.2vw,68px)] leading-[0.98] max-[860px]:text-[32px]`;
+export const h2 = `ent-h2 ${serif} text-[clamp(36px,4.2vw,68px)] leading-[0.98] max-[860px]:text-[32px]`;
 export const h3 = `${serif} text-[clamp(26px,2.3vw,36px)] leading-[1.05]`;
 export const panel = "border border-[#ECE6DA]/12 bg-[#121822]/80";
 export const btn =
@@ -41,13 +41,13 @@ export const ghostOnLight =
   "inline-flex min-h-12 items-center justify-center gap-3 border border-[#161B22]/30 px-7 text-[12px] font-semibold uppercase tracking-[0.18em] transition-colors duration-500 hover:border-[#7E6440] hover:text-[#7E6440]";
 /** An underlined field, for forms on a dark slide. */
 export const input =
-  "min-h-11 w-full rounded-none border-0 border-b border-[#ECE6DA]/25 bg-transparent px-0 text-[16px] text-[#ECE6DA] outline-none transition-colors placeholder:text-[#A39F95]/70 focus:border-[#D6C09A] [color-scheme:dark]";
+  "ent-input min-h-11 w-full rounded-none border-0 border-b border-[#ECE6DA]/25 bg-transparent px-0 text-[16px] text-[#ECE6DA] outline-none transition-colors placeholder:text-[#A39F95]/70 focus:border-[#D6C09A] [color-scheme:dark]";
 /** A boxed field, for dialogs and chat. */
 export const inputBox =
   "min-h-12 w-full rounded-none border border-[#ECE6DA]/18 bg-[#080B10]/60 px-4 text-[15px] text-[#ECE6DA] outline-none transition-colors placeholder:text-[#A39F95]/70 focus:border-[#D6C09A] [color-scheme:dark]";
 /** Room for the fixed header above a slide's content, and the gutter either side. On phones the top is tighter and
- *  the bottom keeps clear of the demo badge's bar, so each slide fits one screen. */
-export const pad = "px-[clamp(20px,5vw,88px)] pt-[clamp(84px,12vh,124px)] pb-[clamp(20px,4.5vh,52px)] max-[860px]:pt-[84px] max-[860px]:pb-[56px]";
+ *  the bottom keeps clear of the demo badge's bar, so each slide fits one screen (short phones: see enterprise.css). */
+export const pad = "ent-pad px-[clamp(20px,5vw,88px)] pt-[clamp(84px,12vh,124px)] pb-[clamp(20px,4.5vh,52px)] max-[860px]:pt-[84px] max-[860px]:pb-[56px]";
 
 /** Every page of the Enterprise site lives under this path. */
 export const BASE = "/designs/enterprise";

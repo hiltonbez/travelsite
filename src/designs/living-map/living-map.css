@@ -791,6 +791,100 @@ button.tb-seat:disabled { cursor: not-allowed; }
   .tb-privacy .tb-swipe { margin-top: -6px; }
 }
 
+/* ------------------------------------------------------------------ short phones (iPhone SE and the like)
+   Tighter spacing, headings a step smaller, shorter pictures, and the second-order lines give way. */
+@media (max-width: 860px) and (max-height: 740px) {
+  .tb-pad { padding-top: 78px; padding-bottom: 14px; }
+  .tb-story-text { padding-top: 16px; }
+  .tb-days-text { padding-top: 14px; }
+  .tb-h2 { font-size: clamp(24px, 6.6vw, 29px); margin-top: 6px; }
+  .tb-body { font-size: 14px; margin-top: 8px; }
+  .tb-stats { margin-top: 12px; padding-top: 10px; }
+  .tb-stats small { margin-top: 4px; }
+  .tb-num { font-size: 26px; }
+  .tb-swipe { margin-top: 4px; }
+
+  /* The house, our story */
+  .tb-house { gap: 12px; }
+  .tb-house-photo { height: 17svh; }
+  .tb-stats + div { margin-top: 10px; }
+
+  /* The map and the regions */
+  .tb-region-list { margin-top: 10px; }
+  .tb-region-list a { min-height: 68px; padding: 8px 12px; }
+  .tb-map { height: 34svh; }
+  .tb-accordion { padding: 72px 0 60px; }
+  .tb-acc { min-height: 0; }
+  .tb-acc-copy { bottom: 10px; gap: 4px; }
+  .tb-acc-copy b { font-size: 22px; }
+
+  /* Departures */
+  .tb-depslide { gap: 10px; }
+  .tb-depslide-side { gap: 10px; }
+  .tb-depslide-side .tb-h2 { font-size: clamp(24px, 6.6vw, 29px); }
+  .tb-seat, .tb-plan.is-plane .tb-seat { height: 27px; }
+  .tb-plan.is-cruiser .tb-seat { height: 30px; }
+  .tb-plan-body, .tb-plan.is-plane .tb-plan-body { padding-top: 8px; padding-bottom: 8px; }
+  .tb-deps li { padding: 10px 12px; gap: 4px 12px; }
+  .tb-row-end { margin-top: 8px; }
+
+  /* The enquiry: a shorter form, the phone and WhatsApp links on one row */
+  .tb-plan-slide { gap: 6px; padding-bottom: 12px; }
+  .tb-contact-mini { margin-top: 2px; }
+  .tb-contact-mini a[href^="mailto:"] { display: none; }
+  .tb-form { gap: 10px; }
+  .tb-form-grid { gap: 4px 14px; }
+  .tb-field input, .tb-field select { padding: 5px 0; }
+  .tb-consent { font-size: 11.5px; line-height: 1.4; }
+  .tb-btn, .tb-btn-line { min-height: 44px; }
+
+  /* Reserve seats */
+  .tb-bookslide { gap: 4px; }
+  .tb-bookslide > div:first-child > .tb-eyebrow { display: none; }
+  .tb-bookslide .tb-h2 { font-size: clamp(23px, 6.2vw, 27px); margin-top: 0; }
+  .tb-booking { gap: 4px; }
+  .tb-booking-list { gap: 4px; }
+  .tb-booking-list .tb-swipe { display: none; }
+  .tb-booking-row > button { min-height: 0; gap: 2px; padding: 6px 12px; }
+  .tb-booking .tb-plan-body, .tb-booking .tb-plan.is-plane .tb-plan-body { padding-top: 6px; padding-bottom: 6px; }
+  .tb-booking .tb-plan.is-cruiser .tb-seat { height: 26px; }
+  .tb-booking .tb-plan.is-plane .tb-seat { height: 24px; }
+  .tb-booking-plan, .tb-booking-form { gap: 4px; }
+  .tb-booking-form label.tb-field:has(input[name="phone"]) { display: none; }
+  .tb-form-tight { gap: 6px; }
+
+  /* A region */
+  .tb-land { gap: 10px; }
+  .tb-land .tb-body { display: none; }
+  .tb-facts { margin-top: 8px; }
+  .tb-facts > div { padding: 6px 0; }
+  .tb-land-map .tb-map { height: 22svh; }
+  .tb-stay { gap: 12px; }
+  .tb-camps { margin: 8px 0 8px; }
+  .tb-camps li { padding: 7px 0; }
+  .tb-camps b { font-size: 20px; }
+  .tb-stay .tb-serif-lg { margin-top: 8px; font-size: 19px; }
+
+  /* What happens next, in the loop */
+  .tb-loop { gap: 12px; }
+  .tb-loop .tb-steps { margin-top: 10px; }
+  .tb-phone { height: 38svh; }
+
+  /* Commitments */
+  .tb-commit { gap: 12px; }
+  .tb-commit-photo { height: 15svh; }
+  .tb-steps li { padding: 8px 0; }
+
+  /* Contact: label and link on one line, a shorter photograph */
+  .tb-display-ink { font-size: clamp(34px, 9.4vw, 42px); }
+  .tb-contact-list { margin-top: 10px; }
+  .tb-contact-list li { grid-template-columns: 92px minmax(0, 1fr); column-gap: 10px; padding: 4px 0; }
+  .tb-contact-list small { grid-row: span 2; align-self: center; }
+  .tb-contact-list span { grid-column: 2; }
+  .tb-contact-list a, .tb-contact-list button { min-height: 40px; }
+  .tb-contact-photo { height: 14svh; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .tb .tb-photo img, .tb-menu-photo img { animation: none !important; transform: none; }
   .deck-root.is-deck .tb-line > span, .deck-root.is-deck .tb-route, .deck-root.is-deck .tb-when td i { transition: none; transform: none; stroke-dashoffset: 0; }

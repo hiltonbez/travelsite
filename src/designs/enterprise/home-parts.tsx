@@ -150,14 +150,14 @@ export function RouteMap({ n = "01" }: { n?: string }) {
         <p data-b="" style={{ ["--i" as string]: 2 }} className={`max-w-[44ch] text-[15px] leading-relaxed [@media(max-height:760px)]:text-[14px] max-[860px]:hidden ${soft}`}>
           From a long weekend in the bush to the Greek islands. Every route starts in Johannesburg, and every hotel on it has been stayed in by someone in the office.
         </p>
-        <ul className="flex flex-col" onMouseLeave={() => setOn(null)}>
+        <ul className="ent-routes flex flex-col" onMouseLeave={() => setOn(null)}>
           {DESTINATIONS.map((d, i) => (
             <li key={d.slug} data-b="" style={{ ["--i" as string]: 3 + i * 0.5 }}>
               <a href={`${BASE}/destinations/${d.slug}`} onMouseEnter={() => setOn(d.slug)} onFocus={() => setOn(d.slug)}
                 className={`group grid grid-cols-[52px_1fr_auto] items-baseline gap-3 border-t border-[#ECE6DA]/10 py-[clamp(7px,1.3vh,12px)] max-[860px]:min-h-11 max-[860px]:items-center transition-colors duration-500 ${on === d.slug ? "text-[#D6C09A]" : ""}`}>
                 <span className={`text-[11px] font-semibold tracking-[0.18em] ${on === d.slug ? brass : soft}`}>{d.code}</span>
                 <span className={`${serif} text-[clamp(20px,1.7vw,26px)] leading-none`}>{d.name}</span>
-                <span className={`text-[12px] tabular-nums ${soft}`}>{d.flight.replace(" from JNB", "")}</span>
+                <span className={`ent-sp-hide text-[12px] tabular-nums ${soft}`}>{d.flight.replace(" from JNB", "")}</span>
               </a>
             </li>
           ))}
@@ -253,7 +253,7 @@ export function Enquire({ n, place, children }: { n?: string | undefined; place?
         </div>
         <div data-b="" style={{ ["--i" as string]: 3 }}>
           {status.kind === "sent" ? <WhatHappensNow /> : (
-            <form onSubmit={onSubmit} className="grid grid-cols-1 gap-x-8 gap-y-5 [@media(max-height:820px)]:gap-y-3 border border-[#ECE6DA]/12 bg-[#0E131B]/80 p-[clamp(20px,3vw,40px)] backdrop-blur sm:grid-cols-2 max-[860px]:grid-cols-2 max-[860px]:gap-x-3 max-[860px]:gap-y-2.5 max-[860px]:p-4">
+            <form onSubmit={onSubmit} className="ent-enquire grid grid-cols-1 gap-x-8 gap-y-5 [@media(max-height:820px)]:gap-y-3 border border-[#ECE6DA]/12 bg-[#0E131B]/80 p-[clamp(20px,3vw,40px)] backdrop-blur sm:grid-cols-2 max-[860px]:grid-cols-2 max-[860px]:gap-x-3 max-[860px]:gap-y-2.5 max-[860px]:p-4">
               <label className={field}>
                 <span className={fieldLabel}>Where to</span>
                 <select name="destination" className={input} defaultValue={place ?? ""}>
@@ -299,7 +299,7 @@ export function Enquire({ n, place, children }: { n?: string | undefined; place?
           )}
         </div>
       </div>
-      {children}
+      <div className="ent-sp-hide contents">{children}</div>
     </div>
   );
 }

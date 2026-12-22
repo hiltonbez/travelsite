@@ -16,8 +16,8 @@ export const muted = "text-[#566676]";
 export const sky = "text-[#1F4E79]";
 export const warm = "text-[#8A6428]";
 
-export const h1 = `${display} text-[clamp(42px,5.4vw,88px)] leading-[0.98]`;
-export const h2 = `${display} text-[clamp(32px,3.7vw,58px)] leading-[1.02]`;
+export const h1 = `atl-h1 ${display} text-[clamp(42px,5.4vw,88px)] leading-[0.98]`;
+export const h2 = `atl-h2 ${display} text-[clamp(32px,3.7vw,58px)] leading-[1.02]`;
 /** The accent words of a headline: set in light italic, never in a gradient. */
 export const em = "italic font-[300]";
 export const glass = "border border-[#0C1B2A]/10 bg-white/85 backdrop-blur-xl";

@@ -50,8 +50,8 @@ export function QuoteForm({ place }: { place?: string | undefined }) {
 
       {/* Step 1: where */}
       <fieldset hidden={step !== 0} className="flex flex-col gap-4">
-        <legend className={`${display} mb-4 text-[26px] leading-tight`}>Where would you like to go?</legend>
-        <div className="flex flex-wrap gap-2">
+        <legend className={`atl-legend ${display} mb-4 text-[26px] leading-tight`}>Where would you like to go?</legend>
+        <div className="atl-pills flex flex-wrap gap-2">
           {[...DESTINATIONS.map((d) => d.name), ELSEWHERE].map((n) => (
             <button key={n} type="button" aria-pressed={where === n} onClick={() => setWhere(n)} className={pill(where === n)}>{n}</button>
           ))}
@@ -61,11 +61,11 @@ export function QuoteForm({ place }: { place?: string | undefined }) {
 
       {/* Step 2: when and who */}
       <fieldset hidden={step !== 1} className="flex flex-col gap-5">
-        <legend className={`${display} mb-4 text-[26px] leading-tight`}>When, and who's going?</legend>
+        <legend className={`atl-legend ${display} mb-4 text-[26px] leading-tight`}>When, and who's going?</legend>
         <label className="flex flex-col gap-1"><span className={`${label} ${muted}`}>Month</span><input type="month" name="travel_dates" className={input} /></label>
         <div className="flex flex-col gap-2">
           <span className={`${label} ${muted}`}>Travellers</span>
-          <div className="flex flex-wrap gap-2" role="group" aria-label="Who's going">
+          <div className="atl-pills flex flex-wrap gap-2" role="group" aria-label="Who's going">
             {WHO.map((w) => <button key={w} type="button" aria-pressed={who === w} onClick={() => setWho(w)} className={pill(who === w)}>{w}</button>)}
           </div>
         </div>
@@ -73,7 +73,7 @@ export function QuoteForm({ place }: { place?: string | undefined }) {
 
       {/* Step 3: details */}
       <fieldset hidden={step !== 2} className="flex flex-col gap-4">
-        <legend className={`${display} mb-4 text-[26px] leading-tight`}>Where should we send your quote?</legend>
+        <legend className={`atl-legend ${display} mb-4 text-[26px] leading-tight`}>Where should we send your quote?</legend>
         <div className="atl-two grid grid-cols-1 gap-4 sm:grid-cols-2">
           <label className="flex flex-col gap-1"><span className={`${label} ${muted}`}>Your name</span><input name="name" required autoComplete="name" className={input} /></label>
           <label className="flex flex-col gap-1"><span className={`${label} ${muted}`}>Email</span><input name="email" type="email" required autoComplete="email" className={input} /></label>
@@ -93,7 +93,7 @@ export function QuoteForm({ place }: { place?: string | undefined }) {
         <button type="submit" disabled={sending} className={`${btn} min-h-12 px-7`}>
           {step < 2 ? <>Next: {STEPS[step + 1]!.toLowerCase()} <ArrowRight className="h-4 w-4" /></> : sending ? "Sending…" : <>Send my request <ArrowRight className="h-4 w-4" /></>}
         </button>
-        <span className={`text-[13px] ${muted}`}>{step < 2 ? `${where}${step > 0 ? ` · ${who}` : ""}` : "Free, no obligation. A real person prices every quote."}</span>
+        <span className={`atl-sp-hide text-[13px] ${muted}`}>{step < 2 ? `${where}${step > 0 ? ` · ${who}` : ""}` : "Free, no obligation. A real person prices every quote."}</span>
       </div>
       <FormStatus status={status} className="font-semibold text-[#9B2C2C]" />
     </form>

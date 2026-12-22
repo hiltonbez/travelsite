@@ -36,7 +36,7 @@ export function Automation({ n = "05" }: { n?: string }) {
           <Eyebrow n={n}>Automation</Eyebrow>
           <Mask className={h2} lines={["One message.", <em key="e" className="text-[#D6C09A]">The rest runs itself.</em>]} />
         </div>
-        <p data-b="" style={{ ["--i" as string]: 2 }} className={`max-w-[40ch] text-[15.5px] leading-relaxed ${soft}`}>
+        <p data-b="" style={{ ["--i" as string]: 2 }} className={`ent-sp-hide max-w-[40ch] text-[15.5px] leading-relaxed ${soft}`}>
           Every enquiry runs through TribeTravel, from the first message to the deposit, so nothing waits on a spreadsheet.
         </p>
       </div>

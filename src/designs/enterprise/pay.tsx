@@ -21,15 +21,15 @@ export function AcceptAndPay({ n = "06" }: { n?: string }) {
         <p data-b="" style={{ ["--i" as string]: 2 }} className={`max-w-[46ch] text-[15.5px] leading-relaxed max-[860px]:hidden ${softOnLight}`}>
           Clients accept their quote online and pay by card, instant EFT or QR code. The payment is matched to the booking, posted to the books, and the consultant hears about it at once.
         </p>
-        <ul data-b="" style={{ ["--i" as string]: 3 }} className={`flex flex-wrap gap-x-8 gap-y-2 text-[12px] font-semibold uppercase tracking-[0.16em] ${brassOnLight}`}>
+        <ul data-b="" style={{ ["--i" as string]: 3 }} className={`ent-sp-hide flex flex-wrap gap-x-8 gap-y-2 text-[12px] font-semibold uppercase tracking-[0.16em] ${brassOnLight}`}>
           <li>Paystack</li><li>Card · EFT · QR</li><li>Reconciled to the books</li>
         </ul>
       </div>
-      <div data-b="" style={{ ["--i" as string]: 3 }} className="relative bg-white p-[clamp(22px,3vw,44px)] max-[860px]:p-[18px] shadow-[0_50px_90px_-50px_rgba(22,27,34,.55)]">
+      <div data-b="" style={{ ["--i" as string]: 3 }} className="ent-pay-card relative bg-white p-[clamp(22px,3vw,44px)] max-[860px]:p-[18px] shadow-[0_50px_90px_-50px_rgba(22,27,34,.55)]">
         <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#161B22]/10 pb-5 max-[860px]:gap-2 max-[860px]:pb-3">
           <div className="flex flex-col gap-1">
             <span className={`${serif} text-[28px] leading-none`}>Invoice INV-2207</span>
-            <span className={`text-[12.5px] ${softOnLight}`}>Quote Q-1052 · Lerato &amp; Sipho Mokoena · Mauritius, April 2027</span>
+            <span className={`ent-sp-hide text-[12.5px] ${softOnLight}`}>Quote Q-1052 · Lerato &amp; Sipho Mokoena · Mauritius, April 2027</span>
           </div>
           <Example light>Demo</Example>
         </div>

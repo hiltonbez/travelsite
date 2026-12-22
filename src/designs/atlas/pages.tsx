@@ -125,7 +125,7 @@ function DestinationPageBody({ slug }: { slug: string }) {
             <div className="flex flex-col gap-7">
               <Eyebrow>{d.region} · {coords(c.lat, c.lon)}</Eyebrow>
               <Lines className={h2} lines={["Getting there,", italic("and when to go.")]} />
-              <p data-b="" style={{ ["--i" as string]: 2 }} className="max-w-[52ch] text-[17px] leading-relaxed text-white/72">{d.intro}</p>
+              <p data-b="" style={{ ["--i" as string]: 2 }} className="atl-sp-hide max-w-[52ch] text-[17px] leading-relaxed text-white/72">{d.intro}</p>
               <dl data-b="" style={{ ["--i" as string]: 3 }} className="grid grid-cols-1 gap-px bg-white/12 sm:grid-cols-2">
                 <div className="flex flex-col gap-2 bg-[#0E2134] p-5"><dt className={`${label} flex items-center gap-2 text-[#D6B97F]`}><Plane className="h-3.5 w-3.5" /> Flight</dt><dd>JNB → {d.code} · {d.flight}</dd></div>
                 <div className="flex flex-col gap-2 bg-[#0E2134] p-5"><dt className={`${label} flex items-center gap-2 text-[#D6B97F]`}><Sun className="h-3.5 w-3.5" /> Best time to go</dt><dd className="text-[15px] leading-snug">{d.bestTime}</dd></div>
@@ -148,7 +148,7 @@ function DestinationPageBody({ slug }: { slug: string }) {
             <div className="atl-gap-s flex flex-col gap-6">
               <Eyebrow>A sample itinerary</Eyebrow>
               <Lines className={h2} lines={[`${d.days.length} days in ${short},`, italic("at your pace.")]} />
-              <ol className="flex flex-col">
+              <ol className="atl-days atl-sp-swipe flex flex-col">
                 {d.days.map(([title, text], i) => (
                   <li key={title} data-b="" style={{ ["--i" as string]: 3 + i }} className="atl-day grid grid-cols-[3rem_1fr] gap-2 border-t border-[#0C1B2A]/10 py-3">
                     <span className={`${mono} text-[12px] text-[#8A6428]`}>0{i + 1}</span>
@@ -156,6 +156,7 @@ function DestinationPageBody({ slug }: { slug: string }) {
                   </li>
                 ))}
               </ol>
+              <SwipeHint short />
               <p className={`atl-ph-hide text-[13px] ${muted}`}>Every trip is tailor-made: we change the days, the hotels and the pace to suit you.</p>
             </div>
           </div>

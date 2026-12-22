@@ -40,8 +40,9 @@ export function Eyebrow({ children, className = "", i = 0 }: { children: ReactNo
 }
 
 /** Under a row of cards that scrolls sideways on phones (atlas.css, .atl-swipe): only shown there. */
-export function SwipeHint() {
-  return <p aria-hidden="true" className={`atl-hint ${label} opacity-60`}>Swipe for more →</p>;
+/** With `short`, only on short phones, under a list that becomes a swipe row there (.atl-sp-swipe). */
+export function SwipeHint({ short = false }: { short?: boolean }) {
+  return <p aria-hidden="true" className={`${short ? "atl-hint-sp" : "atl-hint"} ${label} opacity-60`}>Swipe for more →</p>;
 }
 
 export function LiveDot({ colour = "#3FA472" }: { colour?: string }) {

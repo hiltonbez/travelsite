@@ -34,7 +34,7 @@ export function YourAccount({ n = "07" }: { n?: string }) {
             <span className={`text-[12px] font-semibold tabular-nums tracking-[0.16em] ${brass}`}>{String(i + 1).padStart(2, "0")}</span>
             <span className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:gap-6">
               <b className={`${serif} w-[160px] flex-none text-[28px] max-[860px]:text-[24px] leading-none font-medium transition-colors duration-500 group-hover:text-[#D6C09A]`}>{title}</b>
-              <span className={`text-[14px] leading-relaxed ${soft} max-[860px]:text-[13px] max-[860px]:leading-snug`}>{text}</span>
+              <span className={`ent-sp-hide text-[14px] leading-relaxed ${soft} max-[860px]:text-[13px] max-[860px]:leading-snug`}>{text}</span>
             </span>
           </li>
         ))}
