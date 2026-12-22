@@ -2,7 +2,7 @@
 // and the chat, the newsletter and a footer, and the cookie notice. The theme is the design's existing
 // `concept-page theme-<id>` styling, so its fonts, colours, forms and dialogs apply without being repeated.
 import { useState, type ReactNode } from "react";
-import { Sparkles } from "lucide-react";
+import { MessageCircle } from "lucide-react";
 import { AifundiHeader, BROWSE } from "@/landing/header";
 import { ChatPanel } from "@/site-kit/chat-panel";
 import { ConsentNotice } from "@/site-kit/consent";
@@ -30,7 +30,7 @@ export function SitePagesNav({ id, current }: { id: string; current?: SitePage |
 export function ChatFloat({ onOpen }: { onOpen: () => void }) {
   return (
     <button type="button" className="tk-chat-float" onClick={onOpen}>
-      <Sparkles size={18} aria-hidden="true" /> AI Concierge
+      <MessageCircle size={17} aria-hidden="true" /> AI Concierge
     </button>
   );
 }
@@ -61,7 +61,7 @@ export function SiteFrame({
         </a>
         <SitePagesNav id={id} current={current} />
         <button type="button" className="tk-chat-launcher" onClick={() => setChat(true)}>
-          Ask the AI assistant <Sparkles size={16} />
+          Ask the AI assistant
         </button>
       </header>
       <div id="site-main">{children}</div>

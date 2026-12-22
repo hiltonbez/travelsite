@@ -38,6 +38,7 @@ const FILMS: Record<string, string> = {
   sidequest: "islands",
   meridian: "islands",
   postcard: "coast",
+  solazo: "coast",
 };
 
 const POSTERS: Record<string, string> = {
@@ -99,8 +100,28 @@ const INTRO: Record<Audience, Record<SitePage, string>> = {
   },
 };
 
+// Collection designs that are not in the Design Studio's ten (CONCEPTS) but still get the five pages.
+const EXTRA: Concept[] = [
+  {
+    id: "solazo",
+    number: "11",
+    name: "Solazo",
+    audience: "Youth",
+    line: "Sunset to sunrise, with your whole crew.",
+    headline: "Chase the sun.",
+    accent: "Bring the squad.",
+    copy: "Group party trips for 18 to 30s: Ibiza, Barcelona, Hvar, the Algarve, Lisbon and the Greek islands.",
+    image: "/images/solazo/hero.webp",
+    imageAlt: "Friends jumping off a catamaran into the sea at golden hour",
+    palette: ["#ff2e88", "#1e0b3a", "#ffd23f"],
+    rationale: "A summer-party site: sunset gradients, night violet after dark and chunky, playful type.",
+    signature: "Day-to-night itineraries · squad cost splitter · parents' FAQ",
+    experiences: ["Ibiza sunset week", "Hvar boat week", "Algarve road trip"],
+  },
+];
+
 const skins = new Map<string, Skin>(
-  CONCEPTS.map((concept) => {
+  [...CONCEPTS, ...EXTRA].map((concept) => {
     const film = FILMS[concept.id] ?? "coast";
     const [a, b, c] = concept.palette;
     const skin: Skin = {

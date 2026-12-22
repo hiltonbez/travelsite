@@ -1,0 +1,93 @@
+SEO AGENT: YOUR SET-UP TO-DO LIST
+=================================
+Updated 3 Nov 2026. [x] is done and checked. [ ] is still yours.
+
+Where things are:
+  - Tribe, every agency's SEO ... https://tribetravel.io/admin/seo
+  - Coolify, Tribe app ......... the app named "aifundi-travel" at https://coolify.aifundi.io
+  - Google Cloud project ....... "TribeTravel SEO" (ID tribetravel-seo, number 1096288090901)
+                                 on hiltonbez@gmail.com
+  - Search Console robot ....... tribe-seo@tribetravel-seo.iam.gserviceaccount.com
+
+Golden rule: keys and passwords go into Coolify's Environment Variables only, never into Git,
+an email or a chat.
+
+
+-------------------------------------------------------------------------------------------
+PART 1. PLATFORM SET-UP (once, ever)
+-------------------------------------------------------------------------------------------
+[x] Google Cloud project created, with these switched on: Search Console, Site Verification,
+    PageSpeed Insights, My Business Account Management, My Business Business Information,
+    Business Profile Performance.
+[x] Google sign-in screen filled in and published (In production).
+[x] Sign-in client created, with return address
+    https://tribetravel.io/admin/seo/google/callback
+[x] In Coolify: GOOGLE_SEO_OAUTH_CLIENT_ID, GOOGLE_SEO_OAUTH_CLIENT_SECRET,
+    GOOGLE_SEO_SERVICE_ACCOUNT_JSON, PAGESPEED_API_KEY.
+    Do NOT set GOOGLE_OAUTH_CLIENT_ID for this. That one switches on "Connect via Google" for
+    every agency's mailbox and calendar.
+[x] Daily check in Coolify: scheduled task "seo", 06:00 every day.
+    It hasn't run yet. See Part 3.
+[ ] Delete the robot's .json key file from Downloads, if you haven't, and empty the Recycle Bin.
+[ ] OPTIONAL, rankings: sign up at https://dataforseo.com (paid, pay as you go). Copy the API
+    login and API password from "API Access" (not your normal password). Add to Coolify as
+    DATAFORSEO_LOGIN and DATAFORSEO_PASSWORD, then Redeploy.
+    Everything else works without it.
+
+
+-------------------------------------------------------------------------------------------
+PART 2. GOOGLE BUSINESS PROFILE (once, ever)
+-------------------------------------------------------------------------------------------
+[ ] 2.1 Apply. Google's form needs a verified Business Profile active for 60+ days, with a
+        website, managed by the applying account. Your account has Magen-SH Solutions.
+        The form: https://support.google.com/business/workflow/16726127
+        Google says the project number goes in your application: 1096288090901
+        Reason you can paste:
+          "TribeTravel is software for South African travel agencies. With each agency's
+           permission (they add our account as a Manager on their profile), we show the agency
+           its profile statistics and reviews, and help it write review replies and posts.
+           Every reply and post is approved and sent by the agency itself. We do not change
+           business information."
+[ ] 2.2 Wait for Google's email. They give no fixed time on their page. You can also check:
+        Google Cloud > APIs & Services > a Business Profile API > Quotas.
+        0 per minute = not approved yet. 300 per minute = approved.
+[ ] 2.3 After approval: switch on "Google My Business API" in the project's API Library.
+[ ] 2.4 Tribe > Admin > SEO agent > "Connect Google account", sign in with the account that
+        manages the profiles. If Google says "hasn't verified this app": Advanced > Go to
+        TribeTravel. That's your own app.
+
+
+-------------------------------------------------------------------------------------------
+PART 3. CHECK THESE IN A DAY OR TWO
+-------------------------------------------------------------------------------------------
+[ ] 3.1 Coolify > aifundi-travel > Scheduled Tasks > "seo" shows Success, after 06:00.
+[ ] 3.2 Add 2 or 3 specials to the demo agency (Website > Specials), then Publish my website.
+        One with a one-sentence description, so you can test the "Write it" task.
+        Then follow SEO-USER-GUIDE.md, section 8.
+
+
+-------------------------------------------------------------------------------------------
+PART 4. FOR EACH NEW AGENCY
+-------------------------------------------------------------------------------------------
+For a website we host, you do this:
+[ ] Agency's website address is under its allowed website origins in Tribe.
+[ ] SEO Agent and the website service are switched on for it.
+
+The agency does this:
+[ ] Adds its specials.
+[ ] Once Part 2 is done: adds our Google account as a Manager on its Business Profile
+    (business.google.com > the profile > Business Profile settings > Managers > Add).
+
+The agent does the rest by itself: website address, area and searches, Search Console (over
+two checks, with the website republishing in between), and linking the Google profile.
+
+For a site we DON'T host (like aifundi.io):
+[ ] In Search Console, add the robot's email as a Restricted user on the property.
+[ ] Tribe > Admin > SEO agent > the agency's row > Edit: type the website and the property,
+    e.g. https://aifundi.io and sc-domain:aifundi.io, then Save and Run now.
+
+
+-------------------------------------------------------------------------------------------
+STILL OPEN FROM BEFORE (not SEO set-up)
+-------------------------------------------------------------------------------------------
+[ ] Francois / GET Travel quote (R15,600 + R1,549 a month) is ready but not sent.

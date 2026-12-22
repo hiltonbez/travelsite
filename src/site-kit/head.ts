@@ -1,5 +1,6 @@
 // A subpage's <head>: its own title and description, the Design Studio's styles and fonts, and the kit's styles.
 import studioCss from "@/designs/studio/studio.css?url";
+import { LOOKS } from "@/site-kit/looks";
 import { SITE_PAGES, skinFor, type SitePage } from "@/site-kit/skins";
 
 const FONTS =
@@ -21,6 +22,7 @@ export function siteHead(id: string, page: SitePage) {
     links: [
       { rel: "stylesheet", href: studioCss },
       { rel: "stylesheet", href: FONTS },
+      ...(LOOKS[id] ? [{ rel: "stylesheet", href: LOOKS[id].fonts }] : []),
     ],
   };
 }

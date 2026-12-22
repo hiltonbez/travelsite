@@ -22,6 +22,7 @@ import { Route as DesignsNocturneRouteImport } from './routes/designs/nocturne'
 import { Route as DesignsOffscriptRouteImport } from './routes/designs/offscript'
 import { Route as DesignsPostcardRouteImport } from './routes/designs/postcard'
 import { Route as DesignsSidequestRouteImport } from './routes/designs/sidequest'
+import { Route as DesignsSolazoRouteImport } from './routes/designs/solazo'
 import { Route as DesignsStudioRouteImport } from './routes/designs/studio'
 import { Route as DesignsVectorRouteImport } from './routes/designs/vector'
 import { Route as DesignsWildlingsRouteImport } from './routes/designs/wildlings'
@@ -128,6 +129,11 @@ const DesignsPostcardRoute = DesignsPostcardRouteImport.update({
 const DesignsSidequestRoute = DesignsSidequestRouteImport.update({
   id: '/designs/sidequest',
   path: '/designs/sidequest',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DesignsSolazoRoute = DesignsSolazoRouteImport.update({
+  id: '/designs/solazo',
+  path: '/designs/solazo',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DesignsStudioRoute = DesignsStudioRouteImport.update({
@@ -372,6 +378,7 @@ export interface FileRoutesByFullPath {
   '/designs/offscript': typeof DesignsOffscriptRoute
   '/designs/postcard': typeof DesignsPostcardRoute
   '/designs/sidequest': typeof DesignsSidequestRoute
+  '/designs/solazo': typeof DesignsSolazoRoute
   '/designs/studio': typeof DesignsStudioRoute
   '/designs/vector': typeof DesignsVectorRoute
   '/designs/wildlings': typeof DesignsWildlingsRoute
@@ -426,6 +433,7 @@ export interface FileRoutesByTo {
   '/designs/offscript': typeof DesignsOffscriptRoute
   '/designs/postcard': typeof DesignsPostcardRoute
   '/designs/sidequest': typeof DesignsSidequestRoute
+  '/designs/solazo': typeof DesignsSolazoRoute
   '/designs/studio': typeof DesignsStudioRoute
   '/designs/vector': typeof DesignsVectorRoute
   '/designs/wildlings': typeof DesignsWildlingsRoute
@@ -484,6 +492,7 @@ export interface FileRoutesById {
   '/designs/offscript': typeof DesignsOffscriptRoute
   '/designs/postcard': typeof DesignsPostcardRoute
   '/designs/sidequest': typeof DesignsSidequestRoute
+  '/designs/solazo': typeof DesignsSolazoRoute
   '/designs/studio': typeof DesignsStudioRoute
   '/designs/vector': typeof DesignsVectorRoute
   '/designs/wildlings': typeof DesignsWildlingsRoute
@@ -543,6 +552,7 @@ export interface FileRouteTypes {
     | '/designs/offscript'
     | '/designs/postcard'
     | '/designs/sidequest'
+    | '/designs/solazo'
     | '/designs/studio'
     | '/designs/vector'
     | '/designs/wildlings'
@@ -597,6 +607,7 @@ export interface FileRouteTypes {
     | '/designs/offscript'
     | '/designs/postcard'
     | '/designs/sidequest'
+    | '/designs/solazo'
     | '/designs/studio'
     | '/designs/vector'
     | '/designs/wildlings'
@@ -654,6 +665,7 @@ export interface FileRouteTypes {
     | '/designs/offscript'
     | '/designs/postcard'
     | '/designs/sidequest'
+    | '/designs/solazo'
     | '/designs/studio'
     | '/designs/vector'
     | '/designs/wildlings'
@@ -712,6 +724,7 @@ export interface RootRouteChildren {
   DesignsOffscriptRoute: typeof DesignsOffscriptRoute
   DesignsPostcardRoute: typeof DesignsPostcardRoute
   DesignsSidequestRoute: typeof DesignsSidequestRoute
+  DesignsSolazoRoute: typeof DesignsSolazoRoute
   DesignsStudioRoute: typeof DesignsStudioRoute
   DesignsVectorRoute: typeof DesignsVectorRoute
   DesignsWildlingsRoute: typeof DesignsWildlingsRoute
@@ -812,6 +825,13 @@ declare module '@tanstack/react-router' {
       path: '/designs/sidequest'
       fullPath: '/designs/sidequest'
       preLoaderRoute: typeof DesignsSidequestRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/designs/solazo': {
+      id: '/designs/solazo'
+      path: '/designs/solazo'
+      fullPath: '/designs/solazo'
+      preLoaderRoute: typeof DesignsSolazoRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/designs/studio': {
@@ -1235,6 +1255,7 @@ const rootRouteChildren: RootRouteChildren = {
   DesignsOffscriptRoute: DesignsOffscriptRoute,
   DesignsPostcardRoute: DesignsPostcardRoute,
   DesignsSidequestRoute: DesignsSidequestRoute,
+  DesignsSolazoRoute: DesignsSolazoRoute,
   DesignsStudioRoute: DesignsStudioRoute,
   DesignsVectorRoute: DesignsVectorRoute,
   DesignsWildlingsRoute: DesignsWildlingsRoute,

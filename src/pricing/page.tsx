@@ -1,6 +1,6 @@
 // The Packages & pricing page (/packages, in AiFundi Web Studio's look): every package's features and price, a quote
 // builder and the request form. TribeTravel prices are for paying subscribers; everyone else sees the higher price.
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowDown, BadgeCheck, Info } from "lucide-react";
 import { AI_TOKENS, CARE_PLANS, PACKAGES, rand, type PackageId } from "@/pricing/data";
 import { Builder } from "@/pricing/builder";
@@ -25,6 +25,11 @@ function TribeSwitch({ tribe, onChange }: { tribe: boolean; onChange: (v: boolea
 
 export function PricingPage() {
   const [choice, setChoice] = useState<Choice>(START);
+  // "Price it" links elsewhere (the Work page) open /packages?pkg=enterprise#builder with that package chosen.
+  useEffect(() => {
+    const pkg = new URLSearchParams(window.location.search).get("pkg");
+    if (PACKAGES.some((p) => p.id === pkg)) setChoice((c) => ({ ...c, pkg: pkg as PackageId }));
+  }, []);
   const pick = (pkg: PackageId) => {
     setChoice({ ...choice, pkg });
     document.getElementById("builder")?.scrollIntoView({ behavior: "smooth", block: "start" });

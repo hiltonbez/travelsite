@@ -1,4 +1,4 @@
-// The kit's shared sample content, the same for every design: six places (from the Enterprise sample), the About
+// The kit's shared sample content, the same for every design: six places (from the Enterprise sample, with the kit's own photos), the About
 // page and the Privacy (POPIA) page. Example content for a demo agency; a real agency's comes from its own content.
 import { DESTINATIONS } from "@/designs/enterprise/content";
 import { contact } from "@/lib/contact";
@@ -19,7 +19,8 @@ export const PLACES: Place[] = DESTINATIONS.map((d) => ({
   region: d.region,
   tagline: d.tagline,
   intro: d.intro,
-  photo: d.photos[0],
+  // Original photographs made for the kit (public/images/places/), not the Enterprise sample's stock photos.
+  photo: `/images/places/${d.slug}.webp`,
 }));
 
 export const ABOUT = {

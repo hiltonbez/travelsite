@@ -50,6 +50,14 @@ export const PACKAGES: Package[] = [
 
 export const ORDER: PackageId[] = ["move", "new", "pro", "platform", "enterprise"];
 
+/** What a package adds to the one below it, from MATRIX: "Online deposits", "Pages: 15+". */
+export function packageAdds(id: PackageId): string[] {
+  const k = ORDER.indexOf(id);
+  return MATRIX.flatMap((g) => g.rows)
+    .filter((r) => r.cells[k] && r.cells[k] !== r.cells[k - 1])
+    .map((r) => (typeof r.cells[k] === "string" ? `${r.label}: ${String(r.cells[k]).toLowerCase()}` : r.label));
+}
+
 /** The AI Concierge comes with every package; its AI tokens are a monthly cost with a cap. */
 export const AI_TOKENS = {
   monthly: 300,

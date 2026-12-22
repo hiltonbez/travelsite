@@ -24,7 +24,7 @@ export const DESIGNS: Design[] = [
   { path: "/designs/maison", pkg: "Luxury", name: "Maison", blurb: "The private travel atelier", collection: true },
   { path: "/designs/nocturne", pkg: "Luxury", name: "Nocturne", blurb: "A cinematic private collection", collection: true },
   { path: "/designs/offscript", pkg: "Youth", name: "Offscript", blurb: "A gig poster for your next great adventure", collection: true },
-  { path: "/designs/sidequest", pkg: "Youth", name: "Sidequest", blurb: "An electric blue travel zine", collection: true },
-  { path: "/designs/meridian", pkg: "Classic", name: "Meridian", blurb: "A warm contemporary travel journal", collection: true },
+  { path: "/designs/solazo", pkg: "Youth", name: "Solazo", blurb: "A sunset-to-sunrise party trip site", collection: true },
+  { path: "/designs/meridian", pkg: "Classic", name: "Meridian", blurb: "A travel bureau's poster series", collection: true },
   { path: "/designs/postcard", pkg: "Classic", name: "Postcard", blurb: "A timeless panoramic postcard", collection: true },
 ];

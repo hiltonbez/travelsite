@@ -1,7 +1,7 @@
 // The AI web chat every Tribe Site includes (TribeTravel's standard chat, not the Enterprise concierge). Moved here from
 // the Design Studio homepage so the kit's other pages can use it. It calls TribeTravel only when the visitor starts.
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { ArrowRight, ArrowUpRight, Sparkles, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, MessageCircle, X } from "lucide-react";
 import { sendChat, startChat } from "@/lib/chat";
 
 /** `formHref` is where "Use the enquiry form" goes: the homepage's own form, or another page's Quote page. */
@@ -78,7 +78,7 @@ export function ChatPanel({
       {!token && (
         <button className="dialog-action" onClick={begin} aria-busy={busy}>
           {busy ? "Connecting…" : "Start AI conversation"}
-          <Sparkles size={17} />
+          <MessageCircle size={17} aria-hidden="true" />
         </button>
       )}
       <div className="studio-messages" aria-live="polite" ref={list}>
