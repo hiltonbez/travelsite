@@ -1,27 +1,57 @@
 // Tamboti's ten pages, each a deck of full-screen slides: home, the regions (and one page per region), small-group
 // departures, plan your safari (seats, tailor-made, a call), specials (live Beachcomber rates), guest stories,
 // conservation and guiding, contact and the POPIA privacy notice.
-import { useState, type CSSProperties, type ReactNode } from "react";
-import { B, Slide } from "@/site-kit/deck";
+import { createPortal } from "react-dom";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { B, Slide, useSlide } from "@/site-kit/deck";
 import { WhatsAppIcon, contact, mailto, tel } from "@/designs/shared";
 import { DEPARTURES, GUIDES, PHOTO, REGIONS, STORIES, region } from "@/designs/living-map/content";
 import {
   BookCall, Concierge, DepartureTable, Newsletter, PhoneUpdates, PlanForm, RateCards, Reminders, SeatBooking, SeatPlan, Swipe, Tag,
 } from "@/designs/living-map/features";
 import { AfricaMap, Counter, Photo, Reveal, SafariSite, openConcierge, type Tone } from "@/designs/living-map/frame";
-import { BASE, FULL_NAME, NAME } from "@/designs/living-map/theme";
+import { BASE, FULL_NAME, NAME, img } from "@/designs/living-map/theme";
 
 const MONTHS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
 const ix = (i: number) => ({ "--i": i }) as CSSProperties;
 
 // ------------------------------------------------------------------------------------------------ shared slides
 
-function Hero({ photo, alt, eyebrow, lines, lede, meta, children, position }: {
-  photo: string; alt: string; eyebrow: ReactNode; lines: ReactNode[]; lede?: ReactNode; meta?: [string, string]; children?: ReactNode; position?: string;
+function HeroVideo({ src, poster }: { src: string; poster?: string }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  const anchorRef = useRef<HTMLElement>(null);
+  const [muted, setMuted] = useState(true);
+  const [portalTarget, setPortalTarget] = useState<Element | null>(null);
+  const { active } = useSlide();
+  useEffect(() => {
+    const el = anchorRef.current;
+    if (el) setPortalTarget(el.closest(".deck-root"));
+  }, []);
+  useEffect(() => { if (active && portalTarget) ref.current?.play().catch(() => {}); }, [active, portalTarget]);
+  const toggle = () => { if (ref.current) { ref.current.muted = !muted; setMuted(!muted); } };
+  return (
+    <>
+      {portalTarget && createPortal(
+        <div className="tb-hero-video-portal" style={{ display: active ? "block" : "none" }}>
+          <video ref={ref} src={src} poster={poster} muted loop playsInline preload="auto"
+            style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+        </div>,
+        portalTarget
+      )}
+      <figure ref={anchorRef} className="tb-photo tb-shade">
+        <button onClick={toggle} aria-label={muted ? "Unmute" : "Mute"}
+          className="tb-sound-toggle">{muted ? "\u{1F507}" : "\u{1F50A}"}</button>
+      </figure>
+    </>
+  );
+}
+
+function Hero({ photo, alt, eyebrow, lines, lede, meta, children, position, video }: {
+  photo: string; alt: string; eyebrow: ReactNode; lines: ReactNode[]; lede?: ReactNode; meta?: [string, string]; children?: ReactNode; position?: string; video?: string;
 }) {
   return (
     <div className="tb-slide tb-hero">
-      <Photo id={photo} alt={alt} {...(position ? { position } : {})} />
+      {video ? <HeroVideo src={video} poster={img(photo, 1600)} /> : <Photo id={photo} alt={alt} {...(position ? { position } : {})} />}
       <div className="tb-hero-copy">
         <B as="p" className="tb-eyebrow">{eyebrow}</B>
         <Reveal as="h1" lines={lines} className="tb-display" start={1} />
@@ -123,8 +153,9 @@ export function LivingMapHome() {
     <SafariSite current={BASE}>
       {(paper) => (
         <>
-          <Slide name="Welcome" tone="dark">
+          <Slide name="Welcome" tone="dark" className="tb-has-video">
             <Hero photo={PHOTO.elephantsDusk} alt="Two elephants on an open plain at dusk"
+              video="/videos/tamboti-hero.mp4?v=3"
               eyebrow="Private & small-group safaris · Southern and East Africa"
               lines={["Where the wild", "still keeps", <em key="e">its own time.</em>]}
               lede="Six regions, twelve guides and twenty-eight years of knowing which camp, which month and which guide."
@@ -150,7 +181,12 @@ export function LivingMapHome() {
                 </div>
                 <B i={9}><Tag>Example figures</Tag></B>
               </div>
-              <B i={2} className="tb-house-photo"><Photo id={PHOTO.lionTree} alt="A male lion standing beside a tree" shade={false} /></B>
+              <B i={2} className="tb-house-photo">
+                <figure className="tb-photo">
+                  <video src="/videos/tamboti-lion.mp4" muted loop playsInline autoPlay preload="auto"
+                    style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+                </figure>
+              </B>
             </div>
           </Slide>
 
