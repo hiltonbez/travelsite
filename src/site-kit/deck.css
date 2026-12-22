@@ -9,10 +9,10 @@ html.deck-lock, html.deck-lock body { overflow: hidden; overscroll-behavior: non
 .deck-root.is-deck .deck-main { position: relative; height: 100svh; overflow: clip; background: var(--deck-bg); }
 .deck-root.is-deck .deck-slide {
   position: absolute; inset: 0 0 var(--bar); overflow: hidden auto; overscroll-behavior: contain;
-  scrollbar-width: thin; z-index: 1; visibility: hidden; transform: translateX(101%);
+  scrollbar-width: thin; z-index: 1; visibility: hidden; opacity: 0; transform: translateX(101%);
 }
-.deck-root.is-deck .deck-slide.is-on { visibility: visible; transform: none; z-index: 2; }
-.deck-root.is-deck .deck-slide.is-leaving { visibility: visible; z-index: 1; }
+.deck-root.is-deck .deck-slide.is-on { visibility: visible; opacity: 1; transform: none; z-index: 2; }
+.deck-root.is-deck .deck-slide.is-leaving { visibility: visible; opacity: 1; z-index: 1; }
 .deck-root.is-deck .deck-slide.enter-right { animation: deck-enter-r 1s var(--slow) both; }
 .deck-root.is-deck .deck-slide.enter-left { animation: deck-enter-l 1s var(--slow) both; }
 .deck-root.is-deck .deck-slide.leave-left { animation: deck-leave-l 1s var(--slow) both; }

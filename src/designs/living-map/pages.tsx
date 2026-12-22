@@ -18,11 +18,15 @@ const ix = (i: number) => ({ "--i": i }) as CSSProperties;
 
 function HeroVideo({ src, poster }: { src: string; poster?: string }) {
   const ref = useRef<HTMLVideoElement>(null);
+  const [muted, setMuted] = useState(true);
   useEffect(() => { ref.current?.play().catch(() => {}); }, []);
+  const toggle = () => { if (ref.current) { ref.current.muted = !muted; setMuted(!muted); } };
   return (
     <figure className="tb-photo tb-shade">
-      <video ref={ref} src={src} poster={poster} muted loop playsInline preload="auto" aria-hidden="true"
+      <video ref={ref} src={src} poster={poster} muted loop playsInline preload="auto"
         style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+      <button onClick={toggle} aria-label={muted ? "Unmute" : "Mute"}
+        className="tb-sound-toggle">{muted ? "\u{1F507}" : "\u{1F50A}"}</button>
     </figure>
   );
 }
