@@ -1,6 +1,6 @@
 // The request form: the agency's details and requirements plus the quote they built, sent to TribeTravel, which emails
 // it to Hilton (QUOTE_TO) to turn into an official quote. Nothing is sent anywhere else.
-import { useState, type FormEvent } from "react";
+import { useState, type FormEvent, type ReactNode } from "react";
 import { CheckCircle2, Loader2, Send } from "lucide-react";
 import { PACKAGES, QUOTE_TO, QUOTE_URL, rand, type PackageId } from "@/pricing/data";
 import { quoteLines, quoteTotals, type Choice } from "@/pricing/quote";
@@ -9,6 +9,16 @@ import { btn, card, eyebrow, h2, input, label, muted, soft, wrap } from "@/prici
 type Status = { kind: "idle" | "sending" | "sent" | "error"; message?: string };
 
 const TIMELINES = ["As soon as possible", "Within a month", "In 1 to 3 months", "Just getting prices for now"];
+
+/** A field's name above its box, with an optional note on the same line. */
+function Field({ name, note, wide, children }: { name: string; note?: string; wide?: boolean; children: ReactNode }) {
+  return (
+    <label className={wide ? `${label} sm:col-span-2` : label}>
+      <span className="mb-1.5">{name}{note && <span className={`font-normal ${muted}`}> ({note})</span>}</span>
+      {children}
+    </label>
+  );
+}
 
 export function RequestForm({ choice, setChoice }: { choice: Choice; setChoice: (c: Choice) => void }) {
   const [status, setStatus] = useState<Status>({ kind: "idle" });
@@ -72,32 +82,32 @@ export function RequestForm({ choice, setChoice }: { choice: Choice; setChoice: 
         ) : (
           <form onSubmit={onSubmit} className="grid gap-4 p-6 sm:grid-cols-2 sm:p-10">
             <span className={`${eyebrow} sm:col-span-2`}>Your details</span>
-            <label className={label}>Your name<input name="name" required autoComplete="name" className={input} /></label>
-            <label className={label}>Company or agency<input name="agency" required autoComplete="organization" className={input} /></label>
-            <label className={label}>Email<input name="email" type="email" required autoComplete="email" className={input} /></label>
-            <label className={label}>Phone <span className={`font-normal ${muted}`}>(optional)</span><input name="phone" type="tel" autoComplete="tel" className={input} /></label>
-            <label className={label}>Your website today <span className={`font-normal ${muted}`}>(if you have one)</span>
-              <input name="website" type="url" inputMode="url" placeholder="https://" className={input} /></label>
-            <label className={label}>Who hosts it now? <span className={`font-normal ${muted}`}>(if you know)</span>
-              <input name="hosting" placeholder="e.g. Afrihost, Wix, Xneelo" className={input} /></label>
+            <Field name="Your name"><input name="name" required autoComplete="name" className={input} /></Field>
+            <Field name="Company or agency"><input name="agency" required autoComplete="organization" className={input} /></Field>
+            <Field name="Email"><input name="email" type="email" required autoComplete="email" className={input} /></Field>
+            <Field name="Phone" note="optional"><input name="phone" type="tel" autoComplete="tel" className={input} /></Field>
+            <Field name="Your website today" note="if you have one">
+              <input name="website" type="url" inputMode="url" placeholder="https://" className={input} /></Field>
+            <Field name="Who hosts it now?" note="if you know">
+              <input name="hosting" placeholder="e.g. Afrihost, Wix, Xneelo" className={input} /></Field>
 
             <span className={`${eyebrow} mt-2 sm:col-span-2`}>What you'd like</span>
-            <label className={label}>Package
+            <Field name="Package">
               <select value={choice.pkg} onChange={(e) => setChoice({ ...choice, pkg: e.target.value as PackageId })} className={input}>
                 {PACKAGES.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
-              </select></label>
-            <label className={label}>Are you on TribeTravel?
+              </select></Field>
+            <Field name="Are you on TribeTravel?">
               <select value={choice.tribe ? "yes" : "no"} onChange={(e) => setChoice({ ...choice, tribe: e.target.value === "yes" })} className={input}>
                 <option value="yes">Yes, a paying subscriber</option>
                 <option value="no">No, not yet</option>
-              </select></label>
-            <label className={`${label} sm:col-span-2`}>When do you need it?
+              </select></Field>
+            <Field name="When do you need it?" wide>
               <select name="timeline" defaultValue={TIMELINES[1]} className={input}>
                 {TIMELINES.map((x) => <option key={x}>{x}</option>)}
-              </select></label>
-            <label className={`${label} sm:col-span-2`}>Your requirements
+              </select></Field>
+            <Field name="Your requirements" wide>
               <textarea name="requirements" rows={5} placeholder="What should the site do? Suppliers you work with, pages you need, anything you like on other sites…"
-                className={`${input} min-h-32 py-3`} /></label>
+                className={`${input} min-h-32 py-3`} /></Field>
             <p className={`text-[12px] sm:col-span-2 ${muted}`}>The add-ons and care plan you chose in the builder are sent with this form.</p>
 
             <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
