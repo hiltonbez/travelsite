@@ -90,9 +90,9 @@ function Hero() {
         <B as="p" i={0} className="wd-kick">AiFundi Web Studio <span aria-hidden="true">·</span> South Africa</B>
         <Mask as="h1" className="wd-h1" lines={["Websites built", "to win the work."]} />
         <B as="p" i={3} className="wd-lead">
-          Web design and development for ambitious South African businesses: corporates, SMEs and travel agencies. We
-          design it, build it, host it and keep it sharp, with an AI concierge on every page that answers enquiries at
-          any hour.
+          Web design and development for ambitious South African businesses: corporates, SMEs and travel agencies.
+          <span className="wd-more"> We design it, build it, host it and keep it sharp, with an AI concierge on every page
+          that answers enquiries at any hour.</span>
         </B>
         <B i={4} className="wd-actions">
           <a className="wd-btn" href="#work">See the work <ArrowRight aria-hidden="true" /></a>
@@ -312,8 +312,8 @@ function Concierge() {
         <B as="p" i={0} className="wd-kick"><b>(04)</b> AI Concierge</B>
         <Mask className="wd-h2" lines={["Every enquiry answered.", "Even at 2am."]} />
         <B as="p" i={3} className="wd-lead">
-          A concierge sits on every page we build. It answers from your own content, asks the questions your best
-          salesperson would, and puts a qualified lead in your CRM or TribeTravel inbox. {AI_TOKENS.included / 1_000_000} million
+          A concierge sits on every page we build.<span className="wd-more"> It answers from your own content, asks
+          the questions your best salesperson would, and puts a qualified lead in your CRM or TribeTravel inbox.</span> {AI_TOKENS.included / 1_000_000} million
           tokens a month, about {AI_TOKENS.chats} conversations, for {rand(AI_TOKENS.monthly)}.
         </B>
         <B i={4}><ul className="wd-ticks">
@@ -452,7 +452,7 @@ function Together() {
       </div>
       <B i={3} className="wd-qs">
         {QS.map((x, i) => (
-          <details key={x.q} open={i === 0}>
+          <details key={x.q} name="wd-home-faq" open={i === 0}>
             <summary>{x.q}</summary>
             <p>{x.a}</p>
           </details>
@@ -492,7 +492,7 @@ function Contact() {
 
 export function Landing() {
   return (
-    <Deck autoplay className="wd" theme={{ font: "'Instrument Sans', 'Helvetica Neue', Arial, sans-serif", accent: "#00728F" }}
+    <Deck autoplay className="wd wd-home" theme={{ font: "'Instrument Sans', 'Helvetica Neue', Arial, sans-serif", accent: "#00728F" }}
       header={<AifundiHeader current="/" over />} label="AiFundi Web Studio">
       <Slide name="Web studio" tone="light" dwell={17000}><Hero /></Slide>
       <Slide name="Services" id="services" tone="light"><Services /></Slide>

@@ -60,6 +60,8 @@ html.deck-lock, html.deck-lock body { overflow: hidden; overscroll-behavior: non
   .deck-bar { column-gap: 12px; padding-right: 84px; }
   .deck-track { gap: 3px; padding-top: 8px; }
   .deck-where { font-size: .8rem; }
+  /* The row under the track is 38px here: taller buttons were cut off by the bottom of the screen. */
+  .deck-keys button { height: 38px; min-height: 38px; }
   .deck-where em { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {

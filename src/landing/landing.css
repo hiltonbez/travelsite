@@ -459,3 +459,185 @@
   .wd-starter .wd-styles-pics { max-height: 8svh; }
   .wd-starter-grid { gap: 10px; }
 }
+
+/* The home page on phones: every slide fits one screen. First any phone, then the shorter ones (up to 840px tall), then the smallest. */
+@media (max-width: 600px) {
+  .wd-home { --head: 70px; }
+  .wd-home .wd-s { padding-bottom: 14px; }
+  .wd-home .wd-h1 { font-size: 2.35rem; }
+  .wd-home .wd-h2 { font-size: 1.75rem; }
+  .wd-home .wd-lead { font-size: .9375rem; line-height: 1.42; }
+  .wd-home .wd-kick { font-size: .875rem; }
+  .wd-home .wd-actions { flex-wrap: nowrap; gap: 10px; }
+  .wd-home .wd-btn { flex: 1 1 auto; min-height: 48px; padding: 0 12px; gap: 8px; font-size: .9375rem; white-space: nowrap; }
+
+  /* Hero: the stack of sites takes whatever height the words leave. */
+  .wd-home .wd-hero { grid-template-rows: minmax(0, 1fr) auto auto; height: 100%; }
+  .wd-home .wd-hero-stage { min-height: 0 !important; margin-top: 0 !important; }
+  .wd-home .wd-stack { width: min(48vw, 22svh) !important; top: 45%; --zk: .34px; }
+  .wd-home .wd-hero-copy { gap: 12px; padding-bottom: 12px; }
+  .wd-home .wd-hero-foot { gap: 0; padding-top: 6px; }
+  .wd-home .wd-hero-foot > span { padding-bottom: 0; font-size: .8125rem; }
+  .wd-home .wd-picks button { padding: 5px 0; min-height: 40px; font-size: .8125rem; line-height: 1.25; }
+  .wd-home .wd-picks button::before { top: 0; }
+
+  .wd-home .wd-svc { gap: 14px; }
+  .wd-home .wd-svc-row { padding: 11px 0; gap: 3px 10px; grid-template-columns: 1.8rem minmax(0, 1fr) 22px; }
+  .wd-home .wd-svc-name { font-size: 1.3rem; }
+  .wd-home .wd-svc-what { grid-column: 2 / -1; font-size: .875rem; line-height: 1.4; }
+  .wd-home .wd-svc-head { gap: 0 20px; }
+  .wd-home .wd-svc-foot { gap: 4px 20px; font-size: .8125rem; }
+
+  .wd-home .wd-work { gap: 14px; align-content: center; }
+  .wd-home .wd-work-side { gap: 10px; }
+  .wd-home .wd-work-list { grid-template-columns: repeat(3, auto); column-gap: 12px; }
+  .wd-home .wd-work-list button { display: block; padding: 0; font-size: .8125rem; white-space: nowrap; min-height: 34px; }
+  .wd-home .wd-work-list button span:first-child { display: none; }
+  .wd-home .wd-work-list button[aria-pressed="true"] { padding-left: 0; box-shadow: inset 0 -2px 0 #6FC3D6; }
+  .wd-home .wd-work-stage { gap: 10px; }
+  .wd-home .wd-frame-view { max-height: 22svh; }
+  .wd-home .wd-frame-bar { height: 24px; }
+  .wd-home .wd-work-cap { gap: 10px; }
+  .wd-home .wd-work-cap > div { width: 100%; }
+  .wd-home .wd-work-cap h3 { font-size: 1.25rem; }
+  .wd-home .wd-work-cap p { font-size: .8125rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .wd-home .wd-proc { gap: 20px; }
+  .wd-home .wd-steps { grid-template-columns: 1fr 1fr; gap: 20px 20px; }
+  .wd-home .wd-steps li { padding-top: 14px; gap: 6px; }
+  .wd-home .wd-steps li:nth-child(n + 3) { border-top: 1px solid rgb(4 34 47 / .2); }
+  .wd-home .wd-step-n { font-size: 2.6rem; }
+  .wd-home .wd-steps h3 { font-size: 1.2rem; }
+  .wd-home .wd-steps p { font-size: .875rem; line-height: 1.4; }
+  .wd-home .wd-steps .wd-give { margin-top: auto; padding-top: 8px; font-size: .8125rem; }
+  .wd-home .wd-steps .wd-give b { font-size: .75rem; }
+
+  .wd-home .wd-ai { gap: 14px; align-content: center; }
+  .wd-home .wd-ai-copy { gap: 10px; }
+  .wd-home .wd-ai .wd-more { display: none; }
+  .wd-home .wd-ticks { grid-template-columns: 1fr 1fr; gap: 0 16px; font-size: .8125rem; line-height: 1.3; }
+  .wd-home .wd-ticks li { padding: 6px 0; }
+  .wd-home .wd-chat { min-height: 0; gap: 7px; padding: 12px; }
+  .wd-home .wd-chat-head { padding-bottom: 7px; }
+  .wd-home .wd-msg { max-width: 90%; padding: 7px 10px; font-size: .8125rem; line-height: 1.35; }
+  .wd-home .wd-typing { padding: 12px 14px; }
+  .wd-home .wd-lead-card { padding: 9px 12px; font-size: .8125rem; gap: 3px 10px; }
+  .wd-home .wd-lead-card dl { gap: 2px 12px; font-size: .75rem; }
+  .wd-home .wd-example { position: static; align-self: flex-end; margin-top: -2px; }
+
+  .wd-home .wd-tech { gap: 14px; align-content: center; }
+  .wd-home .wd-tech-copy { gap: 10px; }
+  .wd-home .wd-gauge { gap: 14px; }
+  .wd-home .wd-gauge svg { width: 56px; height: 56px; }
+  .wd-home .wd-gauge circle { stroke-width: 9; }
+  .wd-home .wd-gauge strong { font-size: 1.6rem; }
+  .wd-home .wd-gauge span { line-height: 1.3; }
+  .wd-home .wd-specs { grid-template-columns: 1fr 1fr; gap: 0 18px; }
+  .wd-home .wd-specs li { display: block; padding: 9px 0; }
+  .wd-home .wd-specs li > span { display: none; }
+  .wd-home .wd-specs h3 { font-size: 1rem; margin-bottom: 2px; }
+  .wd-home .wd-specs p { font-size: .8125rem; line-height: 1.35; }
+
+  /* Packages: one row each, and the whole row is the link. */
+  .wd-home .wd-pk { gap: 12px; }
+  .wd-home .wd-pk .wd-h2 { font-size: 1.75rem; }
+  .wd-home .wd-pk-head { gap: 10px; }
+  .wd-home .wd-pk-head > *, .wd-home .wd-switch { width: 100%; }
+  .wd-home .wd-switch button { flex: 1; min-height: 42px; padding: 0 8px; font-size: .875rem; white-space: nowrap; }
+  .wd-home .wd-pk-table tr { position: relative; grid-template-columns: minmax(0, 1fr) auto 16px; gap: 0 12px; padding: 9px 0; align-items: baseline; }
+  .wd-home .wd-pk-table td { padding: 0; background: none; }
+  .wd-home .wd-pk-name { grid-area: 1 / 1; font-size: 1.0625rem; white-space: normal; }
+  .wd-home .wd-pk-name small { display: inline; margin-left: 8px; font-size: .6875rem; letter-spacing: .02em; }
+  .wd-home .wd-pk-price { grid-area: 1 / 2; text-align: right; font-size: 1.125rem; }
+  .wd-home .wd-pk-price small { display: none; }
+  .wd-home .wd-pk-tag { grid-area: 2 / 1 / 3 / 3; font-size: .8125rem; line-height: 1.35; }
+  .wd-home .wd-pk-pages { display: none; }
+  .wd-home .wd-pk-go { grid-area: 1 / 3; }
+  .wd-home .wd-pk-go a { position: absolute; inset: 0; justify-content: flex-end; font-size: 0; background: none; }
+  .wd-home .wd-pk-foot { gap: 4px; font-size: .8125rem; line-height: 1.4; }
+  .wd-home .wd-pk-foot p span { margin-right: 14px; display: inline-block; }
+
+  .wd-home .wd-faq { gap: 16px; }
+  .wd-home .wd-terms { gap: 10px; }
+  .wd-home .wd-terms dl { grid-template-columns: 1fr 1fr; gap: 0 18px; }
+  .wd-home .wd-terms dl div { padding: 8px 0; }
+  .wd-home .wd-terms dt { font-size: .8125rem; }
+  .wd-home .wd-terms dd { font-size: .9375rem; line-height: 1.3; letter-spacing: -.01em; }
+  .wd-home .wd-qs summary { padding: 8px 0; font-size: 1rem; }
+  .wd-home .wd-qs details p { padding-bottom: 12px; font-size: .875rem; line-height: 1.42; }
+
+  .wd-home .wd-end { gap: 18px; }
+  .wd-home .wd-end-foot { padding-top: 14px; gap: 6px 20px; font-size: .8125rem; }
+  .wd-home .wd-end-foot nav { gap: 0 20px; }
+}
+@media (max-width: 600px) and (max-height: 840px) {
+  .wd-home { --head: 64px; }
+  .wd-home .wd-s { padding-bottom: 10px; }
+  .wd-home .wd-h1 { font-size: 2.1rem; }
+  .wd-home .wd-h2, .wd-home .wd-pk .wd-h2 { font-size: 1.5rem; }
+  .wd-home .wd-more, .wd-home .wd-hero-foot > span, .wd-home .wd-svc-foot, .wd-home .wd-work-side .wd-small { display: none; }
+  .wd-home .wd-btn { min-height: 44px; }
+  .wd-home .wd-hero-copy { gap: 9px; padding-bottom: 8px; }
+  .wd-home .wd-stack { width: min(40vw, 18svh) !important; top: 42%; --zk: .22px; }
+  .wd-home .wd-picks button { min-height: 36px; padding: 3px 0; }
+
+  .wd-home .wd-svc-row { padding: 8px 0; }
+  .wd-home .wd-svc-name { font-size: 1.15rem; }
+  .wd-home .wd-svc-what { font-size: .8125rem; line-height: 1.35; }
+
+  .wd-home .wd-work { gap: 10px; }
+  .wd-home .wd-work-side { gap: 6px; }
+  .wd-home .wd-work-list button { min-height: 30px; }
+  .wd-home .wd-frame-view { max-height: 21svh; }
+  .wd-home .wd-work-cap { gap: 6px; }
+  .wd-home .wd-work-cap h3 { font-size: 1.0625rem; }
+
+  .wd-home .wd-proc { gap: 12px; }
+  .wd-home .wd-steps { row-gap: 12px; }
+  .wd-home .wd-steps li { padding-top: 10px; gap: 3px; }
+  .wd-home .wd-step-n { font-size: 2rem; }
+  .wd-home .wd-steps h3 { font-size: 1.0625rem; }
+  .wd-home .wd-steps p { font-size: .8125rem; }
+
+  .wd-home .wd-ai { gap: 9px; }
+  .wd-home .wd-ai-copy { gap: 6px; }
+  .wd-home .wd-ai .wd-lead { font-size: .8125rem; }
+  .wd-home .wd-ticks { display: none; }
+  .wd-home .wd-example { line-height: 1.2; margin-top: 0; }
+  .wd-home .wd-chat { gap: 5px; padding: 9px; }
+  .wd-home .wd-msg { padding: 5px 9px; max-width: 94%; }
+
+  .wd-home .wd-tech { gap: 8px; }
+  .wd-home .wd-tech .wd-lead { display: none; }
+  .wd-home .wd-gauge svg { width: 40px; height: 40px; }
+  .wd-home .wd-gauge strong { font-size: 1.25rem; }
+  .wd-home .wd-gauge .wd-small { font-size: .8125rem; }
+  .wd-home .wd-specs li { padding: 6px 0; }
+  .wd-home .wd-specs h3 { font-size: .9375rem; margin: 0; }
+  .wd-home .wd-specs p { font-size: .75rem; }
+
+  .wd-home .wd-pk { gap: 8px; }
+  .wd-home .wd-pk-head { gap: 6px; }
+  .wd-home .wd-switch button { min-height: 38px; }
+  .wd-home .wd-pk-table tr { padding: 5px 0; }
+  .wd-home .wd-pk-name { font-size: .9375rem; }
+  .wd-home .wd-pk-price { font-size: 1rem; }
+  .wd-home .wd-pk-tag { font-size: .75rem; }
+  .wd-home .wd-pk-foot { font-size: .75rem; }
+  .wd-home .wd-pk-foot p + p { display: none; }
+
+  .wd-home .wd-faq { gap: 8px; }
+  .wd-home .wd-terms { gap: 6px; }
+  .wd-home .wd-terms .wd-lead { display: none; }
+  .wd-home .wd-terms dl div { padding: 5px 0; }
+  .wd-home .wd-terms dt { font-size: .75rem; }
+  .wd-home .wd-terms dd { font-size: .875rem; }
+  .wd-home .wd-qs summary { padding: 4px 0; min-height: 40px; font-size: .9375rem; }
+  .wd-home .wd-qs details p { padding-bottom: 8px; font-size: .8125rem; }
+
+  .wd-home .wd-end { gap: 14px; }
+}
+@media (max-width: 600px) and (max-height: 655px) {
+  .wd-home .wd-frame-view { max-height: 17svh; }
+  .wd-home .wd-pk-foot, .wd-home .wd-gauge, .wd-home .wd-lead-card dl { display: none; }
+}
