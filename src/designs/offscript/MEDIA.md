@@ -16,3 +16,7 @@ Every Unsplash photo this design uses is now stored in `public/images/offscript/
 | `public/images/offscript/1537996194471-e657df975ab4.webp` (348 KB) | https://images.unsplash.com/photo-1537996194471-e657df975ab4 | Aron Visuals |
 | `public/images/offscript/1555881400-74d7acaacd8b.webp` (301 KB) | https://images.unsplash.com/photo-1555881400-74d7acaacd8b | not in the photo's embedded metadata: look it up on unsplash.com before launch |
 | `public/images/offscript/1570077188670-e3a8d69ac5ff.webp` (305 KB) | https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff | not in the photo's embedded metadata: look it up on unsplash.com before launch |
+
+## The festival scene (23 Dec 2026)
+
+`public/images/offscript/party-crowd.webp`: an original generated for this design with ElevenLabs (gpt-image-2.5), no stock licence. The people are not real. The lights, bounce and confetti are drawn by `party.tsx` and `offscript.css`.

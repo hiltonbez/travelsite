@@ -10,6 +10,7 @@ import { ChatPanel } from "@/site-kit/chat-panel";
 import { ConsentNotice } from "@/site-kit/consent";
 import { Newsletter } from "@/site-kit/newsletter";
 import { useEnquiry } from "@/lib/enquiry";
+import { PartyScene } from "@/designs/offscript/party";
 import { BotTrap, FormStatus, contact } from "@/designs/shared";
 import { moveStop, routeTotals, type RouteStop } from "@/designs/studio/planning";
 
@@ -428,10 +429,8 @@ export function OffscriptSite() {
 
       <Deck theme={{ bg: "#0B0B0A", fg: "#EFECE4", accent: "#FF6B1A", font: "'Archivo', sans-serif" }} autoplay label="Offscript">
         <Slide name="Offscript" tone="dark" id="home">
-          <section className="os-hero">
-            <div className="os-hero-bg">
-              <img src={U("1533174072545-7a4b6ad7a6c3")} alt="A festival crowd under stage lights with confetti in the air" />
-            </div>
+          <section className="os-hero is-party">
+            <PartyScene />
             <div className="os-hero-in">
               <B i={0} as="p" className="os-mono os-kicker">
                 Trips for 18–30s · friends &amp; small groups · est. 2026
