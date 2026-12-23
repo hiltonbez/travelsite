@@ -183,22 +183,20 @@ function Work() {
     return () => clearInterval(t);
   }, [active, held]);
   const d = DESIGNS[at]!;
-  const tag = (x: (typeof DESIGNS)[number]) => (x.collection ? x.pkg : "Platform");
   return (
     <div className="wd-s wd-dark wd-work">
       <div className="wd-work-side">
         <B as="p" i={0} className="wd-kick"><b>(02)</b> Selected work</B>
-        <Mask className="wd-h2" lines={["Thirteen sites.", "All of them live."]} />
+        <Mask className="wd-h2" lines={["Thirteen live sites.", "Which one is you?"]} />
         <B as="p" i={2} className="wd-small wd-muted">
-          Each is a full working website for a fictional company, with its own pages, concierge and enquiry form. Click
-          through them the way your customers would.
+          Listed by the kind of business each one suits. Every site is complete and working, built for a made-up company.
+          Click through them the way your customers would.
         </B>
         <B i={3} className="wd-work-list">
           {DESIGNS.map((x, i) => (
             <button key={x.path} type="button" aria-pressed={i === at} onClick={() => (setAt(i), setHeld(true))} onMouseEnter={() => (setAt(i), setHeld(true))}>
               <span>{String(i + 1).padStart(2, "0")}</span>
-              <span>{x.name}</span>
-              <small>{tag(x)}</small>
+              <span>{x.suits}<small>{x.name}</small></span>
             </button>
           ))}
         </B>
@@ -214,8 +212,8 @@ function Work() {
         </div>
         <div className="wd-work-cap">
           <div>
-            <h3>{d.name}</h3>
-            <p>{tag(d)} · {d.blurb.replace(/^[^:]+\):\s*/, "")}</p>
+            <h3>{d.suits}</h3>
+            <p>{d.name} · {d.blurb.replace(/^[^:]+\):\s*/, "")}</p>
           </div>
           <div className="wd-actions">
             <a className="wd-btn" href={d.path} target="_blank" rel="noopener noreferrer">Open the sample <ArrowUpRight aria-hidden="true" /></a>

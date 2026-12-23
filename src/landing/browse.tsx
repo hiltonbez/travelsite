@@ -59,8 +59,8 @@ function Card({ d, i }: { d: Design; i: number }) {
         <img src={shot(d)} alt="" width={1280} height={800} loading="lazy" />
       </a>
       <div className="wd-card-meta">
-        <h3>{d.name}</h3>
-        <p>{about(d)}</p>
+        <h3>{d.suits}</h3>
+        <p>{d.name}. {about(d)}</p>
       </div>
       <div className="wd-card-links">
         <a className="wd-link" href={d.path} target="_blank" rel="noopener noreferrer">Open the sample <ArrowUpRight aria-hidden="true" /></a>
@@ -156,7 +156,7 @@ function BigSlide({ b, n }: { b: Big; n: number }) {
         <a className="wd-card-view" href={d.path} target="_blank" rel="noopener noreferrer" aria-label={`Open the ${d.name} sample site`}>
           <img src={shot(d)} alt="" width={1280} height={800} loading="lazy" />
         </a>
-        <p><b>The sample: {d.name}.</b> <span className="wd-muted">{about(d)}</span></p>
+        <p><b>The sample: {d.name}, {d.suits.toLowerCase()}.</b> <span className="wd-muted">{about(d)}</span></p>
       </B>
     </div>
   );

@@ -179,8 +179,8 @@
 .wd-work-side { display: flex; flex-direction: column; gap: 20px; min-height: 0; }
 .wd-work-list { display: grid; grid-template-columns: 1fr 1fr; column-gap: 20px; border-top: 1px solid rgb(255 255 255 / .18); }
 .wd-work-list button { display: grid; grid-template-columns: 2rem 1fr; align-items: baseline; gap: 10px; text-align: left; background: none; border: 0; border-bottom: 1px solid rgb(255 255 255 / .1);
-  padding: clamp(5px, .9vh, 9px) 0; cursor: pointer; color: rgb(255 255 255 / .5); font-size: clamp(.95rem, 1.1vw, 1.0625rem); transition: color .4s, padding .5s var(--slow); min-height: 36px; }
-.wd-work-list button small { display: none; }
+  padding: clamp(5px, .9vh, 9px) 0; cursor: pointer; color: rgb(255 255 255 / .78); font-size: clamp(1rem, 1.2vw, 1.125rem); line-height: 1.25; transition: color .4s, padding .5s var(--slow); min-height: 36px; }
+.wd-work-list button small { display: block; font-size: .8125rem; line-height: 1.2; opacity: .75; }
 .wd-work-list button span:first-child { font-variant-numeric: tabular-nums; font-size: .8125rem; }
 .wd-work-list button:hover, .wd-work-list button[aria-pressed="true"] { color: #fff; }
 .wd-work-list button[aria-pressed="true"] { padding-left: 10px; box-shadow: inset 2px 0 0 var(--teal); }
@@ -397,7 +397,7 @@
   .wd-svc-what { grid-column: 2; grid-row: 2; }
   .wd-svc-row svg { grid-column: 3; grid-row: 1; width: 22px; height: 22px; }
   .wd-work-list { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; }
-  .wd-work-list button { grid-template-columns: 2rem 1fr; }
+  .wd-work-list button { grid-template-columns: 1.6rem 1fr; }
   .wd-work-list button small { display: none; }
   .wd-steps { grid-template-columns: minmax(0, 1fr); }
   .wd-steps li { padding-right: 0; }
