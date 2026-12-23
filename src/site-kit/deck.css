@@ -9,8 +9,10 @@ html.deck-lock, html.deck-lock body { overflow: hidden; overscroll-behavior: non
 .deck-root.is-deck .deck-main { position: relative; height: 100svh; overflow: clip; }
 .deck-root.is-deck .deck-slide {
   position: absolute; inset: 0 0 var(--bar); overflow: hidden auto; overscroll-behavior: contain;
-  scrollbar-width: thin; z-index: 1; display: none; background: var(--deck-bg);
+  scrollbar-width: thin; z-index: 1; display: none;
 }
+/* Only a fallback: :where() keeps it weaker than any design's own slide colour, whatever order the CSS loads in. */
+:where(.deck-root.is-deck .deck-slide) { background: var(--deck-bg); }
 .deck-root.is-deck .deck-slide.is-on { display: block; visibility: visible; opacity: 1; transform: none; z-index: 2; }
 .deck-root.is-deck .deck-slide.is-leaving { display: block; visibility: visible; opacity: 1; z-index: 1; }
 .deck-root.is-deck .deck-slide.enter-right { animation: deck-enter-r 1s var(--slow) both; }
