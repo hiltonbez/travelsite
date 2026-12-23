@@ -18,7 +18,7 @@ export function AifundiLogo({ className = "" }: { className?: string }) {
     <span className={`wd-logo ${className}`} role="img" aria-label="AiFundi">
       <picture className="wd-logo-mark">
         <source srcSet="/images/landing/aifundi-mark-3d.webp" type="image/webp" />
-        <img src="/images/landing/aifundi-mark-3d.png" alt="" width={204} height={180} />
+        <img src="/images/landing/aifundi-mark-3d.png" alt="AiFundi logo" width={204} height={180} />
       </picture>
       <svg className="wd-logo-words" viewBox="538 302 1478 240" width={1478} height={240} aria-hidden="true">
         <g className="wd-logo-word">

@@ -27,6 +27,26 @@ export function homeTitle(c: SiteContent | undefined) {
   };
 }
 
+// AiFundi Web Studio's landing page (the demo agency's home page, SHOW_DESIGNS). TribeTravel's SEO Agent wants a title
+// of 30-60 characters and a description of 70-160 (seo_agent.TITLE_MAX / DESC_MAX in TribeTravel).
+export const STUDIO_TITLE = "Web design and development in South Africa — AiFundi";
+export const STUDIO_DESCRIPTION = "AiFundi Web Studio designs, builds and hosts websites for South African businesses and travel agencies: fast, findable, POPIA-ready, with an AI concierge.";
+export const STUDIO_IMAGE = "/images/landing/designs/vector.jpg";
+
+/** What Google is told about AiFundi Web Studio (schema.org ProfessionalService) on its landing page. */
+export function studioSchema() {
+  const url = siteUrl();
+  return {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    name: "AiFundi Web Studio",
+    description: STUDIO_DESCRIPTION,
+    ...(url ? { url: `${url}/`, logo: `${url}/images/landing/aifundi-icon-192-2.png`, image: `${url}${STUDIO_IMAGE}` } : {}),
+    areaServed: { "@type": "Country", name: "South Africa" },
+    knowsAbout: ["Web design", "Web development", "Website hosting", "E-commerce", "Travel agency websites"],
+  };
+}
+
 /** What Google is told about the agency (schema.org TravelAgency), from TribeTravel's contact and SEO details. */
 export function agencySchema(c: SiteContent) {
   const b = c.seo.business;

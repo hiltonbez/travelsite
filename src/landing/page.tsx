@@ -108,7 +108,7 @@ function Hero() {
             {PICKS.map((p, i) => (
               <div key={p.path} className={`wd-slab ${i === pick ? "is-top" : ""}`} style={{ ["--z" as string]: i * 56, ["--n" as string]: i } as CSSProperties}>
                 <div className="wd-slab-face">
-                  <img src={shot(p.path)} alt="" width={1280} height={800} loading={i < 2 ? "eager" : "lazy"} />
+                  <img src={shot(p.path)} alt={`Sample website: ${p.label.toLowerCase()}`} width={1280} height={800} loading={i < 2 ? "eager" : "lazy"} />
                 </div>
               </div>
             ))}
@@ -158,7 +158,7 @@ function Services() {
               <span className="wd-svc-what">{s.what}</span>
               <ArrowRight aria-hidden="true" />
             </a>
-            <span className="wd-svc-peek" aria-hidden="true"><img src={shot(s.img)} alt="" loading="lazy" /></span>
+            <span className="wd-svc-peek" aria-hidden="true"><img src={shot(s.img)} alt={`${s.name}: a sample site`} loading="lazy" /></span>
           </B>
         ))}
       </ul>
@@ -206,7 +206,7 @@ function Work() {
           <div className="wd-frame-bar" aria-hidden="true"><i /><i /><i /><span>webdev.aifundi.io{d.path}</span></div>
           <a className="wd-frame-view" href={d.path} target="_blank" rel="noopener noreferrer" aria-label={`Open the ${d.name} sample site`}>
             {DESIGNS.map((x, i) => (
-              <img key={x.path} src={shot(x.path)} alt="" width={1280} height={800} loading="lazy" className={i === at ? "is-on" : ""} />
+              <img key={x.path} src={shot(x.path)} alt={`The ${x.name} sample site, for a ${x.suits.toLowerCase()} business`} width={1280} height={800} loading="lazy" className={i === at ? "is-on" : ""} />
             ))}
           </a>
         </div>
@@ -467,7 +467,7 @@ function Together() {
 function Contact() {
   return (
     <div className="wd-s wd-dark wd-end">
-      <div className="wd-end-pic" aria-hidden="true"><img className="wd-kb" src="/images/studio/architecture.jpg" alt="" loading="lazy" /></div>
+      <div className="wd-end-pic" aria-hidden="true"><img className="wd-kb" src="/images/studio/architecture.jpg" alt="Modern architecture in soft light" loading="lazy" /></div>
       <B as="p" i={0} className="wd-kick"><b>(08)</b> Start a project</B>
       <Mask className="wd-h1" lines={["Tell us what the site", "has to do."]} />
       <B as="p" i={3} className="wd-lead">

@@ -7,7 +7,7 @@ import { SHOW_DESIGNS } from "@/lib/designs";
 import { Landing, LANDING_FONTS } from "@/landing/page";
 import { loadSiteContent } from "@/lib/site-content";
 import { usePreview } from "@/lib/preview";
-import { agencySchema, homeTitle, siteUrl } from "@/lib/seo";
+import { agencySchema, homeTitle, siteUrl, studioSchema, STUDIO_DESCRIPTION, STUDIO_IMAGE, STUDIO_TITLE } from "@/lib/seo";
 
 // The home page. On the demo agency's site (SHOW_DESIGNS) it is AiFundi Web Studio's landing page (src/landing/);
 // on any other agency's site, and inside TribeTravel's visual editor, it is Window Seat, whose words and pictures are the
@@ -18,8 +18,7 @@ export const Route = createFileRoute("/")({
   head: ({ loaderData }) => {
     const h = designHead("Window Seat", "Tailor-made holidays to Mauritius, Zanzibar, the Kruger and beyond, planned personally for you.", WINDOW_SEAT_FONTS);
     const { title, description } = SHOW_DESIGNS
-      ? { title: "Web design and development in South Africa — AiFundi Web Studio",
-          description: "AiFundi Web Studio designs, builds and hosts websites for South African corporates, SMEs and travel agencies: fast, findable, POPIA-ready, with an AI concierge on every page." }
+      ? { title: STUDIO_TITLE, description: STUDIO_DESCRIPTION }
       : homeTitle(loaderData);
     const url = siteUrl(loaderData);
     const tag = loaderData?.seo.googleVerification;
@@ -31,6 +30,8 @@ export const Route = createFileRoute("/")({
         { property: "og:description", content: description },
         { property: "og:type", content: "website" },
         ...(url ? [{ property: "og:url", content: `${url}/` }] : []),
+        // The link preview on WhatsApp and Facebook: the landing page shows the Vector sample site; Window Seat its own picture.
+        ...(SHOW_DESIGNS && url ? [{ property: "og:image", content: `${url}${STUDIO_IMAGE}` }] : []),
         { name: "twitter:card", content: "summary_large_image" },
         // Google's ownership tag: the SEO Agent sets Search Console up with it (seo_agent.gsc_autosetup in TribeTravel).
         ...(tag ? [{ name: "google-site-verification", content: tag }] : []),
@@ -50,6 +51,8 @@ function Index() {
     return (
       <>
         <Landing />
+        <script type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(studioSchema()).replace(/</g, "\\u003c") }} />
       </>
     );
   }
