@@ -11,6 +11,7 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
+import { SHOW_DESIGNS } from "../lib/designs";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
@@ -78,8 +79,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Sun-Set Travel — Tailor-made travel" },
-      { name: "description", content: "Tailor-made journeys to islands, safaris, cities and cruises." },
+      // Every page sets its own title and description, so visitors only see these on the "Page not found" page.
+      { title: SHOW_DESIGNS ? "Page not found — AiFundi" : "Page not found" },
+      { name: "description", content: "The page you're looking for doesn't exist or has been moved." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
