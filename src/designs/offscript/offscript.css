@@ -133,7 +133,8 @@
 .os-crew button:hover { background: var(--white); color: var(--black); }
 .os-ticket-sum { margin: 0; font-size: 13.5px; line-height: 1.5; color: rgb(239 236 228 / 0.8); }
 .os-ticket-sum b { color: var(--hot); font-weight: 700; }
-.os-ticket .os-btn { justify-self: start; }
+.os-ticket .os-btn, [data-tone="light"] .os-ticket .os-btn { justify-self: start; background: var(--hot); border-color: var(--hot); color: var(--black); }
+[data-tone="light"] .os-ticket .os-btn:hover { background: var(--white); border-color: var(--white); }
 
 /* 4 Sets */
 .os-sets { display: grid; gap: 22px; }
@@ -326,4 +327,120 @@
   .is-party .os-display { font-size: clamp(44px, 13.4vw, 92px); }
   .is-party .os-hero-row { align-items: start; }
   .os-hero-bg.os-party::after { background: linear-gradient(180deg, rgb(11 11 10 / 0.72), rgb(11 11 10 / 0) 20%, rgb(11 11 10 / 0.1) 38%, rgb(11 11 10 / 0.88) 66%, #0b0b0a 80%); }
+}
+
+/* Phones: every slide fits one screen */
+@media (max-width: 560px) {
+  .os { --top: 74px; }
+  .os-h2 { font-size: 38px; }
+  .os-kicker { margin-bottom: 10px; }
+  .os-lede { margin-top: 12px; line-height: 1.45; }
+  .os-route, .os-sets-slide, .os-enquire, .os-how, .os-crew-slide, .os-ask { padding-bottom: 14px; }
+  .os-route, .os-sets-slide, .os-enquire, .os-crew-slide { gap: 14px; align-content: center; }
+
+  .os-route .os-lede, .os-sets-slide .os-lede { display: none; }
+  .os-builder { gap: 12px; }
+  .os-stops { gap: 8px; }
+  .os-stops ol { max-height: 178px; overflow-y: auto; overscroll-behavior: contain; }
+  .os-stops li { grid-template-columns: 24px 1fr auto auto; gap: 8px; padding: 4px 0; }
+  .os-stops b { font-size: 25px; }
+  .os-stops button, .os-crew button { height: 36px; }
+  .os-add input { font-size: 16px; padding: 8px 12px; min-width: 0; }
+  .os-ticket { padding: 14px 16px; gap: 9px; }
+  .os-ticket-top { padding-bottom: 8px; }
+  .os-ticket-big b { font-size: 44px; }
+  .os-ticket-route { font-size: 18px; }
+  .os-ticket-fields { padding-top: 8px; }
+  .os-ticket-fields label { gap: 2px; align-content: start; }
+  .os-ticket-fields input { padding: 4px 0; }
+  .os-ticket-sum { font-size: 13px; line-height: 1.4; }
+  .os-ticket .os-btn { min-height: 46px; }
+
+  .os-sets { gap: 8px; }
+  .os-sets-tabs button { padding-top: 10px; }
+  .os-setlist li { padding: 9px 0; gap: 4px 12px; grid-template-columns: 26px 1fr 34px; }
+  .os-setlist b { font-size: 28px; }
+  .os-setlist p { font-size: 14px; line-height: 1.4; }
+  .os-setlist .os-fine { margin-top: 10px; }
+
+  .os-steps { grid-template-columns: 1fr 1fr; margin-top: 16px; row-gap: 0; }
+  .os-steps li, .os-steps li + li { padding: 12px 12px 12px 0; gap: 6px; border-left: 0; }
+  .os-steps li:nth-child(even) { padding: 12px 0 12px 12px; border-left: 1px solid rgb(11 11 10 / 0.18); }
+  .os-steps li:nth-child(n + 3) { border-bottom: 0; }
+  .os-steps b { font-size: 25px; }
+  .os-steps p { font-size: 14px; line-height: 1.4; }
+  .os-how-pic { height: 17vh; margin-top: 6px; }
+  .os-how-pic span { left: 8px; bottom: 8px; right: 8px; width: max-content; max-width: calc(100% - 16px); font-size: 10.5px; letter-spacing: 0.04em; }
+
+  .os-crew-pic { height: 22vh; }
+  .os-stats { gap: 12px; margin: 16px 0 14px; }
+  .os-stat { padding-top: 8px; }
+  .os-stat b { font-size: 42px; }
+  .os-stat span { font-size: 12.5px; line-height: 1.3; margin-top: 2px; }
+  .os-table td { padding: 8px 8px 8px 0; }
+  .os-table td:first-child, .os-table td:last-child { white-space: nowrap; }
+  .os-table .os-fine { margin-top: 6px; }
+
+  .os-prompts { margin-top: 20px; }
+  .os-prompts button { padding: 13px 0; }
+
+  .os-form { gap: 12px; }
+  .os-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 16px; }
+  .os-grid label { padding: 8px 0; gap: 2px; min-width: 0; }
+  .os-grid label:nth-child(3), .os-grid label:nth-child(6) { grid-column: 1 / -1; }
+  .os-grid input, .os-grid textarea { font-size: 16px; min-width: 0; width: 100%; text-overflow: ellipsis; }
+  .os-form-foot { gap: 10px; }
+  .os-consent { font-size: 12.5px; line-height: 1.4; display: block; }
+  .os-consent input { margin: 0 6px 0 0; vertical-align: -3px; }
+  .os-brief { padding: 8px 40px 8px 12px; }
+  .os-brief p { font-size: 13px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; overflow: hidden; }
+  .os-enquire:has(.os-brief) .os-lede { display: none; }
+
+  .os-end { padding-bottom: 12px; }
+  .os-end-word { font-size: 25vw; }
+  .os-end-grid { gap: 22px; padding-top: 20px; padding-bottom: 16px; align-content: center; }
+  .os-end-grid .os-kicker { margin-bottom: 8px; }
+  .os-news .tk-news { gap: 6px; }
+  .os-end-marquee { padding: 8px 0; }
+  .os-end-fine { margin-top: 10px; }
+  .os-setlist .os-fine, .os-table .os-fine, .os-end-fine { padding-right: 76px; } /* clear of the price tag */
+  .os-sets-tabs button { align-content: start; }
+}
+/* Short phones, and taller ones while the browser's own bars are showing */
+@media (max-width: 560px) and (max-height: 740px) {
+  .os { --top: 62px; }
+  .os-h2 { font-size: 32px; }
+  .os-kicker { margin-bottom: 6px; }
+  .os-route, .os-sets-slide, .os-enquire, .os-how, .os-crew-slide, .os-ask { padding-bottom: 8px; }
+  .os-route, .os-sets-slide, .os-enquire, .os-crew-slide { gap: 8px; }
+  .os-enquire .os-lede { display: none; }
+  .os-builder { gap: 8px; }
+  .os-stops ol { max-height: 116px; }
+  .os-stops li { padding: 1px 0; }
+  .os-stops b { font-size: 22px; }
+  .os-ticket { padding: 10px 14px; gap: 6px; }
+  .os-ticket-top, .os-ticket-route { display: none; }
+  .os-ticket-big b { font-size: 34px; }
+  .os-ticket-sum { font-size: 12px; }
+  .os-ticket .os-btn { min-height: 44px; }
+  .os-setlist li { padding: 6px 0; }
+  .os-setlist b { font-size: 24px; }
+  .os-setlist p { font-size: 13px; }
+  .os-setlist .os-fine { font-size: 11.5px; margin-top: 6px; }
+  .os-how-pic { display: none; }
+  .os-steps b { font-size: 22px; }
+  .os-steps p { font-size: 13.5px; }
+  .os-crew-pic { height: 13vh; }
+  .os-stats { margin: 10px 0; }
+  .os-stat b { font-size: 34px; }
+  .os-table td { padding: 5px 8px 5px 0; }
+  .os-prompts button { padding: 11px 0; }
+  .os-grid label { padding: 5px 0; }
+  .os-grid textarea { height: 26px; }
+  .os-consent { font-size: 12px; }
+  .os-enquire:has(.os-brief) .os-kicker { display: none; }
+  .os-end-grid { gap: 12px; padding-top: 12px; padding-bottom: 10px; }
+  .os-contact a { font-size: 22px; }
+  .os-news .tk-news h2 { font-size: 24px; }
+  .os-news .tk-news p:not([role="status"]) { display: none; }
 }
