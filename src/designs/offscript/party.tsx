@@ -1,7 +1,7 @@
-// The Offscript hero's festival scene: one original colour photograph brought to life with moving stage lights, a
-// glow and a gentle bounce on the beat, and confetti falling in front (canvas). It only runs while the hero is on
-// screen, and stands still for visitors who ask for reduced motion. The lights sweep and swell; nothing strobes.
-import { useEffect, useRef } from "react";
+// The Offscript hero's festival scene: a short film of friends dancing in a festival crowd, with confetti falling in
+// front (canvas). It only runs while the hero is on screen, and stays a still photograph for visitors who ask for
+// reduced motion. Nothing strobes.
+import { useEffect, useRef, useState } from "react";
 import { useSlide } from "@/site-kit/deck";
 
 const COLOURS = ["#FF6B1A", "#FF2E88", "#FFC53D", "#8B5CFF", "#2ED9C3", "#EFECE4"];
@@ -58,16 +58,68 @@ function Confetti({ active }: { active: boolean }) {
   return <canvas ref={ref} className="os-party-confetti" />;
 }
 
+/** The small WebM first; the MP4 is for browsers that can't play it. */
+const CLIPS = [["/videos/offscript-party.webm", "video/webm"], ["/videos/offscript-party.mp4", "video/mp4"]] as const;
+const STILL = "/images/offscript/party-crowd.webp";
+const FADE = 0.7; // seconds one play of the clip overlaps the next
+
+/** The clip is a few seconds long and doesn't end where it starts, so two players take turns and cross-fade: the
+ *  join shows as a soft dissolve instead of a jump. The still sits underneath until the video plays, and stays for
+ *  visitors who ask for reduced motion or data saving. */
+function Film({ active }: { active: boolean }) {
+  const a = useRef<HTMLVideoElement>(null);
+  const b = useRef<HTMLVideoElement>(null);
+  const [on, setOn] = useState<0 | 1 | null>(null);
+  useEffect(() => {
+    const v = [a.current, b.current] as const;
+    if (!v[0] || !v[1]) return;
+    const saving = (navigator as { connection?: { saveData?: boolean } }).connection?.saveData;
+    if (!active || saving || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let now: 0 | 1 = 0;
+    let handing = false;
+    let gone = false;
+    const start = (n: 0 | 1) => {
+      const el = v[n]!;
+      el.muted = true; // React doesn't write the attribute, and browsers only autoplay muted video
+      el.currentTime = 0;
+      return el.play().then(() => {
+        if (gone) return el.pause();
+        now = n;
+        setOn(n);
+      }).catch(() => {}).finally(() => { handing = false; });
+    };
+    const watch = window.setInterval(() => {
+      const el = v[now]!;
+      if (!handing && el.duration && el.currentTime > el.duration - FADE) {
+        handing = true;
+        void start(now ? 0 : 1);
+      }
+    }, 80);
+    void start(0);
+    return () => {
+      gone = true;
+      clearInterval(watch);
+      v.forEach((el) => el!.pause());
+    };
+  }, [active]);
+  return (
+    <>
+      {([a, b] as const).map((r, i) => (
+        <video key={i} ref={r} className={on === i ? "is-on" : ""} muted playsInline preload={i ? "metadata" : "auto"} aria-hidden="true" tabIndex={-1}>
+          {CLIPS.map(([src, type]) => <source key={src} src={src} type={type} />)}
+        </video>
+      ))}
+    </>
+  );
+}
+
 export function PartyScene() {
   const { active } = useSlide();
   return (
     <div className="os-hero-bg os-party">
       <div className="os-party-pic">
-        <img src="/images/offscript/party-crowd.webp" alt="Friends dancing and laughing in a festival crowd at dusk, one on another's shoulders with her arms wide" />
-        <div className="os-party-lights" aria-hidden="true">
-          {[0, 1, 2, 3, 4].map((i) => <i key={i} style={{ ["--n" as string]: i }} />)}
-        </div>
-        <div className="os-party-glow" aria-hidden="true" />
+        <img src={STILL} alt="Friends dancing and laughing in a festival crowd at dusk, one on another's shoulders with her arms wide" />
+        <Film active={active} />
       </div>
       <Confetti active={active} />
     </div>

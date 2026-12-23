@@ -304,19 +304,16 @@
 .os-end-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); } @media (max-width: 860px) { .os-end-grid { grid-template-columns: minmax(0, 1fr); } }
 .os-end { grid-template-columns: minmax(0, 1fr); }
 
-/* The festival scene (party.tsx). 120 beats a minute: one soft bounce every second beat, never a flash. */
+/* The festival scene (party.tsx): the still, the film over it, confetti in front. */
 .os-party { overflow: hidden; background: #0d0a1c; }
 .os-party-pic { position: absolute; inset: 0 0 0 20%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 34%); mask-image: linear-gradient(90deg, transparent, #000 34%); }
-.os-hero-bg.os-party img { object-position: 60% 30%; filter: saturate(1.12) contrast(1.04); transform-origin: 55% 100%; }
-.is-built .os-hero-bg.os-party img { animation: os-bounce 1s var(--ease) infinite alternate; }
-@keyframes os-bounce { from { transform: scale(1.03); } to { transform: scale(1.045) translateY(-0.7%); } }
-.os-party-lights { position: absolute; inset: 0; mix-blend-mode: screen; pointer-events: none; filter: blur(16px); }
-.os-party-lights i { position: absolute; top: -12%; left: calc(44% + var(--n) * 13%); width: 13%; height: 105%; transform-origin: 50% 0; opacity: 0.5;
-  background: linear-gradient(180deg, #ff6b1a, rgb(255 46 136 / 0.45) 45%, transparent 88%); clip-path: polygon(44% 0, 56% 0, 100% 100%, 0 100%); animation: os-beam 5s ease-in-out calc(var(--n) * -1.3s) infinite alternate; }
-.os-party-lights i:nth-child(even) { background: linear-gradient(180deg, #b45cff, rgb(255 46 136 / 0.4) 45%, transparent 88%); animation-duration: 6.4s; }
-@keyframes os-beam { from { transform: rotate(-26deg); opacity: 0.25; } to { transform: rotate(26deg); opacity: 0.6; } }
-.os-party-glow { position: absolute; inset: 0; mix-blend-mode: screen; background: radial-gradient(60% 60% at 74% 30%, rgb(255 90 60 / 0.5), transparent); animation: os-glow 2s ease-in-out infinite alternate; }
-@keyframes os-glow { from { opacity: 0.2; } to { opacity: 0.75; } }
+.os-hero-bg.os-party img { object-position: 60% 30%; filter: saturate(1.12) contrast(1.04); }
+.is-built .os-hero-bg.os-party img { animation: none; }
+.os-party-pic video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 30%; filter: saturate(1.12) contrast(1.04); opacity: 0; z-index: 0; transition: opacity 0.7s linear; }
+.os-party-pic video.is-on { opacity: 1; }
+/* Only the top player (the second) fades; the one under it stays solid, so the join never dips in brightness */
+.os-party-pic video:nth-of-type(1) { transition: opacity 0s 0.7s; }
+.os-party-pic video:nth-of-type(1).is-on { transition-delay: 0s; }
 .os-party-confetti { position: absolute; inset: 0; width: 100%; height: 100%; }
 .os-hero-bg.os-party::after { background: linear-gradient(180deg, rgb(11 11 10 / 0.78), rgb(11 11 10 / 0.5) 9%, rgb(11 11 10 / 0) 24%, rgb(11 11 10 / 0) 55%, rgb(11 11 10 / 0.6)); }
 /* Over the colour photograph the header's "difference" blend is unreadable, so it is plain white on a dark top edge */
@@ -325,10 +322,8 @@
 .is-party .os-kicker { color: var(--white); }
 @media (max-width: 860px) {
   .os-party-pic { inset: 0 0 24%; -webkit-mask-image: none; mask-image: none; }
-  .os-hero-bg.os-party img { object-position: 57% 0; }
+  .os-hero-bg.os-party img, .os-party-pic video { object-position: 57% 0; }
   .is-party .os-display { font-size: clamp(44px, 13.4vw, 92px); }
   .is-party .os-hero-row { align-items: start; }
   .os-hero-bg.os-party::after { background: linear-gradient(180deg, rgb(11 11 10 / 0.72), rgb(11 11 10 / 0) 20%, rgb(11 11 10 / 0.1) 38%, rgb(11 11 10 / 0.88) 66%, #0b0b0a 80%); }
 }
-.deck-slide:not(.is-on) .os-party * { animation-play-state: paused !important; }
-@media (prefers-reduced-motion: reduce) { .os-hero-bg.os-party img, .os-party-lights i, .os-party-glow { animation: none !important; } }

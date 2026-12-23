@@ -19,4 +19,7 @@ Every Unsplash photo this design uses is now stored in `public/images/offscript/
 
 ## The festival scene (23 Dec 2026)
 
-`public/images/offscript/party-crowd.webp`: an original generated for this design with ElevenLabs (gpt-image-2.5), no stock licence. The people are not real. The lights, bounce and confetti are drawn by `party.tsx` and `offscript.css`.
+- `public/images/offscript/party-crowd.webp`: an original generated for this design with ElevenLabs (gpt-image-2.5).
+- `public/videos/offscript-party.mp4` and `.webm`: that picture as a 5-second film (ElevenLabs, Seedance 2.5, 1280x720). The WebM is a smaller copy without sound and is what most browsers play.
+
+No stock licence is involved and the people are not real. The confetti in front is drawn by `party.tsx`.
